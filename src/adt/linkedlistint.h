@@ -128,14 +128,14 @@ void LinkedListInt_remove(LinkedListInt *list, int i);
  *
  * @return the index of value or -1 if not found
  */
-void LinkedListInt_findIndex(LinkedListInt list, int value);
+int LinkedListInt_findIndex(LinkedListInt list, int value);
 
 /**
  * Get the last occurrence of a value from the list
  *
  * @return the index of value or -1 if not found
  */
-void LinkedListInt_findIndexLast(LinkedListInt list, int value);
+int LinkedListInt_findIndexLast(LinkedListInt list, int value);
 
 /***************** OTHER OPERATION *****************/
 
