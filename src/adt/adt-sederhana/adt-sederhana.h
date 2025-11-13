@@ -1,5 +1,9 @@
 #include <stdio.h>
 
+#define MAX_ID 50
+#define MAX_LENGTH 255
+#define MAX_PASSWORD 20
+
 struct dateTime
 {
     int tahun;
@@ -11,9 +15,9 @@ struct dateTime
 
 struct user
 {
-    char user_id[50];
-    char* username;
-    char* password;
+    char user_id[MAX_ID];
+    char username[MAX_LENGTH];
+    char password[MAX_PASSWORD];
     int karma;
     dateTime created_at;
 }User;
@@ -21,24 +25,24 @@ struct user
 struct voting
 {
     int user_id;
-    char target_type[50];
-    char target_id[50];
-    char vote_type[50];
+    char target_type[MAX_LENGTH];
+    char target_id[MAX_ID];
+    char vote_type[MAX_LENGTH];
 }voting;
 
 struct subgrodit
 {
-    char subgrodit_id[50];
-    void* nama;
+    char subgrodit_id[MAX_ID];
+    char nama[MAX_LENGTH];
 };
 
 
 struct post
 {
-    char post_id[50];
-    char subgrodit_id[50];
-    char author_id[50];
-    char* title;
+    char post_id[MAX_ID];
+    char subgrodit_id[MAX_ID];
+    char author_id[MAX_ID];
+    char title[MAX_LENGTH];
     char* content;
     dateTime created_at;
     int upvotes;
@@ -47,15 +51,15 @@ struct post
 
 struct social
 {
-    char follower_id[50];
-    char following_id[50];
+    char follower_id[MAX_ID];
+    char following_id[MAX_ID];
 }social;
 
 struct comment
 {
     int comment_id;
-    char post_id[50];
-    char author_id[50];
+    char post_id[MAX_ID];
+    char author_id[MAX_ID];
     int parent_comment_id;
     char* content;
     int upvotes;
