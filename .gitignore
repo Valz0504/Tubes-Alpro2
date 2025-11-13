@@ -58,3 +58,6 @@ dkms.conf
 build/
 bin/
 obj/
+
+# Vscode settings
+.vscode/settings.json
