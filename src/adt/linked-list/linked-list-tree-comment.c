@@ -250,16 +250,33 @@ void LinkedListTreeComment_remove(LinkedListTreeComment *list, int i)
     }
 }
 
+int LinkedListTreeComment_findIndexById(LinkedListTreeComment list, int id)
+{
+    LinkedListTreeCommentNode *node = list.front;
+    int i = 0;
+    while (i < list.length && node != NULL && node->value.comment.comment_id != id) {
+        node = node->next;
+        i++;
+    }
+
+    if (node != NULL && node->value.comment.comment_id == id) {
+        return i;
+    }
+    else {
+        return -1;
+    }
+}
+
 TreeComment *LinkedListTreeComment_findTreeById(LinkedListTreeComment list, int id)
 {
     LinkedListTreeCommentNode *node = list.front;
-    TreeComment* tree = NULL;
+    TreeComment *tree = NULL;
     int i = 0;
     while (i < list.length && node != NULL && tree == NULL) {
         tree = TreeComment_findTreeById(&node->value, id);
         node = node->next;
         i++;
     }
-    
+
     return tree;
 }

@@ -126,6 +126,12 @@ void LinkedListTreeComment_remove(LinkedListTreeComment *list, int i);
 
 /***************** OTHER OPERATION *****************/
 
+/**
+ * Get the first occurrence of a value with corresponding id from the list
+ *
+ * @return the index of value or -1 if not found
+ */
+int LinkedListTreeComment_findIndexById(LinkedListTreeComment list, int id);
 
 /**
  * Get the pointer to tree-comment with the id from the list

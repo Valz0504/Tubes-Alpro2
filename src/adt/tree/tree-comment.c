@@ -6,9 +6,9 @@
 TreeComment TreeComment_new(Comment comment)
 {
     TreeComment tree = {
-        .value = comment,
+        .comment = comment,
         .parent = NULL,
-        .children = NULL};
+        .children = malloc(sizeof(LinkedListTreeComment))};
 
     return tree;
 }
@@ -17,6 +17,7 @@ void TreeComment_freeChildren(TreeComment *tree)
 {
     if (tree->children != NULL) {
         LinkedListTreeComment_free(tree->children);
+        free(tree->children);
         tree->children = NULL;
     }
 }
@@ -28,19 +29,49 @@ boolean TreeComment_isRoot(TreeComment tree)
 
 Comment TreeComment_getValue(TreeComment tree)
 {
-    return tree.value;
+    return tree.comment;
 }
 
 void TreeComment_setValue(TreeComment *tree, Comment value)
 {
-    return tree->value = value;
+    return tree->comment = value;
 }
 
-TreeComment* TreeComment_findTreeById(TreeComment *tree, int id) {
-    if (tree->value.comment_id == id) {
+void TreeComment_addChildValue(TreeComment *tree, Comment value)
+{
+    TreeComment_addChildTree(tree, TreeComment_new(value));
+}
+
+void TreeComment_addChildTree(TreeComment *tree, TreeComment childTree)
+{
+    if (tree->children == NULL) {
+        tree->children = malloc(sizeof(LinkedListTreeComment));
+    }
+
+    childTree.parent = tree;
+    LinkedListTreeComment_pushBack(tree->children, childTree);
+}
+
+void TreeComment_removeChildTree(TreeComment *tree, int id)
+{
+    TreeComment *removedTree = TreeComment_findTreeById(tree, id);
+    if (removedTree == tree) return;
+
+    TreeComment *parentTree = removedTree->parent;
+    LinkedListTreeComment_remove(parentTree->children, LinkedListTreeComment_findTreeById(*parentTree->children, id));
+}
+
+TreeComment *TreeComment_findTreeById(TreeComment *tree, int id)
+{
+    if (tree->comment.comment_id == id) {
         return tree;
     }
     else {
-        return LinkedListTreeComment_findTreeById(*tree->children, id);
+        if (tree->children == NULL) {
+            return NULL;
+        }
+        else {
+            return LinkedListTreeComment_findTreeById(*tree->children, id);
+        }
     }
 }

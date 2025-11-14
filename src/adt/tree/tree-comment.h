@@ -8,7 +8,7 @@
 struct LinkedListTreeComment;
 
 typedef struct TreeComment {
-    Comment value;
+    Comment comment;
     TreeComment *parent;
     LinkedListTreeComment *children;
 } TreeComment;
@@ -38,12 +38,43 @@ boolean TreeComment_isRoot(TreeComment tree);
 
 /***************** GETTER/SETTER *****************/
 
+/**
+ * Return the value of the tree
+ *
+ * @return tree.value
+ */
 Comment TreeComment_getValue(TreeComment tree);
 
+/**
+ * Change the value of the tree
+ */
 void TreeComment_setValue(TreeComment *tree, Comment value);
 
-/***************** OPERATION *****************/
+/***************** BASIC OPERATION *****************/
 
-TreeComment* TreeComment_findTreeById(TreeComment *tree, int id);
+/**
+ * Add a new value as the direct child of the tree
+ */
+void TreeComment_addChildValue(TreeComment *tree, Comment value);
+
+/**
+ * Add a tree as the direct child of the tree
+ */
+void TreeComment_addChildTree(TreeComment *tree, TreeComment childTree);
+
+/**
+ * Remove the tree with correspoding id
+ */
+void TreeComment_removeChildTree(TreeComment *tree, int id);
+
+/***************** OTHER OPERATION *****************/
+
+/**
+ * Find the pointer to the tree with correspoding id
+ * from itself and its children
+ *
+ * @return the pointer to the tree with correspoding id or NULL if not found
+ */
+TreeComment *TreeComment_findTreeById(TreeComment *tree, int id);
 
 #endif
