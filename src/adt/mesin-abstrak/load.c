@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "config.h"
+#include "adt/mesin-abstrak/config.h"
 
 void loadPost() {
     Post_CSV_State state = POST_EXPECT_POST_ID;
