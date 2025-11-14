@@ -1,3 +1,5 @@
+#ifndef POST_H
+#define POST_H
 #include <stdio.h>
 #include "adt/user/user.h"
 
@@ -23,3 +25,5 @@ typedef struct
 #define Downvotes(p)       (p).downvotes
 
 Post createPost(const char* post_id, const char* subgrodit_id, const char* author_id, const char* title, const char* content, DateTime created_at);
+
+#endif

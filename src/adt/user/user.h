@@ -1,3 +1,5 @@
+#ifndef USER_H
+#define USER_H
 #include <stdio.h>
 #include "adt/datetime/datetime.h"
 
@@ -21,3 +23,5 @@ typedef struct User
 #define createdAt(u)    (u).created_at
 
 User createUser(const char* user_id, const char* username, const char* password, int karma, DateTime created_at);
+
+#endif
