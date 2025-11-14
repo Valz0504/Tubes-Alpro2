@@ -1,3 +1,5 @@
+#ifndef COMMENT_H
+#define COMMENT_H
 #include <stdio.h>
 #include "adt/user/user.h"
 
@@ -21,3 +23,5 @@ typedef struct
 #define DownvotesComment(c)    (c).downvotes
 
 Comment createComment(int comment_id, const char* post_id, const char* author_id, int parent_comment_id, const char* content);
+
+#endif

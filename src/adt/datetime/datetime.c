@@ -1,7 +1,7 @@
 #include "adt/datetime/datetime.h"
 
 
-DateTime createDateTime(int year, int month, int day, int hour, int minute)
+DateTime createDateTime(int year, int month, int day, int hour, int minute, int second)
 {
     DateTime dt;
     Year(dt) = year;
@@ -9,5 +9,6 @@ DateTime createDateTime(int year, int month, int day, int hour, int minute)
     Day(dt) = day;
     Hour(dt) = hour;
     Minute(dt) = minute;
+    Second(dt) = second;
     return dt;
 }
