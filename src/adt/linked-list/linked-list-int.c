@@ -1,4 +1,4 @@
-#include "adt/linkedlistint.h"
+#include "adt/linked-list/linked-list-int.h"
 #include <stdlib.h>
 
 LinkedListInt LinkedListInt_new()
@@ -116,11 +116,12 @@ void LinkedListInt_setElement(LinkedListInt list, int i, int value)
 
 void LinkedListInt_pushFront(LinkedListInt *list, int value)
 {
-    LinkedListIntNode *node = malloc(sizeof(LinkedListIntNode));
-    node->next = list->front;
-    node->prev = NULL;
-    list->front->prev = node;
-    list->front = node;
+    LinkedListIntNode *newNode = malloc(sizeof(LinkedListIntNode));
+    newNode->value = value;
+    newNode->next = list->front;
+    newNode->prev = NULL;
+    list->front->prev = newNode;
+    list->front = newNode;
     list->length++;
 }
 
@@ -143,11 +144,12 @@ void LinkedListInt_popFront(LinkedListInt *list)
 
 void LinkedListInt_pushBack(LinkedListInt *list, int value)
 {
-    LinkedListIntNode *node = malloc(sizeof(LinkedListIntNode));
-    node->prev = list->back;
-    node->next = NULL;
-    list->back->next = node;
-    list->back = node;
+    LinkedListIntNode *newNode = malloc(sizeof(LinkedListIntNode));
+    newNode->value = value;
+    newNode->prev = list->back;
+    newNode->next = NULL;
+    list->back->next = newNode;
+    list->back = newNode;
     list->length++;
 }
 

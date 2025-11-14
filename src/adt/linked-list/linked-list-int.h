@@ -123,6 +123,8 @@ void LinkedListInt_insert(LinkedListInt *list, int i, int value);
  */
 void LinkedListInt_remove(LinkedListInt *list, int i);
 
+/***************** OTHER OPERATION *****************/
+
 /**
  * Get the first occurrence of a value from the list
  *
@@ -136,7 +138,5 @@ int LinkedListInt_findIndex(LinkedListInt list, int value);
  * @return the index of value or -1 if not found
  */
 int LinkedListInt_findIndexLast(LinkedListInt list, int value);
-
-/***************** OTHER OPERATION *****************/
 
 #endif
