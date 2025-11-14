@@ -1,8 +1,9 @@
 /* File: mesinkar.c */
 /* Implementasi Mesin Karakter */
 
-#include "adt/mesin-abstrak/mesinkarakter.h"
 #include <stdio.h>
+// #include "mesinkarakter.h"
+#include "adt/mesin-abstrak/mesinkarakter.h"
 
 char currentChar;
 boolean EOP;

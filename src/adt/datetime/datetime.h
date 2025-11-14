@@ -7,6 +7,7 @@ typedef struct
     int day;
     int hour;
     int minute;
+    int second;
 }DateTime;
 
 #define Year(dt)    (dt).year
