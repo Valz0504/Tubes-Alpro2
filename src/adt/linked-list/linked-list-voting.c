@@ -247,3 +247,19 @@ void LinkedListVoting_remove(LinkedListVoting *list, int i)
         }
     }
 }
+
+int LinkedListVoting_find(LinkedListVoting list, int user_id, const char* target_id){
+    LinkedListVotingNode *curr = list.front;
+    for (int i = 0; i< list.length; i++){
+        if (curr->value.user_id == user_id && curr->value.target_type == target_id){
+            return i;
+        }
+        curr = curr->next;
+    }
+
+    return -1;
+}
+
+void LinkedListVoting_update(LinkedListVoting *list, int i, const char *new_vote_type){
+    
+}
