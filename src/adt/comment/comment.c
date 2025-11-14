@@ -1,8 +1,8 @@
 #include "adt/comment/comment.h"
 
-comment createComment(int comment_id, const char* post_id, const char* author_id, int parent_comment_id, const char* content)
+Comment createComment(int comment_id, const char* post_id, const char* author_id, int parent_comment_id, const char* content)
 {
-    comment c;
+    Comment c;
     CommentId(c) = comment_id;
     snprintf(PostIdComment(c), MAX_ID, "%s", post_id);
     snprintf(AuthorIdComment(c), MAX_ID, "%s", author_id);

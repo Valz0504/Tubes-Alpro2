@@ -1,8 +1,8 @@
 #include "adt/subgrodit/subgrodit.h"
 
-subgrodit createSubgrodit(const char* subgrodit_id, const char* nama)
+Subgrodit createSubgrodit(const char* subgrodit_id, const char* nama)
 {
-    subgrodit sg;
+    Subgrodit sg;
     snprintf(SubgroditId(sg), MAX_ID, "%s", subgrodit_id);
     snprintf(NamaSubgrodit(sg), MAX_LENGTH, "%s", nama);
     return sg;

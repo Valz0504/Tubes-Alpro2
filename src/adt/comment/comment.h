@@ -10,7 +10,7 @@ typedef struct
     char* content;
     int upvotes;
     int downvotes;
-}comment;
+}Comment;
 
 #define CommentId(c)           (c).comment_id
 #define PostIdComment(c)       (c).post_id
@@ -20,4 +20,4 @@ typedef struct
 #define UpvotesComment(c)      (c).upvotes
 #define DownvotesComment(c)    (c).downvotes
 
-comment createComment(int comment_id, const char* post_id, const char* author_id, int parent_comment_id, const char* content);
+Comment createComment(int comment_id, const char* post_id, const char* author_id, int parent_comment_id, const char* content);

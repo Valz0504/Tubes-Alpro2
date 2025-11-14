@@ -7,7 +7,7 @@ typedef struct
     int day;
     int hour;
     int minute;
-}dateTime;
+}DateTime;
 
 #define Year(dt)    (dt).year
 #define Month(dt)   (dt).month
@@ -15,4 +15,4 @@ typedef struct
 #define Hour(dt)    (dt).hour
 #define Minute(dt)  (dt).minute
 
-dateTime createDateTime(int year, int month, int day, int hour, int minute);
+DateTime createDateTime(int year, int month, int day, int hour, int minute);
