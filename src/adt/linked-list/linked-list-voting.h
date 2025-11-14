@@ -7,8 +7,8 @@
 
 typedef struct LinkedListVotingNode {
     Voting value;
-    LinkedListVotingNode *next;
-    LinkedListVotingNode *prev;
+    struct LinkedListVotingNode *next;
+    struct LinkedListVotingNode *prev;
 } LinkedListVotingNode;
 
 typedef struct LinkedListVoting {

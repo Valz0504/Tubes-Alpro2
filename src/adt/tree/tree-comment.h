@@ -9,8 +9,8 @@ struct LinkedListTreeComment;
 
 typedef struct TreeComment {
     Comment comment;
-    TreeComment *parent;
-    LinkedListTreeComment *children;
+    struct TreeComment *parent;
+    struct LinkedListTreeComment *children;
 } TreeComment;
 
 /***************** CONSTRUCTOR *****************/

@@ -7,8 +7,8 @@
 
 typedef struct LinkedListPostNode {
     Post value;
-    LinkedListPostNode *next;
-    LinkedListPostNode *prev;
+    struct LinkedListPostNode *next;
+    struct LinkedListPostNode *prev;
 } LinkedListPostNode;
 
 typedef struct LinkedListPost {

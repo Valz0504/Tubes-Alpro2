@@ -1,6 +1,6 @@
 #include "adt/comment/comment.h"
 
-Comment createComment(int comment_id, const char* post_id, const char* author_id, int parent_comment_id, const char* content)
+Comment createComment(int comment_id, const char *post_id, const char *author_id, int parent_comment_id, const char *content)
 {
     Comment c;
     CommentId(c) = comment_id;

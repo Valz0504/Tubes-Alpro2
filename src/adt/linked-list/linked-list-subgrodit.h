@@ -7,8 +7,8 @@
 
 typedef struct LinkedListSubgroditNode {
     Subgrodit value;
-    LinkedListSubgroditNode *next;
-    LinkedListSubgroditNode *prev;
+    struct LinkedListSubgroditNode *next;
+    struct LinkedListSubgroditNode *prev;
 } LinkedListSubgroditNode;
 
 typedef struct LinkedListSubgrodit {

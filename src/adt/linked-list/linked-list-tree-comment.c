@@ -18,7 +18,7 @@ void LinkedListTreeComment_free(LinkedListTreeComment *list)
     while (node != NULL) {
         LinkedListTreeCommentNode *temp = node;
         node = node->next;
-        TreeComment_freeChildren(temp);
+        TreeComment_freeChildren(&temp->value);
         free(temp);
     }
     list->front = NULL;

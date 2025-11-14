@@ -34,7 +34,7 @@ Comment TreeComment_getValue(TreeComment tree)
 
 void TreeComment_setValue(TreeComment *tree, Comment value)
 {
-    return tree->comment = value;
+    tree->comment = value;
 }
 
 void TreeComment_addChildValue(TreeComment *tree, Comment value)
@@ -58,7 +58,7 @@ void TreeComment_removeChildTree(TreeComment *tree, int id)
     if (removedTree == tree) return;
 
     TreeComment *parentTree = removedTree->parent;
-    LinkedListTreeComment_remove(parentTree->children, LinkedListTreeComment_findTreeById(*parentTree->children, id));
+    LinkedListTreeComment_remove(parentTree->children, LinkedListTreeComment_findIndexById(*parentTree->children, id));
 }
 
 TreeComment *TreeComment_findTreeById(TreeComment *tree, int id)

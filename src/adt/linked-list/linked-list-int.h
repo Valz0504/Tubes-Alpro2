@@ -6,8 +6,8 @@
 
 typedef struct LinkedListIntNode {
     int value;
-    LinkedListIntNode *next;
-    LinkedListIntNode *prev;
+    struct LinkedListIntNode *next;
+    struct LinkedListIntNode *prev;
 } LinkedListIntNode;
 
 typedef struct LinkedListInt {

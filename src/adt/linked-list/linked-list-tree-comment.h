@@ -7,8 +7,8 @@
 
 typedef struct LinkedListTreeCommentNode {
     TreeComment value;
-    LinkedListTreeCommentNode *next;
-    LinkedListTreeCommentNode *prev;
+    struct LinkedListTreeCommentNode *next;
+    struct LinkedListTreeCommentNode *prev;
 } LinkedListTreeCommentNode;
 
 typedef struct LinkedListTreeComment {
