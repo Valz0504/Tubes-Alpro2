@@ -1,3 +1,5 @@
+#ifndef SUBGRODIT_H
+#define SUBGRODIT_H
 #include <stdio.h>
 #include "adt/user/user.h"
 
@@ -11,3 +13,5 @@ typedef struct
 #define NamaSubgrodit(sg)    (sg).nama
 
 Subgrodit createSubgrodit(const char* subgrodit_id, const char* nama);
+
+#endif

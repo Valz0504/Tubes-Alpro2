@@ -1,3 +1,5 @@
+#ifndef DATETIME_H
+#define DATETIME_H
 #include <stdio.h>
 
 typedef struct
@@ -16,3 +18,5 @@ typedef struct
 #define Minute(dt)  (dt).minute
 
 DateTime createDateTime(int year, int month, int day, int hour, int minute);
+
+#endif

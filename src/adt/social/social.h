@@ -1,3 +1,5 @@
+#ifndef SOCIAL_H
+#define SOCIAL_H
 #include <stdio.h>
 #include "adt/user/user.h"
 
@@ -11,3 +13,5 @@ typedef struct
 #define FollowingId(s)   (s).following_id
 
 Social createSocial(const char* follower_id, const char* following_id);
+
+#endif
