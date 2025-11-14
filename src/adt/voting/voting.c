@@ -1,8 +1,8 @@
 #include "adt/voting/voting.h"
 
-voting createVoting(int user_id, const char* target_type, const char* target_id, const char* vote_type)
+Voting createVoting(int user_id, const char* target_type, const char* target_id, const char* vote_type)
 {
-    voting v;
+    Voting v;
     UserIdVote(v) = user_id;
     snprintf(TargetType(v), MAX_LENGTH, "%s", target_type);
     snprintf(TargetId(v), MAX_ID, "%s", target_id);

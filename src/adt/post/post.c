@@ -1,8 +1,8 @@
 #include "adt/post/post.h"
 
-post createPost(const char* post_id, const char* subgrodit_id, const char* author_id, const char* title, const char* content, dateTime created_at)
+Post createPost(const char* post_id, const char* subgrodit_id, const char* author_id, const char* title, const char* content, DateTime created_at)
 {
-    post p;
+    Post p;
     snprintf(PostId(p), MAX_ID, "%s", post_id);
     snprintf(SubgroditIdPost(p), MAX_ID, "%s", subgrodit_id);
     snprintf(AuthorId(p), MAX_ID, "%s", author_id);

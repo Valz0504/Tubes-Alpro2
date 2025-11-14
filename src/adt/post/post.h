@@ -8,10 +8,10 @@ typedef struct
     char author_id[MAX_ID];
     char title[MAX_LENGTH];
     char* content;
-    dateTime created_at;
+    DateTime created_at;
     int upvotes;
     int downvotes;
-}post;
+}Post;
 
 #define PostId(p)          (p).post_id
 #define SubgroditIdPost(p) (p).subgrodit_id
@@ -22,4 +22,4 @@ typedef struct
 #define Upvotes(p)         (p).upvotes
 #define Downvotes(p)       (p).downvotes
 
-post createPost(const char* post_id, const char* subgrodit_id, const char* author_id, const char* title, const char* content, dateTime created_at);
+Post createPost(const char* post_id, const char* subgrodit_id, const char* author_id, const char* title, const char* content, DateTime created_at);

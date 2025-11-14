@@ -5,9 +5,9 @@ typedef struct
 {
     char subgrodit_id[MAX_ID];
     char nama[MAX_LENGTH];
-}subgrodit;
+}Subgrodit;
 
 #define SubgroditId(sg)      (sg).subgrodit_id
 #define NamaSubgrodit(sg)    (sg).nama
 
-subgrodit createSubgrodit(const char* subgrodit_id, const char* nama);
+Subgrodit createSubgrodit(const char* subgrodit_id, const char* nama);

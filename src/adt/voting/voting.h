@@ -7,11 +7,11 @@ typedef struct
     char target_type[MAX_LENGTH];
     char target_id[MAX_ID];
     char vote_type[MAX_LENGTH];
-}voting;
+}Voting;
 
 #define UserIdVote(v)        (v).user_id
 #define TargetType(v)       (v).target_type
 #define TargetId(v)         (v).target_id
 #define VoteType(v)         (v).vote_type
 
-voting createVoting(int user_id, const char* target_type, const char* target_id, const char* vote_type);
+Voting createVoting(int user_id, const char* target_type, const char* target_id, const char* vote_type);

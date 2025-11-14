@@ -11,8 +11,8 @@ typedef struct
     char username[MAX_LENGTH];
     char password[MAX_PASSWORD];
     int karma;
-    dateTime created_at;
-}user;
+    DateTime created_at;
+}User;
 
 #define userId(u)        (u).user_id
 #define username(u)      (u).username
@@ -20,4 +20,4 @@ typedef struct
 #define karma(u)        (u).karma
 #define createdAt(u)    (u).created_at
 
-user createUser(const char* user_id, const char* username, const char* password, int karma, dateTime created_at);
+User createUser(const char* user_id, const char* username, const char* password, int karma, DateTime created_at);
