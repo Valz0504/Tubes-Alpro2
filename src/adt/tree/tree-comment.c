@@ -9,6 +9,7 @@ TreeComment TreeComment_new(Comment comment)
         .comment = comment,
         .parent = NULL,
         .children = malloc(sizeof(LinkedListTreeComment))};
+    *tree.children = LinkedListTreeComment_new();
 
     return tree;
 }
@@ -46,6 +47,7 @@ void TreeComment_addChildTree(TreeComment *tree, TreeComment childTree)
 {
     if (tree->children == NULL) {
         tree->children = malloc(sizeof(LinkedListTreeComment));
+        *tree->children = LinkedListTreeComment_new();
     }
 
     childTree.parent = tree;
