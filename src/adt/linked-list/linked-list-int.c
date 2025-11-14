@@ -3,9 +3,11 @@
 
 LinkedListInt LinkedListInt_new()
 {
-    LinkedListInt list;
-    list.front = NULL;
-    list.back = NULL;
+    LinkedListInt list = {
+        .length = 0,
+        .front = NULL,
+        .back = NULL
+    };
 
     return list;
 }

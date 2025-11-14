@@ -4,9 +4,11 @@
 
 LinkedListSubgrodit LinkedListSubgrodit_new()
 {
-    LinkedListSubgrodit list;
-    list.front = NULL;
-    list.back = NULL;
+    LinkedListSubgrodit list = {
+        .length = 0,
+        .front = NULL,
+        .back = NULL
+    };
 
     return list;
 }

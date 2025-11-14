@@ -1,14 +1,14 @@
 #ifndef LINKEDLISTUSER_H
 #define LINKEDLISTUSER_H
 
-#include "adt/user/user.h"
 #include "adt/boolean.h"
+#include "adt/user/user.h"
 #include <stdlib.h>
 
 typedef struct LinkedListUserNode {
     User value;
-    struct LinkedListUserNode *next;
-    struct LinkedListUserNode *prev;
+    LinkedListUserNode *next;
+    LinkedListUserNode *prev;
 } LinkedListUserNode;
 
 typedef struct LinkedListUser {
@@ -131,13 +131,13 @@ void LinkedListUser_remove(LinkedListUser *list, int i);
  *
  * @return the index of the id or -1 if not found
  */
-int LinkedListUser_findIndexById(LinkedListUser list, const char* id);
+int LinkedListUser_findIndexById(LinkedListUser list, const char *id);
 
 /**
  * Get the pointer to user with the id from the list
  *
  * @return the pointer to user with the id or NULL if not found
  */
-User* LinkedListUser_findPointerById(LinkedListUser list, const char* id);
+User *LinkedListUser_findPointerById(LinkedListUser list, const char *id);
 
 #endif

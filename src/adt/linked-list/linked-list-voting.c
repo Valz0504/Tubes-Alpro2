@@ -4,9 +4,11 @@
 
 LinkedListVoting LinkedListVoting_new()
 {
-    LinkedListVoting list;
-    list.front = NULL;
-    list.back = NULL;
+    LinkedListVoting list = {
+        .length = 0,
+        .front = NULL,
+        .back = NULL
+    };
 
     return list;
 }

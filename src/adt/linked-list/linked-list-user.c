@@ -4,9 +4,11 @@
 
 LinkedListUser LinkedListUser_new()
 {
-    LinkedListUser list;
-    list.front = NULL;
-    list.back = NULL;
+    LinkedListUser list = {
+        .length = 0,
+        .front = NULL,
+        .back = NULL
+    };
 
     return list;
 }

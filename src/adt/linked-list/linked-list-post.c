@@ -4,9 +4,11 @@
 
 LinkedListPost LinkedListPost_new()
 {
-    LinkedListPost list;
-    list.front = NULL;
-    list.back = NULL;
+    LinkedListPost list = {
+        .length = 0,
+        .front = NULL,
+        .back = NULL
+    };
 
     return list;
 }

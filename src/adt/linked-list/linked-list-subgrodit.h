@@ -1,14 +1,14 @@
 #ifndef LINKEDLISTSUBGRODIT_H
 #define LINKEDLISTSUBGRODIT_H
 
-#include "adt/subgrodit/subgrodit.h"
 #include "adt/boolean.h"
+#include "adt/subgrodit/subgrodit.h"
 #include <stdlib.h>
 
 typedef struct LinkedListSubgroditNode {
     Subgrodit value;
-    struct LinkedListSubgroditNode *next;
-    struct LinkedListSubgroditNode *prev;
+    LinkedListSubgroditNode *next;
+    LinkedListSubgroditNode *prev;
 } LinkedListSubgroditNode;
 
 typedef struct LinkedListSubgrodit {
@@ -131,13 +131,13 @@ void LinkedListSubgrodit_remove(LinkedListSubgrodit *list, int i);
  *
  * @return the index of the id or -1 if not found
  */
-int LinkedListSubgrodit_findIndexById(LinkedListSubgrodit list, const char* id);
+int LinkedListSubgrodit_findIndexById(LinkedListSubgrodit list, const char *id);
 
 /**
  * Get the pointer to subgrodit with the id from the list
  *
  * @return the pointer to subgrodit with the id or NULL if not found
  */
-Subgrodit* LinkedListSubgrodit_findPointerById(LinkedListSubgrodit list, const char* id);
+Subgrodit *LinkedListSubgrodit_findPointerById(LinkedListSubgrodit list, const char *id);
 
 #endif
