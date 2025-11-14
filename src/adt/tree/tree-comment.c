@@ -49,6 +49,7 @@ void TreeComment_addChildTree(TreeComment *tree, TreeComment childTree)
     }
 
     childTree.parent = tree;
+    childTree.comment.parent_comment_id = tree->comment.comment_id;
     LinkedListTreeComment_pushBack(tree->children, childTree);
 }
 
