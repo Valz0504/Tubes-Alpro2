@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../adt-datetime/adt-datetime.h"
+#include "adt/datetime/datetime.h"
 
 #define MAX_ID 50
 #define MAX_LENGTH 255

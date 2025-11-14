@@ -1,4 +1,4 @@
-#include "adt-comment.h"
+#include "adt/comment/comment.h"
 
 comment createComment(int comment_id, const char* post_id, const char* author_id, int parent_comment_id, const char* content)
 {
