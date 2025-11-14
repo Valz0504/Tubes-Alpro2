@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "adt-user/adt-user.h"
+#include "adt/user/user.h"
 
 typedef struct
 {

@@ -1,4 +1,4 @@
-#include "adt-user.h"
+#include "adt/user/user.h"
 
 user createUser(const char* user_id, const char* username, const char* password, int karma, dateTime created_at)
 {

@@ -1,4 +1,4 @@
-#include "adt-post.h"
+#include "adt/post/post.h"
 
 post createPost(const char* post_id, const char* subgrodit_id, const char* author_id, const char* title, const char* content, dateTime created_at)
 {
