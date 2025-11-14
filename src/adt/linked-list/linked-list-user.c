@@ -281,3 +281,36 @@ User* LinkedListUser_findPointerById(LinkedListUser list, const char* id)
         return NULL;;
     }
 }
+
+
+int LinkedListUser_findIndexByUsername(LinkedListUser list, const char* username)
+{
+    LinkedListUserNode *node = list.front;
+    int i = 0;
+    while (i < list.length && node != NULL && strcmp(node->value.username, username) != 0) {
+        node = node->next;
+        i++;
+    }
+    if (node != NULL && strcmp(node->value.username, username) != 0) {
+        return i;
+    }
+    else {
+        return -1;
+    }
+}
+
+User* LinkedListUser_findPointerByUsername(LinkedListUser list, const char* username)
+{
+    LinkedListUserNode *node = list.front;
+    int i = 0;
+    while (i < list.length && node != NULL && strcmp(node->value.username, username) != 0) {
+        node = node->next;
+        i++;
+    }
+    if (node != NULL && strcmp(node->value.username, username) != 0) {
+        return &node->value;
+    }
+    else {
+        return NULL;;
+    }
+}

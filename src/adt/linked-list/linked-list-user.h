@@ -140,4 +140,18 @@ int LinkedListUser_findIndexById(LinkedListUser list, const char *id);
  */
 User *LinkedListUser_findPointerById(LinkedListUser list, const char *id);
 
+/**
+ * Get the index of first occurrence of an username from the list
+ *
+ * @return the index of the username or -1 if not found
+ */
+int LinkedListUser_findIndexByUsername(LinkedListUser list, const char *username);
+
+/**
+ * Get the pointer to user with the username from the list
+ *
+ * @return the pointer to user with the username or NULL if not found
+ */
+User *LinkedListUser_findPointerByUsername(LinkedListUser list, const char *username);
+
 #endif
