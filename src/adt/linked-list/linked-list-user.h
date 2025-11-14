@@ -133,4 +133,11 @@ void LinkedListUser_remove(LinkedListUser *list, int i);
  */
 int LinkedListUser_findIndexById(LinkedListUser list, const char* id);
 
+/**
+ * Get the pointer to user with the id from the list
+ *
+ * @return the pointer to user with the id or NULL if not found
+ */
+User* LinkedListUser_findPointerById(LinkedListUser list, const char* id);
+
 #endif

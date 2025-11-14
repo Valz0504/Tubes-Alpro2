@@ -263,3 +263,19 @@ int LinkedListUser_findIndexById(LinkedListUser list, const char* id)
         return -1;
     }
 }
+
+User* LinkedListUser_findPointerById(LinkedListUser list, const char* id)
+{
+    LinkedListUserNode *node = list.front;
+    int i = 0;
+    while (i < list.length && node != NULL && strcmp(node->value.user_id, id) != 0) {
+        node = node->next;
+        i++;
+    }
+    if (node != NULL && strcmp(node->value.user_id, id) != 0) {
+        return &node->value;
+    }
+    else {
+        return NULL;;
+    }
+}
