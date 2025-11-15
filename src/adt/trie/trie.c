@@ -1,7 +1,7 @@
 #ifndef TRIE_H
 #define TIRE_H
 
-#include "adt/tree/trie.h"
+#include "adt/trie/trie.h"
 #include "adt/boolean.h"
 #include "adt/macro.h"
 #include <stdlib.h>
