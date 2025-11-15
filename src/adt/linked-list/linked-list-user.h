@@ -24,7 +24,7 @@ typedef struct LinkedListUser {
  *
  * @return empty list
  */
-LinkedListUser LinkedListUser_new();
+LinkedListUser LinkedListUser_create();
 
 /**
  * Emptying the list. Deallocating every node.

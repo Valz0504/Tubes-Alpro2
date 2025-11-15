@@ -24,7 +24,7 @@ typedef struct LinkedListSubgrodit {
  *
  * @return empty list
  */
-LinkedListSubgrodit LinkedListSubgrodit_new();
+LinkedListSubgrodit LinkedListSubgrodit_create();
 
 /**
  * Emptying the list. Deallocating every node.

@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-LinkedListTreeComment LinkedListTreeComment_new()
+LinkedListTreeComment LinkedListTreeComment_create()
 {
     LinkedListTreeComment list = {
         .length = 0,

@@ -3,13 +3,13 @@
 #include "adt/linked-list/linked-list-tree-comment.h"
 #include <stdlib.h>
 
-TreeComment TreeComment_new(Comment comment)
+TreeComment TreeComment_create(Comment comment)
 {
     TreeComment tree = {
         .comment = comment,
         .parent = NULL,
         .children = malloc(sizeof(LinkedListTreeComment))};
-    *tree.children = LinkedListTreeComment_new();
+    *tree.children = LinkedListTreeComment_create();
 
     return tree;
 }
@@ -40,14 +40,14 @@ void TreeComment_setValue(TreeComment *tree, Comment value)
 
 void TreeComment_addChildValue(TreeComment *tree, Comment value)
 {
-    TreeComment_addChildTree(tree, TreeComment_new(value));
+    TreeComment_addChildTree(tree, TreeComment_create(value));
 }
 
 void TreeComment_addChildTree(TreeComment *tree, TreeComment childTree)
 {
     if (tree->children == NULL) {
         tree->children = malloc(sizeof(LinkedListTreeComment));
-        *tree->children = LinkedListTreeComment_new();
+        *tree->children = LinkedListTreeComment_create();
     }
 
     childTree.parent = tree;

@@ -24,7 +24,7 @@ typedef struct LinkedListVoting {
  *
  * @return empty list
  */
-LinkedListVoting LinkedListVoting_new();
+LinkedListVoting LinkedListVoting_create();
 
 /**
  * Emptying the list. Deallocating every node.

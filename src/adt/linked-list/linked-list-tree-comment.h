@@ -24,7 +24,7 @@ typedef struct LinkedListTreeComment {
  *
  * @return empty list
  */
-LinkedListTreeComment LinkedListTreeComment_new();
+LinkedListTreeComment LinkedListTreeComment_create();
 
 /**
  * Emptying the list. Deallocating every node.

@@ -2,13 +2,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-LinkedListPost LinkedListPost_new()
+LinkedListPost LinkedListPost_create()
 {
     LinkedListPost list = {
         .length = 0,
         .front = NULL,
-        .back = NULL
-    };
+        .back = NULL};
 
     return list;
 }
@@ -250,7 +249,7 @@ void LinkedListPost_remove(LinkedListPost *list, int i)
     }
 }
 
-int LinkedListPost_findIndexById(LinkedListPost list, const char* id)
+int LinkedListPost_findIndexById(LinkedListPost list, const char *id)
 {
     LinkedListPostNode *node = list.front;
     int i = 0;
@@ -266,7 +265,7 @@ int LinkedListPost_findIndexById(LinkedListPost list, const char* id)
     }
 }
 
-Post* LinkedListPost_findPointerById(LinkedListPost list, const char* id)
+Post *LinkedListPost_findPointerById(LinkedListPost list, const char *id)
 {
     LinkedListPostNode *node = list.front;
     int i = 0;
@@ -278,6 +277,7 @@ Post* LinkedListPost_findPointerById(LinkedListPost list, const char* id)
         return &node->value;
     }
     else {
-        return NULL;;
+        return NULL;
+        ;
     }
 }

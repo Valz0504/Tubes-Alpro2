@@ -23,7 +23,7 @@ typedef struct LinkedListInt {
  *
  * @return empty list
  */
-LinkedListInt LinkedListInt_new();
+LinkedListInt LinkedListInt_create();
 
 /**
  * Emptying the list. Deallocating every node.

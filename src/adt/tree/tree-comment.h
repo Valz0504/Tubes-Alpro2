@@ -20,7 +20,7 @@ typedef struct TreeComment {
  *
  * @return new tree
  */
-TreeComment TreeComment_new(Comment comment);
+TreeComment TreeComment_create(Comment comment);
 
 /**
  * Deallocating every child node.

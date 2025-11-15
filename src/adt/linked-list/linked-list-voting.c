@@ -2,13 +2,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-LinkedListVoting LinkedListVoting_new()
+LinkedListVoting LinkedListVoting_create()
 {
     LinkedListVoting list = {
         .length = 0,
         .front = NULL,
-        .back = NULL
-    };
+        .back = NULL};
 
     return list;
 }

@@ -24,7 +24,7 @@ typedef struct LinkedListPost {
  *
  * @return empty list
  */
-LinkedListPost LinkedListPost_new();
+LinkedListPost LinkedListPost_create();
 
 /**
  * Emptying the list. Deallocating every node.

@@ -2,13 +2,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-LinkedListSubgrodit LinkedListSubgrodit_new()
+LinkedListSubgrodit LinkedListSubgrodit_create()
 {
     LinkedListSubgrodit list = {
         .length = 0,
         .front = NULL,
-        .back = NULL
-    };
+        .back = NULL};
 
     return list;
 }
@@ -250,7 +249,7 @@ void LinkedListSubgrodit_remove(LinkedListSubgrodit *list, int i)
     }
 }
 
-int LinkedListSubgrodit_findIndexById(LinkedListSubgrodit list, const char* id)
+int LinkedListSubgrodit_findIndexById(LinkedListSubgrodit list, const char *id)
 {
     LinkedListSubgroditNode *node = list.front;
     int i = 0;
@@ -266,7 +265,7 @@ int LinkedListSubgrodit_findIndexById(LinkedListSubgrodit list, const char* id)
     }
 }
 
-Subgrodit* LinkedListSubgrodit_findPointerById(LinkedListSubgrodit list, const char* id)
+Subgrodit *LinkedListSubgrodit_findPointerById(LinkedListSubgrodit list, const char *id)
 {
     LinkedListSubgroditNode *node = list.front;
     int i = 0;
@@ -278,6 +277,7 @@ Subgrodit* LinkedListSubgrodit_findPointerById(LinkedListSubgrodit list, const c
         return &node->value;
     }
     else {
-        return NULL;;
+        return NULL;
+        ;
     }
 }

@@ -2,13 +2,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-LinkedListUser LinkedListUser_new()
+LinkedListUser LinkedListUser_create()
 {
     LinkedListUser list = {
         .length = 0,
         .front = NULL,
-        .back = NULL
-    };
+        .back = NULL};
 
     return list;
 }
@@ -250,7 +249,7 @@ void LinkedListUser_remove(LinkedListUser *list, int i)
     }
 }
 
-int LinkedListUser_findIndexById(LinkedListUser list, const char* id)
+int LinkedListUser_findIndexById(LinkedListUser list, const char *id)
 {
     LinkedListUserNode *node = list.front;
     int i = 0;
@@ -266,7 +265,7 @@ int LinkedListUser_findIndexById(LinkedListUser list, const char* id)
     }
 }
 
-User* LinkedListUser_findPointerById(LinkedListUser list, const char* id)
+User *LinkedListUser_findPointerById(LinkedListUser list, const char *id)
 {
     LinkedListUserNode *node = list.front;
     int i = 0;
@@ -278,12 +277,12 @@ User* LinkedListUser_findPointerById(LinkedListUser list, const char* id)
         return &node->value;
     }
     else {
-        return NULL;;
+        return NULL;
+        ;
     }
 }
 
-
-int LinkedListUser_findIndexByUsername(LinkedListUser list, const char* username)
+int LinkedListUser_findIndexByUsername(LinkedListUser list, const char *username)
 {
     LinkedListUserNode *node = list.front;
     int i = 0;
@@ -299,7 +298,7 @@ int LinkedListUser_findIndexByUsername(LinkedListUser list, const char* username
     }
 }
 
-User* LinkedListUser_findPointerByUsername(LinkedListUser list, const char* username)
+User *LinkedListUser_findPointerByUsername(LinkedListUser list, const char *username)
 {
     LinkedListUserNode *node = list.front;
     int i = 0;
@@ -311,6 +310,7 @@ User* LinkedListUser_findPointerByUsername(LinkedListUser list, const char* user
         return &node->value;
     }
     else {
-        return NULL;;
+        return NULL;
+        ;
     }
 }
