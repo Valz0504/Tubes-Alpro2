@@ -7,6 +7,7 @@ LinkedListUser LinkedListUser_new()
     LinkedListUser list;
     list.front = NULL;
     list.back = NULL;
+    list.length = 0;
 
     return list;
 }
@@ -148,10 +149,19 @@ void LinkedListUser_pushBack(LinkedListUser *list, User value)
 {
     LinkedListUserNode *newNode = malloc(sizeof(LinkedListUserNode));
     newNode->value = value;
-    newNode->prev = list->back;
     newNode->next = NULL;
-    list->back->next = newNode;
-    list->back = newNode;
+    newNode->prev = list->back;
+
+    if (list->back == NULL) {
+        // List masih kosong
+        list->front = newNode;
+        list->back = newNode;
+    } else {
+        // List sudah ada isi
+        list->back->next = newNode;
+        list->back = newNode;
+    }
+
     list->length++;
 }
 
@@ -256,7 +266,7 @@ int LinkedListUser_findIndexById(LinkedListUser list, const char* id)
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.user_id, id) != 0) {
+    if (node != NULL && strcmp(node->value.user_id, id) == 0) {
         return i;
     }
     else {
@@ -272,10 +282,10 @@ User* LinkedListUser_findPointerById(LinkedListUser list, const char* id)
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.user_id, id) != 0) {
+    if (node != NULL && strcmp(node->value.user_id, id) == 0) {
         return &node->value;
     }
     else {
-        return NULL;;
+        return NULL;
     }
 }
