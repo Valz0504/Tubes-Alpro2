@@ -7,7 +7,7 @@
 #include "adt/boolean.h"
 #include "mesinkarakter.h"
 
-#define NMax 2048
+#define MAX_WORD 2048
 #define BLANK ' '
 #define NEWLINE '\n'
 #define COMMA ','
@@ -16,7 +16,7 @@
 
 typedef struct
 {
-   char TabWord[NMax]; /* container penyimpan kata, indeks yang dipakai [0..NMax-1] */
+   char TabWord[MAX_WORD]; /* container penyimpan kata, indeks yang dipakai [0..MAX_WORD-1] */
    int Length;
 } Word;
 

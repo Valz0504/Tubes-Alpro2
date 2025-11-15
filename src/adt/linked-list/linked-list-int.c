@@ -1,11 +1,12 @@
 #include "adt/linked-list/linked-list-int.h"
 #include <stdlib.h>
 
-LinkedListInt LinkedListInt_new()
+LinkedListInt LinkedListInt_create()
 {
-    LinkedListInt list;
-    list.front = NULL;
-    list.back = NULL;
+    LinkedListInt list = {
+        .length = 0,
+        .front = NULL,
+        .back = NULL};
 
     return list;
 }

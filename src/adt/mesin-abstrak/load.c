@@ -34,7 +34,7 @@ void loadPost() {
                 currentWord.Length = 0;
                 while (!EOP && currentChar != QUOTATION)
                 {
-                    if (currentWord.Length < NMax)
+                    if (currentWord.Length < MAX_WORD)
                     { 
                         currentWord.TabWord[currentWord.Length++] = currentChar;
                         ADV();
@@ -55,7 +55,7 @@ void loadPost() {
                 currentWord.Length = 0;
                 while (!EOP && currentChar != QUOTATION)
                 {
-                    if (currentWord.Length < NMax)
+                    if (currentWord.Length < MAX_WORD)
                     { 
                         currentWord.TabWord[currentWord.Length++] = currentChar;
                         ADV();
@@ -219,7 +219,7 @@ void loadComment() {
                 currentWord.Length = 0;
                 while (!EOP && currentChar != QUOTATION)
                 {
-                    if (currentWord.Length < NMax)
+                    if (currentWord.Length < MAX_WORD)
                     { 
                         currentWord.TabWord[currentWord.Length++] = currentChar;
                         ADV();

@@ -1,8 +1,8 @@
 #ifndef LINKEDLISTVOTING_H
 #define LINKEDLISTVOTING_H
 
-#include "adt/voting/voting.h"
 #include "adt/boolean.h"
+#include "adt/voting/voting.h"
 #include <stdlib.h>
 
 typedef struct LinkedListVotingNode {
@@ -24,7 +24,7 @@ typedef struct LinkedListVoting {
  *
  * @return empty list
  */
-LinkedListVoting LinkedListVoting_new();
+LinkedListVoting LinkedListVoting_create();
 
 /**
  * Emptying the list. Deallocating every node.

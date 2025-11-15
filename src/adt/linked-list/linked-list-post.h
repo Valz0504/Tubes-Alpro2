@@ -1,8 +1,8 @@
 #ifndef LINKEDLISTPOST_H
 #define LINKEDLISTPOST_H
 
-#include "adt/post/post.h"
 #include "adt/boolean.h"
+#include "adt/post/post.h"
 #include <stdlib.h>
 
 typedef struct LinkedListPostNode {
@@ -24,7 +24,7 @@ typedef struct LinkedListPost {
  *
  * @return empty list
  */
-LinkedListPost LinkedListPost_new();
+LinkedListPost LinkedListPost_create();
 
 /**
  * Emptying the list. Deallocating every node.
@@ -131,13 +131,13 @@ void LinkedListPost_remove(LinkedListPost *list, int i);
  *
  * @return the index of the id or -1 if not found
  */
-int LinkedListPost_findIndexById(LinkedListPost list, const char* id);
+int LinkedListPost_findIndexById(LinkedListPost list, const char *id);
 
 /**
  * Get the pointer to post with the id from the list
  *
  * @return the pointer to post with the id or NULL if not found
  */
-Post* LinkedListPost_findPointerById(LinkedListPost list, const char* id);
+Post *LinkedListPost_findPointerById(LinkedListPost list, const char *id);
 
 #endif
