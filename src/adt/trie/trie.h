@@ -1,0 +1,44 @@
+#ifndef TRIE_H
+#define TIRE_H
+
+#include "adt/boolean.h"
+#include "adt/macro.h"
+
+#ifndef TRIE_CHAR
+#define TRIE_CHAR 96
+
+#endif
+
+typedef struct Trie {
+    char value[MAX_LENGTH];
+    struct Trie *next[TRIE_CHAR];
+} Trie;
+
+/**
+ * Create a new trie
+ *
+ * @return new trie
+ */
+Trie Trie_create();
+
+/**
+ * Deallocate trie and emptying the value
+ */
+void Trie_free(Trie *trie);
+
+/**
+ * Insert a string to the trie
+ */
+void Trie_insert(Trie *trie, char *str);
+
+/**
+ * Remove a string in the trie
+ */
+void Trie_remove(Trie *trie, char *str);
+
+/**
+ * Check if a string is in the trie
+ */
+boolean Trie_isPresent(Trie *trie, char *str);
+
+#endif

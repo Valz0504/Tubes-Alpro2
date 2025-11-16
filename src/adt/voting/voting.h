@@ -1,3 +1,5 @@
+#ifndef VOTING_H
+#define VOTING_H    
 #include <stdio.h>
 #include "adt/user/user.h"
 
@@ -15,3 +17,5 @@ typedef struct
 #define VoteType(v)         (v).vote_type
 
 Voting createVoting(int user_id, const char* target_type, const char* target_id, const char* vote_type);
+
+#endif
