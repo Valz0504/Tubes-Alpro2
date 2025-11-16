@@ -1,3 +1,5 @@
+#include <stdio.h>
+// #include "mesinkata.h"
 #include "adt/mesin-abstrak/mesinkata.h"
 #include <stdio.h>
 

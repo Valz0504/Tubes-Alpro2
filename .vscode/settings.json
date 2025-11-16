@@ -3,6 +3,8 @@
         "stdio.h": "c",
         "load.h": "c",
         "mesinkarakter.h": "c",
-        "boolean.h": "c"
+        "boolean.h": "c",
+        "config.h": "c",
+        "mesinkata.h": "c"
     }
 }

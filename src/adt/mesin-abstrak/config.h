@@ -1,4 +1,8 @@
+#include <string.h>
+// #include "mesinkata.h"
 #include "adt/mesin-abstrak/mesinkata.h"
+// #include "../datetime/datetime.h"
+#include "adt/datetime/datetime.h"
 
 /* State masing-masing CSV agar memudahkan melacak sedang membaca apa */
 
@@ -59,3 +63,23 @@ void loadComment();
 void loadSubgroddit();
 
 void loadSocial();
+
+boolean isUserID();
+
+boolean isPostID();
+
+boolean isSubgrodditID();
+
+boolean isTargetPost();
+
+boolean isUpVote();
+
+int parseUserID();
+
+int parsePostID();
+
+int parseSubgrodditID();
+
+int parseInteger();
+
+DateTime parseCreatedAt();
