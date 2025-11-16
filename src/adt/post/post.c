@@ -11,5 +11,6 @@ Post createPost(const char* post_id, const char* subgrodit_id, const char* autho
     CreatedAtPost(p) = created_at;
     Upvotes(p) = 0;
     Downvotes(p) = 0;
+    Comments(p) = TreeComment_create(createComment(-1, post_id, "", -1, "")); // Root comment
     return p;
 }

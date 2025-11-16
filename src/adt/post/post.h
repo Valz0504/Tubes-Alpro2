@@ -3,6 +3,8 @@
 #include <stdio.h>
 #include <string.h>
 #include "adt/user/user.h"
+#include "adt/tree/tree-comment.h"
+
 
 typedef struct
 {
@@ -14,6 +16,8 @@ typedef struct
     DateTime created_at;
     int upvotes;
     int downvotes;
+
+    TreeComment comments;
 }Post;
 
 #define PostId(p)          (p).post_id
@@ -24,6 +28,7 @@ typedef struct
 #define CreatedAtPost(p)   (p).created_at
 #define Upvotes(p)         (p).upvotes
 #define Downvotes(p)       (p).downvotes
+#define Comments(p)        (p).comments
 
 Post createPost(const char* post_id, const char* subgrodit_id, const char* author_id, const char* title, const char* content, DateTime created_at);
 
