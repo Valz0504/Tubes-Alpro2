@@ -35,4 +35,10 @@ void ADVWORD();
 
 void CopyWord();
 
+void RESETWORD();
+
+boolean isWordEqual(Word w, char *str);
+
+boolean isStringInteger(Word w);
+
 #endif

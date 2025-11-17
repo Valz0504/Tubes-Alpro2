@@ -23,6 +23,7 @@ void STARTWORD(char *filename)
     else {
         EndWord = false;
         CopyWord();
+        IgnoreBlanks();
     }
 }
 
@@ -40,6 +41,18 @@ void ADVWORD()
     if (EOP && isFileMode) EndWord = true;
 }
 
+void RESETWORD()
+{
+    while (!EOP && currentChar != MARK) {
+        ADV();
+    }
+    if (currentChar == MARK) {
+        ADV();
+    }
+    EndWord = false;
+    currentWord.Length = 0;
+}
+
 void CopyWord()
 {
     currentWord.Length = 0;
@@ -50,7 +63,10 @@ void CopyWord()
                 ADV();
             }
             else
-                break;
+            break;
+        }
+        if (currentChar == COMMA || currentChar == NEWLINE) {
+            ADV();
         }
     }
     else {
@@ -63,7 +79,20 @@ void CopyWord()
                 break;
         }
     }
-    if (currentChar == COMMA || currentChar == NEWLINE) {
-        ADV();
+}
+
+boolean isWordEqual(Word w, char *str) {
+    int i = 0;
+    while (i < w.Length && str[i] != '\0') {
+        if (w.TabWord[i] != str[i]) return false;
+        i++;
     }
+    return (i == w.Length && str[i] == '\0');
+}
+
+boolean isStringInteger(Word w) {
+    for (int i = 0; i < w.Length; i++) {
+        if (w.TabWord[i] - '0' < 0 || w.TabWord[i] - '0' > 9) return false;
+    }
+    return true;
 }

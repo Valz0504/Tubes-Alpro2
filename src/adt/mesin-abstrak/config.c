@@ -2,27 +2,43 @@
 #include "adt/mesin-abstrak/config.h"
 
 boolean isUserID() {
+    if (currentWord.Length < 4) return false;
     char pattern[4] = "USER";
     for (int i = 0; i < 4; i++) {
         if (currentWord.TabWord[i] != pattern[i]) return false;
     }
+    for (int i = 4; i < currentWord.Length; i++) {
+        if (currentWord.TabWord[i] - '0' < 0 || currentWord.TabWord[i] - '0' > 9) return false;
+    } 
     return true;
 }
 
 boolean isPostID() {
-    return (currentWord.TabWord[0] == 'P');
+    boolean firstLetter = (currentWord.TabWord[0] == 'P');
+    if (firstLetter) {
+        for (int i = 1; i < currentWord.Length; i++) {
+            if (currentWord.TabWord[i] - '0' < 0 || currentWord.TabWord[i] - '0' > 9) return false;
+        }
+        return true;
+    } else return false;
 }
 
 boolean isSubgrodditID() {
-    return (currentWord.TabWord[0] == 'S');
+    boolean firstLetter = (currentWord.TabWord[0] == 'S');
+    if (firstLetter) {
+        for (int i = 1; i < currentWord.Length; i++) {
+            if (currentWord.TabWord[i] - '0' < 0 || currentWord.TabWord[i] - '0' > 9) return false;
+        }
+        return true;
+    } else return false;
 }
 
 boolean isTargetPost() {
-    return (strncmp(currentWord.TabWord, "POST", 4) == 0);
+    return (isWordEqual(currentWord, "POST"));
 }
 
 boolean isUpVote() {
-    return (strncmp(currentWord.TabWord, "UPVOTE", 6) == 0);
+    return (isWordEqual(currentWord, "UPVOTE"));
 }
 
 int parseUserID() {

@@ -33,7 +33,6 @@ void ADV()
        if (isFileMode) fclose(pita);
        return;
     }
-
     if (!isFileMode) {
        EOP = (currentChar == MARK);
     } else {
