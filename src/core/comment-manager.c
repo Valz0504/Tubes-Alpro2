@@ -1,7 +1,7 @@
 #include "comment-manager.h"
 #include "adt/linked-list/linked-list-tree-comment.h"
 
-void commentOnPost(const char* author_id, const char* post_id, const char* content, int parent_comment_id, LinkedListPost* posts){
+void commentOnPost(const char* author_id, const char* post_id, const char* content, int parent_comment_id, LinkedListPost* posts, LinkedListComment* comments){
     // Cek apakah postingan ada
     Post* p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL){
@@ -13,13 +13,11 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
     if (parent_comment_id == -1){
         // Tambah komentar langsung pada post
         int new_comment_id = 1; // ID komentar baru
-        
-        while (TreeComment_findTreeById(&Comments(*p), new_comment_id) != NULL) {
+        while (LinkedListComment_find(*comments, new_comment_id) != -1) {
             new_comment_id++;
         }
-        
         Comment new_comment = createComment(new_comment_id, post_id, author_id, -1, content);
-        
+        LinkedListComment_pushBack(comments, new_comment);        
         TreeComment_addChildValue(&Comments(*p), new_comment);
         
         printf("Komentar berhasil ditambahkan ke post %s.\n", post_id);
@@ -33,16 +31,17 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
         }
         // Tambah komentar pada parent_tree
         int new_comment_id = 1; // ID komentar baru
-        while (TreeComment_findTreeById(&Comments(*p), new_comment_id) != NULL) {
+        while (LinkedListComment_find(*comments, new_comment_id) != -1) {
             new_comment_id++;
         }
         Comment new_comment = createComment(new_comment_id, post_id, author_id, parent_comment_id, content);
+        LinkedListComment_pushBack(comments, new_comment);
         TreeComment_addChildValue(parent_tree, new_comment);
         printf("Komentar berhasil ditambahkan ke komentar %d.\n", parent_comment_id);
     }
 }
 
-void deleteComment(TreeComment* comment, const char* post_id, int comment_id, const char* author_id, LinkedListPost* posts){
+void deleteComment(TreeComment* comment, const char* post_id, int comment_id, const char* author_id, LinkedListPost* posts, LinkedListComment* comments){
     // Cek apakah postingan ada
     Post* p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL){
@@ -65,6 +64,7 @@ void deleteComment(TreeComment* comment, const char* post_id, int comment_id, co
 
     // Hapus komentar
     TreeComment_removeChildTree(&Comments(*p), comment_id);
+    LinkedListComment_remove(comments, LinkedListComment_find(*comments, comment_id));
     printf("Komentar dengan ID %d dan semua reply di bawahnya berhasil dihapus dari post %s.\n", comment_id, post_id);
 
 }
