@@ -7,7 +7,7 @@
 #define MAX_LENGTH 255
 #define MAX_PASSWORD 20
 
-typedef struct
+typedef struct User
 {
     char user_id[MAX_ID];
     char username[MAX_LENGTH];

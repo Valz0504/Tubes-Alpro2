@@ -151,8 +151,16 @@ void LinkedListPost_pushBack(LinkedListPost *list, Post value)
     newNode->value = value;
     newNode->prev = list->back;
     newNode->next = NULL;
-    list->back->next = newNode;
-    list->back = newNode;
+    
+    if (list->back == NULL) {
+        // List masih kosong
+        list->front = newNode;
+        list->back = newNode;
+    } else {
+        // List sudah ada isi
+        list->back->next = newNode;
+        list->back = newNode;
+    }
     list->length++;
 }
 
@@ -257,7 +265,7 @@ int LinkedListPost_findIndexById(LinkedListPost list, const char *id)
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.post_id, id) != 0) {
+    if (node != NULL && strcmp(node->value.post_id, id) == 0) {
         return i;
     }
     else {
@@ -273,11 +281,10 @@ Post *LinkedListPost_findPointerById(LinkedListPost list, const char *id)
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.post_id, id) != 0) {
+    if (node != NULL && strcmp(node->value.post_id, id) == 0) {
         return &node->value;
     }
     else {
         return NULL;
-        ;
     }
 }
