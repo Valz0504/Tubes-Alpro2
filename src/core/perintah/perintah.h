@@ -5,6 +5,8 @@
 
 // #include "../../adt/mesin-abstrak/config.h"
 #include "adt/mesin-abstrak/config.h"
+#include "core/users/users.h"
+#include "core/profil/profil.h"
 
 typedef enum {
     COMMAND_REGISTER,
@@ -33,6 +35,8 @@ typedef enum {
     COMMAND_LOAD,
     COMMAND_INVALID
 } Command_State;
+
+LinkedListUser listUserGlobal;
 
 Command_State findState(Word perintah);
 

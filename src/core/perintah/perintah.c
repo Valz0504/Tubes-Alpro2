@@ -38,9 +38,7 @@ void inputCommand() {
         case COMMAND_REGISTER:
             {
                 if (currentChar == MARK) {
-                    // masuk ke prosedur register
-
-                    // debug
+                    registerUser(&listUserGlobal);
                     printf("Masuk ke dalam register!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
@@ -50,9 +48,7 @@ void inputCommand() {
         case COMMAND_LOGIN:
             {
                 if (currentChar == MARK) {
-                    // masuk ke prosedur login
-
-                    // debug
+                    loginUser(listUserGlobal);
                     printf("Masuk ke dalam login!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
@@ -62,9 +58,7 @@ void inputCommand() {
         case COMMAND_LOGOUT:
             {
                 if (currentChar == MARK) {
-                    // masuk ke prosedur logout
-
-                    // debug
+                    logoutUser();
                     printf("Masuk ke dalam logout!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
@@ -74,9 +68,7 @@ void inputCommand() {
         case COMMAND_QUIT:
             {
                 if (currentChar == MARK) {
-                    // masuk ke prosedur quit
-
-                    // debug
+                    quit();
                     printf("Masuk ke dalam quit!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
@@ -97,9 +89,7 @@ void inputCommand() {
                 }
 
                 Word name = currentWord;
-                // masuk ke prosedur profile
-
-                // debug
+                validasiProfil(listUserGlobal, currentWord);
                 printf("Masuk ke profile!\n\n");
                 break;
             }
