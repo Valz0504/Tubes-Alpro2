@@ -6,11 +6,11 @@
 
 #ifndef TRIE_CHAR
 #define TRIE_CHAR 96
-
 #endif
 
 typedef struct Trie {
     char value[MAX_LENGTH + 1];
+    boolean caseSensitive;
     struct Trie *next[TRIE_CHAR];
 } Trie;
 

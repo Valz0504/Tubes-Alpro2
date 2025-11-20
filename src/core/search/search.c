@@ -1,0 +1,93 @@
+#include "core/search/search.h"
+#include "adt/linked-list/linked-list-post.h"
+#include "adt/linked-list/linked-list-subgrodit.h"
+#include "adt/linked-list/linked-list-user.h"
+#include "adt/trie/trie.h"
+
+Trie usernameDictionary;
+Trie postTitleDictionary;
+Trie subgrodditNameDictionary;
+
+void initializeDictionary(LinkedListUser listUser, LinkedListPost listPost, LinkedListSubgroddit listSubgroddit)
+{
+    static boolean hasBeenInitialized = false;
+
+    // Initialize username dictionary
+    if (hasBeenInitialized) Trie_free(&usernameDictionary);
+    usernameDictionary = Trie_create();
+    LinkedListUserNode *userNode = listUser.front;
+    while (userNode != NULL) {
+        Trie_insert(&usernameDictionary, userNode->value.username);
+        userNode = userNode->next;
+    }
+
+    // Initialize post title dictionary
+    if (hasBeenInitialized) Trie_free(&postTitleDictionary);
+    postTitleDictionary = Trie_create();
+    LinkedListPostNode *postNode = listPost.front;
+    while (postNode != NULL) {
+        Trie_insert(&postTitleDictionary, postNode->value.title);
+        postNode = postNode->next;
+    }
+
+    // Initialize subgroddit name dictionary
+    if (hasBeenInitialized) Trie_free(&subgrodditNameDictionary);
+    subgrodditNameDictionary = Trie_create();
+    LinkedListSubgrodditNode *subgrodditNode = listSubgroddit.front;
+    while (subgrodditNode != NULL) {
+        Trie_insert(&subgrodditNameDictionary, subgrodditNode->value.nama);
+        subgrodditNode = subgrodditNode->next;
+    }
+
+    hasBeenInitialized = true;
+}
+
+void searchUser(const char *username)
+{
+    printf("Menampilkan hasil pencarian user dengan prefix \"%s\"...\n", username);
+    Trie *prefixDictionary = Trie_findTrie(&usernameDictionary, username);
+    if (prefixDictionary == NULL) {
+        printf("Tidak ada user dengan prefix \"%s\"\n", username);
+    }
+    else {
+        outputAllEntry(prefixDictionary, 1);
+    }
+}
+
+void searchPost(const char *postTitle)
+{
+    printf("Menampilkan hasil pencarian post dengan prefix \"%s\"...\n", postTitle);
+    Trie *prefixDictionary = Trie_findTrie(&postTitleDictionary, postTitle);
+    if (prefixDictionary == NULL) {
+        printf("Tidak ada post dengan prefix \"%s\"\n", postTitle);
+    }
+    else {
+        outputAllEntry(prefixDictionary, 1);
+    }
+}
+
+void searchSubgroddit(const char *subgrodditName)
+{
+    printf("Menampilkan hasil pencarian subgroddit dengan prefix \"%s\"...\n", subgrodditName);
+    Trie *prefixDictionary = Trie_findTrie(&subgrodditNameDictionary, subgrodditName);
+    if (prefixDictionary == NULL) {
+        printf("Tidak ada subgroddit dengan prefix \"%s\"\n", subgrodditName);
+    }
+    else {
+        outputAllEntry(prefixDictionary, 1);
+    }
+}
+
+int outputAllEntry(Trie *dictionary, int number)
+{
+    if (dictionary == NULL) return number;
+    if (!strIsEmpty(dictionary->value)) {
+        printf("%d. %s\n", number++, dictionary->value);
+    }
+    for (int i = 0; i < TRIE_CHAR; i++) {
+        if (dictionary->next[i] != NULL) {
+            number = outputAllEntry(dictionary->next[i], number);
+        }
+    }
+    return number;
+}

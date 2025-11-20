@@ -8,6 +8,7 @@ Trie Trie_create()
 {
     Trie trie = {
         .value = {[0 ... MAX_LENGTH - 1] = 0},
+        .caseSensitive = false,
         .next = {[0 ... TRIE_CHAR - 1] = NULL}};
 
     return trie;
@@ -27,11 +28,17 @@ void Trie_insert(Trie *trie, char *str)
 {
     int n = strLength(str);
     for (int i = 0; i < n; i++) {
-        if (trie->next[str[i] - 32] == NULL) {
-            trie->next[str[i] - 32] = malloc(sizeof(Trie));
-            *trie->next[str[i] - 32] = Trie_create();
+        char c = str[i];
+        if (!trie->caseSensitive) {
+            if ('A' <= c && c <= 'Z') {
+                c -= 'A' - 'a';
+            }
         }
-        trie = trie->next[str[i] - 32];
+        if (trie->next[c - 32] == NULL) {
+            trie->next[c - 32] = malloc(sizeof(Trie));
+            *trie->next[c - 32] = Trie_create();
+        }
+        trie = trie->next[c - 32];
     }
     strNCopy(trie->value, str, MAX_LENGTH);
 }
@@ -41,7 +48,13 @@ void Trie_remove(Trie *trie, char *str)
     int n = strLength(str);
     for (int i = 0; i < n; i++) {
         if (trie == NULL) break;
-        trie = trie->next[str[i] - 32];
+        char c = str[i];
+        if (!trie->caseSensitive) {
+            if ('A' <= c && c <= 'Z') {
+                c -= 'A' - 'a';
+            }
+        }
+        trie = trie->next[c - 32];
     }
     if (trie != NULL) {
         trie->value[0] = '\0';
@@ -53,7 +66,13 @@ boolean Trie_isPresent(Trie *trie, char *str)
     int n = strLength(str);
     for (int i = 0; i < n; i++) {
         if (trie == NULL) break;
-        trie = trie->next[str[i] - 32];
+        char c = str[i];
+        if (!trie->caseSensitive) {
+            if ('A' <= c && c <= 'Z') {
+                c -= 'A' - 'a';
+            }
+        }
+        trie = trie->next[c - 32];
     }
     if (trie != NULL) {
         return trie->value[0] != '\0';
