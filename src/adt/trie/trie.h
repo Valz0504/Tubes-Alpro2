@@ -1,5 +1,5 @@
 #ifndef TRIE_H
-#define TIRE_H
+#define TRIE_H
 
 #include "adt/boolean.h"
 #include "adt/macro.h"

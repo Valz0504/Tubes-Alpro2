@@ -1,20 +1,25 @@
 #ifndef POST_H
 #define POST_H
-#include <stdio.h>
-#include <string.h>
-#include "adt/user/user.h"
 
-typedef struct
-{
+#include <stdio.h>
+#include "adt/datetime/datetime.h"
+#include "adt/user/user.h"
+#include "adt/subgrodit/subgrodit.h"
+#include "adt/mesin-abstrak/mesinkata.h"
+
+#define MAX_CONTENT_LENGTH 1024
+
+typedef struct {
     char post_id[MAX_ID];
     char subgrodit_id[MAX_ID];
     char author_id[MAX_ID];
     char title[MAX_LENGTH];
-    char* content;
+    char content[MAX_CONTENT_LENGTH];
     DateTime created_at;
     int upvotes;
     int downvotes;
 }Post;
+
 
 #define PostId(p)          (p).post_id
 #define SubgroditIdPost(p) (p).subgrodit_id
@@ -26,5 +31,9 @@ typedef struct
 #define Downvotes(p)       (p).downvotes
 
 Post createPost(const char* post_id, const char* subgrodit_id, const char* author_id, const char* title, const char* content, DateTime created_at);
+
+void inputContent(char *outputBuffer);
+
+void runPost();
 
 #endif

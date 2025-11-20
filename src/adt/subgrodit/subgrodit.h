@@ -2,6 +2,7 @@
 #define SUBGRODIT_H
 #include <stdio.h>
 #include "adt/user/user.h"
+#include "adt/mesin-abstrak/mesinkata.h"
 
 typedef struct
 {
@@ -13,5 +14,7 @@ typedef struct
 #define NamaSubgrodit(sg)    (sg).nama
 
 Subgrodit createSubgrodit(const char* subgrodit_id, const char* nama);
+
+int findSubgrodditIndex(Word wName);
 
 #endif
