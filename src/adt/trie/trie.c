@@ -1,6 +1,3 @@
-#ifndef TRIE_H
-#define TIRE_H
-
 #include "adt/trie/trie.h"
 #include "adt/boolean.h"
 #include "adt/macro.h"
@@ -36,7 +33,7 @@ void Trie_insert(Trie *trie, char *str)
         }
         trie = trie->next[str[i] - 32];
     }
-    strcpy(trie->value, str);
+    strNCopy(trie->value, str, MAX_LENGTH);
 }
 
 void Trie_remove(Trie *trie, char *str)
@@ -75,5 +72,3 @@ Trie *Trie_findTrie(Trie *trie, char *str)
     }
     return trie;
 }
-
-#endif
