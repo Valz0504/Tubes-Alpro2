@@ -10,7 +10,7 @@
 #endif
 
 typedef struct Trie {
-    char value[MAX_LENGTH];
+    char value[MAX_LENGTH + 1];
     struct Trie *next[TRIE_CHAR];
 } Trie;
 
@@ -40,5 +40,10 @@ void Trie_remove(Trie *trie, char *str);
  * Check if a string is in the trie
  */
 boolean Trie_isPresent(Trie *trie, char *str);
+
+/**
+ * Get pointer to a trie with corresponding key
+ */
+Trie *Trie_findTrie(Trie *trie, char *str);
 
 #endif

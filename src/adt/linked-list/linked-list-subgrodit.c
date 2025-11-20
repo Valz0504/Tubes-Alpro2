@@ -1,6 +1,6 @@
 #include "adt/linked-list/linked-list-subgrodit.h"
+#include "utils/string/string.h"
 #include <stdlib.h>
-#include <string.h>
 
 LinkedListSubgrodit LinkedListSubgrodit_create()
 {
@@ -253,11 +253,11 @@ int LinkedListSubgrodit_findIndexById(LinkedListSubgrodit list, const char *id)
 {
     LinkedListSubgroditNode *node = list.front;
     int i = 0;
-    while (i < list.length && node != NULL && strcmp(node->value.subgrodit_id, id) != 0) {
+    while (i < list.length && node != NULL && strCompare(node->value.subgrodit_id, id) != 0) {
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.subgrodit_id, id) != 0) {
+    if (node != NULL && strCompare(node->value.subgrodit_id, id) != 0) {
         return i;
     }
     else {
@@ -269,15 +269,14 @@ Subgrodit *LinkedListSubgrodit_findPointerById(LinkedListSubgrodit list, const c
 {
     LinkedListSubgroditNode *node = list.front;
     int i = 0;
-    while (i < list.length && node != NULL && strcmp(node->value.subgrodit_id, id) != 0) {
+    while (i < list.length && node != NULL && strCompare(node->value.subgrodit_id, id) != 0) {
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.subgrodit_id, id) != 0) {
+    if (node != NULL && strCompare(node->value.subgrodit_id, id) != 0) {
         return &node->value;
     }
     else {
         return NULL;
-        ;
     }
 }

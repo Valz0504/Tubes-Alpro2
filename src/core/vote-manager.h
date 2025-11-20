@@ -5,7 +5,7 @@
 #include "../adt/linked-list/linked-list-user.h"
 #include "../adt/linked-list/linked-list-post.h"
 #include <stdio.h>
-#include <string.h>
+#include "utils/string/string.h"
 
 void upvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedListVoting list, LinkedListUser users, LinkedListPost posts);
 void downvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedListVoting list, LinkedListUser users, LinkedListPost posts);

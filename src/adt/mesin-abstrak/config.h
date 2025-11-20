@@ -1,4 +1,3 @@
-#include <string.h>
 // #include "mesinkata.h"
 #include "adt/mesin-abstrak/mesinkata.h"
 // #include "../datetime/datetime.h"

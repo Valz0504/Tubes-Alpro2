@@ -57,7 +57,7 @@ void deleteComment(TreeComment* comment, const char* post_id, int comment_id, co
     }
 
     // Cek apakah author_id sesuai
-    if (strcmp(AuthorIdComment(target_comment->comment), author_id) != 0){
+    if (strCompare(AuthorIdComment(target_comment->comment), author_id) != 0){
         printf("Anda tidak memiliki izin untuk menghapus komentar ID %d!\n", comment_id);
         return;
     }

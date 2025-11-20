@@ -4,8 +4,8 @@
 #include "adt/trie/trie.h"
 #include "adt/boolean.h"
 #include "adt/macro.h"
+#include "utils/string/string.h"
 #include <stdlib.h>
-#include <string.h>
 
 Trie Trie_create()
 {
@@ -28,7 +28,7 @@ void Trie_free(Trie *trie)
 
 void Trie_insert(Trie *trie, char *str)
 {
-    int n = strlen(str);
+    int n = strLength(str);
     for (int i = 0; i < n; i++) {
         if (trie->next[str[i] - 32] == NULL) {
             trie->next[str[i] - 32] = malloc(sizeof(Trie));
@@ -41,7 +41,7 @@ void Trie_insert(Trie *trie, char *str)
 
 void Trie_remove(Trie *trie, char *str)
 {
-    int n = strlen(str);
+    int n = strLength(str);
     for (int i = 0; i < n; i++) {
         if (trie == NULL) break;
         trie = trie->next[str[i] - 32];
@@ -53,7 +53,7 @@ void Trie_remove(Trie *trie, char *str)
 
 boolean Trie_isPresent(Trie *trie, char *str)
 {
-    int n = strlen(str);
+    int n = strLength(str);
     for (int i = 0; i < n; i++) {
         if (trie == NULL) break;
         trie = trie->next[str[i] - 32];
@@ -64,6 +64,16 @@ boolean Trie_isPresent(Trie *trie, char *str)
     else {
         return false;
     }
+}
+
+Trie *Trie_findTrie(Trie *trie, char *str)
+{
+    int n = strLength(str);
+    for (int i = 0; i < n; i++) {
+        if (trie == NULL) break;
+        trie = trie->next[str[i] - 32];
+    }
+    return trie;
 }
 
 #endif

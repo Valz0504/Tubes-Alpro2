@@ -1,6 +1,6 @@
 #include "adt/linked-list/linked-list-tree-comment.h"
+#include "utils/string/string.h"
 #include <stdlib.h>
-#include <string.h>
 
 LinkedListTreeComment LinkedListTreeComment_create()
 {
@@ -155,7 +155,8 @@ void LinkedListTreeComment_pushBack(LinkedListTreeComment *list, TreeComment val
         // List masih kosong
         list->front = newNode;
         list->back = newNode;
-    } else {
+    }
+    else {
         // List sudah ada isi
         list->back->next = newNode;
         list->back = newNode;

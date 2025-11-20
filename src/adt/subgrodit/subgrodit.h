@@ -1,17 +1,18 @@
 #ifndef SUBGRODIT_H
 #define SUBGRODIT_H
-#include <stdio.h>
 #include "adt/user/user.h"
+#include "utils/string/string.h"
+#include <stdio.h>
 
 typedef struct
 {
-    char subgrodit_id[MAX_ID];
-    char nama[MAX_LENGTH];
-}Subgrodit;
+    char subgrodit_id[MAX_ID + 1];
+    char nama[MAX_LENGTH + 1];
+} Subgrodit;
 
-#define SubgroditId(sg)      (sg).subgrodit_id
-#define NamaSubgrodit(sg)    (sg).nama
+#define SubgroditId(sg) (sg).subgrodit_id
+#define NamaSubgrodit(sg) (sg).nama
 
-Subgrodit createSubgrodit(const char* subgrodit_id, const char* nama);
+Subgrodit createSubgrodit(const char *subgrodit_id, const char *nama);
 
 #endif

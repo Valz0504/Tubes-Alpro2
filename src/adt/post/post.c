@@ -1,12 +1,12 @@
 #include "adt/post/post.h"
 
-Post createPost(const char* post_id, const char* subgrodit_id, const char* author_id, const char* title, const char* content, DateTime created_at)
+Post createPost(const char *post_id, const char *subgrodit_id, const char *author_id, const char *title, const char *content, DateTime created_at)
 {
     Post p;
-    snprintf(PostId(p), MAX_ID, "%s", post_id);
-    snprintf(SubgroditIdPost(p), MAX_ID, "%s", subgrodit_id);
-    snprintf(AuthorId(p), MAX_ID, "%s", author_id);
-    snprintf(Title(p), MAX_LENGTH, "%s", title);
+    strNCopy(PostId(p), post_id, MAX_ID);
+    strNCopy(SubgroditIdPost(p), subgrodit_id, MAX_ID);
+    strNCopy(AuthorId(p), author_id, MAX_ID);
+    strNCopy(Title(p), title, MAX_LENGTH);
     p.content = strdup(content);
     CreatedAtPost(p) = created_at;
     Upvotes(p) = 0;

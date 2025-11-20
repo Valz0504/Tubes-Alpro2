@@ -1,6 +1,6 @@
 #include "adt/linked-list/linked-list-comment.h"
+#include "utils/string/string.h"
 #include <stdlib.h>
-#include <string.h>
 
 LinkedListComment LinkedListComment_create()
 {
@@ -151,17 +151,18 @@ void LinkedListComment_pushBack(LinkedListComment *list, Comment value)
     newNode->value = value;
     newNode->prev = list->back;
     newNode->next = NULL;
-    
+
     if (list->back == NULL) {
         // List masih kosong
         list->front = newNode;
         list->back = newNode;
-    } else {
+    }
+    else {
         // List sudah ada isi
         list->back->next = newNode;
         list->back = newNode;
     }
-    
+
     list->length++;
 }
 
@@ -258,15 +259,15 @@ void LinkedListComment_remove(LinkedListComment *list, int i)
     }
 }
 
-int LinkedListComment_find(LinkedListComment list, int comment_id) {
+int LinkedListComment_find(LinkedListComment list, int comment_id)
+{
     LinkedListCommentNode *curr = list.front;
 
-    for (int i = 0; i< list.length; i++){
-        if (curr->value.comment_id == comment_id){
+    for (int i = 0; i < list.length; i++) {
+        if (curr->value.comment_id == comment_id) {
             return i;
         }
         curr = curr->next;
     }
     return -1;
 }
-

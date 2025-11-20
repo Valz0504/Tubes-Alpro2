@@ -20,7 +20,7 @@
 typedef struct
 {
    char TabWord[MAX_WORD]; /* container penyimpan kata, indeks yang dipakai [0..MAX_WORD-1] */
-   int Length;
+   int Length; 
 } Word;
 
 /* State Mesin Word */

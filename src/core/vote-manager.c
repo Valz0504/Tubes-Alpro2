@@ -8,7 +8,7 @@ void upvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedListV
     }
 
     // Cegah voting pada post sendiri
-    if (strcmp(AuthorId(*p), changeIntUserToString(user_id)) == 0) {
+    if (strCompare(AuthorId(*p), changeIntUserToString(user_id)) == 0) {
         printf("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
         return;
     }
@@ -25,7 +25,7 @@ void upvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedListV
     }
 
     // Sudah pernah vote → cek jenisnya
-    if (strcmp(VoteType(LinkedListVoting_getElement(*votes, idx)), "upvote") == 0) {
+    if (strCompare(VoteType(LinkedListVoting_getElement(*votes, idx)), "upvote") == 0) {
         printf("Anda sudah memberikan upvote pada post [%s].\n", post_id);
     } else {
         Upvotes(*p)++;
@@ -44,7 +44,7 @@ void downvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedLis
     }
 
     // Cegah voting pada post sendiri
-    if (strcmp(AuthorId(*p), changeIntUserToString(user_id)) == 0) {
+    if (strCompare(AuthorId(*p), changeIntUserToString(user_id)) == 0) {
         printf("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
         return;
     }
@@ -61,7 +61,7 @@ void downvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedLis
     }
 
     // Sudah pernah vote → cek jenisnya
-    if (strcmp(VoteType(LinkedListVoting_getElement(*votes, idx)), "downvote") == 0) {
+    if (strCompare(VoteType(LinkedListVoting_getElement(*votes, idx)), "downvote") == 0) {
         printf("Anda sudah memberikan downvote pada post [%s].\n", post_id);
     } else {
         Downvotes(*p)++;
@@ -80,7 +80,7 @@ void undovotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedLis
     }
 
     // Cegah voting pada post sendiri
-    if (strcmp(p->author_id, changeIntUserToString(user_id)) == 0) {
+    if (strCompare(p->author_id, changeIntUserToString(user_id)) == 0) {
         printf("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
         return;
     }
@@ -94,7 +94,7 @@ void undovotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedLis
     }
 
     // Sudah pernah vote → cek jenisnya
-    if (strcmp(VoteType(LinkedListVoting_getElement(*votes, idx)), "upvote") == 0) {
+    if (strCompare(VoteType(LinkedListVoting_getElement(*votes, idx)), "upvote") == 0) {
         Downvotes(*p)--;
         LinkedListVoting_remove(votes, idx);
         decreaseUserKarma(&users, AuthorId(*p), 1); // -2: cancel +1

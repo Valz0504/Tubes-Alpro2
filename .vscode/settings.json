@@ -1,10 +1,17 @@
 {
-    "files.associations": {
-        "stdio.h": "c",
-        "load.h": "c",
-        "mesinkarakter.h": "c",
-        "boolean.h": "c",
-        "config.h": "c",
-        "mesinkata.h": "c"
-    }
+  "files.associations": {
+    "*.yarnproject": "jsonc",
+    "*.pl": "prolog",
+    "stdio.h": "c",
+    "load.h": "c",
+    "mesinkarakter.h": "c",
+    "boolean.h": "c",
+    "config.h": "c",
+    "mesinkata.h": "c",
+    "string.h": "c",
+    "social.h": "c",
+    "subgrodit.h": "c",
+    "voting.h": "c",
+    "vote-manager.h": "c"
+  }
 }
