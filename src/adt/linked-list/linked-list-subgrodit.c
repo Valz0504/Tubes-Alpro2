@@ -2,9 +2,9 @@
 #include "utils/string/string.h"
 #include <stdlib.h>
 
-LinkedListSubgrodit LinkedListSubgrodit_create()
+LinkedListSubgroddit LinkedListSubgrodit_create()
 {
-    LinkedListSubgrodit list = {
+    LinkedListSubgroddit list = {
         .length = 0,
         .front = NULL,
         .back = NULL};
@@ -12,11 +12,11 @@ LinkedListSubgrodit LinkedListSubgrodit_create()
     return list;
 }
 
-void LinkedListSubgrodit_free(LinkedListSubgrodit *list)
+void LinkedListSubgrodit_free(LinkedListSubgroddit *list)
 {
-    LinkedListSubgroditNode *node = list->front;
+    LinkedListSubgrodditNode *node = list->front;
     while (node != NULL) {
-        LinkedListSubgroditNode *temp = node;
+        LinkedListSubgrodditNode *temp = node;
         node = node->next;
         free(temp);
     }
@@ -25,32 +25,32 @@ void LinkedListSubgrodit_free(LinkedListSubgrodit *list)
     list->length = 0;
 }
 
-boolean LinkedListSubgrodit_isEmpty(LinkedListSubgrodit list)
+boolean LinkedListSubgrodit_isEmpty(LinkedListSubgroddit list)
 {
     return list.length == 0;
 }
 
-Subgrodit LinkedListSubgrodit_front(LinkedListSubgrodit list)
+Subgrodit LinkedListSubgrodit_front(LinkedListSubgroddit list)
 {
     return list.front->value;
 }
 
-Subgrodit LinkedListSubgrodit_back(LinkedListSubgrodit list)
+Subgrodit LinkedListSubgrodit_back(LinkedListSubgroddit list)
 {
     return list.back->value;
 }
 
-int LinkedListSubgrodit_length(LinkedListSubgrodit list)
+int LinkedListSubgrodit_length(LinkedListSubgroddit list)
 {
     return list.length;
 }
 
-Subgrodit LinkedListSubgrodit_getElement(LinkedListSubgrodit list, int i)
+Subgrodit LinkedListSubgrodit_getElement(LinkedListSubgroddit list, int i)
 {
     static Subgrodit none; // return value of nothing
     if (i < 0 || i >= list.length) return none;
 
-    LinkedListSubgroditNode *node;
+    LinkedListSubgrodditNode *node;
     if (i < list.length / 2) {
         node = list.front;
         while (i > 0 && node != NULL) {
@@ -69,11 +69,11 @@ Subgrodit LinkedListSubgrodit_getElement(LinkedListSubgrodit list, int i)
     else return node->value;
 }
 
-Subgrodit *LinkedListSubgrodit_getElementPointer(LinkedListSubgrodit list, int i)
+Subgrodit *LinkedListSubgrodit_getElementPointer(LinkedListSubgroddit list, int i)
 {
     if (i < 0 || i >= list.length) return NULL;
 
-    LinkedListSubgroditNode *node;
+    LinkedListSubgrodditNode *node;
     if (i < list.length / 2) {
         node = list.front;
         while (i > 0 && node != NULL) {
@@ -92,11 +92,11 @@ Subgrodit *LinkedListSubgrodit_getElementPointer(LinkedListSubgrodit list, int i
     else return &node->value;
 }
 
-void LinkedListSubgrodit_setElement(LinkedListSubgrodit list, int i, Subgrodit value)
+void LinkedListSubgrodit_setElement(LinkedListSubgroddit list, int i, Subgrodit value)
 {
     if (i < 0 || i >= list.length) return;
 
-    LinkedListSubgroditNode *node;
+    LinkedListSubgrodditNode *node;
     if (i < list.length / 2) {
         node = list.front;
         while (i > 0 && node != NULL) {
@@ -117,9 +117,9 @@ void LinkedListSubgrodit_setElement(LinkedListSubgrodit list, int i, Subgrodit v
     }
 }
 
-void LinkedListSubgrodit_pushFront(LinkedListSubgrodit *list, Subgrodit value)
+void LinkedListSubgrodit_pushFront(LinkedListSubgroddit *list, Subgrodit value)
 {
-    LinkedListSubgroditNode *newNode = malloc(sizeof(LinkedListSubgroditNode));
+    LinkedListSubgrodditNode *newNode = malloc(sizeof(LinkedListSubgrodditNode));
     newNode->value = value;
     newNode->next = list->front;
     newNode->prev = NULL;
@@ -128,11 +128,11 @@ void LinkedListSubgrodit_pushFront(LinkedListSubgrodit *list, Subgrodit value)
     list->length++;
 }
 
-void LinkedListSubgrodit_popFront(LinkedListSubgrodit *list)
+void LinkedListSubgrodit_popFront(LinkedListSubgroddit *list)
 {
     if (list->length == 0) return;
 
-    LinkedListSubgroditNode *frontNode = list->front;
+    LinkedListSubgrodditNode *frontNode = list->front;
     if (list->length == 1) {
         list->front = NULL;
         list->back = NULL;
@@ -145,9 +145,9 @@ void LinkedListSubgrodit_popFront(LinkedListSubgrodit *list)
     list->length--;
 }
 
-void LinkedListSubgrodit_pushBack(LinkedListSubgrodit *list, Subgrodit value)
+void LinkedListSubgrodit_pushBack(LinkedListSubgroddit *list, Subgrodit value)
 {
-    LinkedListSubgroditNode *newNode = malloc(sizeof(LinkedListSubgroditNode));
+    LinkedListSubgrodditNode *newNode = malloc(sizeof(LinkedListSubgrodditNode));
     newNode->value = value;
     newNode->prev = list->back;
     newNode->next = NULL;
@@ -156,11 +156,11 @@ void LinkedListSubgrodit_pushBack(LinkedListSubgrodit *list, Subgrodit value)
     list->length++;
 }
 
-void LinkedListSubgrodit_popBack(LinkedListSubgrodit *list)
+void LinkedListSubgrodit_popBack(LinkedListSubgroddit *list)
 {
     if (list->length == 0) return;
 
-    LinkedListSubgroditNode *backNode = list->back;
+    LinkedListSubgrodditNode *backNode = list->back;
     if (list->length == 1) {
         list->front = NULL;
         list->back = NULL;
@@ -173,7 +173,7 @@ void LinkedListSubgrodit_popBack(LinkedListSubgrodit *list)
     list->length--;
 }
 
-void LinkedListSubgrodit_insert(LinkedListSubgrodit *list, int i, Subgrodit value)
+void LinkedListSubgrodit_insert(LinkedListSubgroddit *list, int i, Subgrodit value)
 {
     if (i < 0 || i > list->length) return;
 
@@ -184,10 +184,10 @@ void LinkedListSubgrodit_insert(LinkedListSubgrodit *list, int i, Subgrodit valu
         LinkedListSubgrodit_pushBack(list, value);
     }
     else {
-        LinkedListSubgroditNode *newNode = malloc(sizeof(LinkedListSubgroditNode));
+        LinkedListSubgrodditNode *newNode = malloc(sizeof(LinkedListSubgrodditNode));
         newNode->value = value;
 
-        LinkedListSubgroditNode *node;
+        LinkedListSubgrodditNode *node;
         if (i < list->length / 2) {
             node = list->front;
             while (i > 0 && node != NULL) {
@@ -214,7 +214,7 @@ void LinkedListSubgrodit_insert(LinkedListSubgrodit *list, int i, Subgrodit valu
     }
 }
 
-void LinkedListSubgrodit_remove(LinkedListSubgrodit *list, int i)
+void LinkedListSubgrodit_remove(LinkedListSubgroddit *list, int i)
 {
     if (i < 0 || i >= list->length) return;
 
@@ -225,7 +225,7 @@ void LinkedListSubgrodit_remove(LinkedListSubgrodit *list, int i)
         LinkedListSubgrodit_popBack(list);
     }
     else {
-        LinkedListSubgroditNode *node;
+        LinkedListSubgrodditNode *node;
         if (i < list->length / 2) {
             node = list->front;
             while (i > 0 && node != NULL) {
@@ -249,9 +249,9 @@ void LinkedListSubgrodit_remove(LinkedListSubgrodit *list, int i)
     }
 }
 
-int LinkedListSubgrodit_findIndexById(LinkedListSubgrodit list, const char *id)
+int LinkedListSubgrodit_findIndexById(LinkedListSubgroddit list, const char *id)
 {
-    LinkedListSubgroditNode *node = list.front;
+    LinkedListSubgrodditNode *node = list.front;
     int i = 0;
     while (i < list.length && node != NULL && strCompare(node->value.subgrodit_id, id) != 0) {
         node = node->next;
@@ -265,9 +265,9 @@ int LinkedListSubgrodit_findIndexById(LinkedListSubgrodit list, const char *id)
     }
 }
 
-Subgrodit *LinkedListSubgrodit_findPointerById(LinkedListSubgrodit list, const char *id)
+Subgrodit *LinkedListSubgrodit_findPointerById(LinkedListSubgroddit list, const char *id)
 {
-    LinkedListSubgroditNode *node = list.front;
+    LinkedListSubgrodditNode *node = list.front;
     int i = 0;
     while (i < list.length && node != NULL && strCompare(node->value.subgrodit_id, id) != 0) {
         node = node->next;
