@@ -71,17 +71,7 @@ int LinkedListStr_length(LinkedListStr list);
  * @param i index
  * @return the value of i-th element or 0 if i is out of bound
  */
-const char *LinkedListStr_getElement(LinkedListStr list, int i);
-
-/**
- * Get the pointer to the value of i-th element from the list.
- * Returns 0 if i is out of bound (i < 0 or i >= list.length).
- *
- * @param list linked list str
- * @param i index
- * @return the pointer to the value of i-th element or NULL if i is out of bound
- */
-char *LinkedListStr_getElementPointer(LinkedListStr list, int i);
+char *LinkedListStr_getElement(LinkedListStr list, int i);
 
 /**
  * Change the value of i-th element from the list.

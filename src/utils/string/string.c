@@ -1,13 +1,19 @@
+#include "utils/string/string.h"
+#include "adt/boolean.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include "adt/boolean.h"
-#include "utils/string/string.h"
 
 int strLength(const char *str)
 {
     int i = 0;
-    while (str[i] != '\0') i++;
+    while (str[i] != '\0')
+        i++;
     return i;
+}
+
+boolean strIsEmpty(const char *str)
+{
+    return str == NULL || str[0] == '\0';
 }
 
 int strCompare(const char *str1, const char *str2)
@@ -34,13 +40,22 @@ int strICompare(const char *str1, const char *str2)
     return c1 - c2;
 }
 
-void strNCopy(char* dest, const char* src, int maxCopied) {
+void strNCopy(char *dest, const char *src, int maxCopied)
+{
     int i = 0;
     while (i < maxCopied && src[i] != '\0') {
         dest[i] = src[i];
         i++;
     }
     dest[i] = '\0';
+}
+
+char *strDuplicate(const char *str)
+{
+    int n = strLength(str);
+    char *newStr = malloc(sizeof(char) * (n + 1));
+    strNCopy(newStr, str, n);
+    return newStr;
 }
 
 boolean strIsAlphaOnly(const char *str)

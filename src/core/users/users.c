@@ -2,14 +2,14 @@
 
 void registerUser(LinkedListUser* listUser) {
     User user;
-    char username[255], password[20];
+    char username[MAX_LENGTH + 1], password[MAX_PASSWORD + 1];
     DateTime dateTime;
     printf("======== REGISTER ========\n");
     printf("Masukan username:\n");
     STARTWORD(NULL);
     if (currentChar == MARK){
         if (LinkedListUser_findIndexByUsername(*listUser, currentWord.TabWord) == -1){
-            strcpy(username, currentWord.TabWord);
+            strNCopy(username, currentWord.TabWord, MAX_LENGTH);
         }else{
             printf("Username sudah digunakan");
             return;
@@ -23,13 +23,13 @@ void registerUser(LinkedListUser* listUser) {
             if (currentWord.Length < 8 || currentWord.Length > 20){
                 printf("panjang password harus diantara 8-20 karakter\n");
             }else{
-                strcpy(password, currentWord.TabWord);
+                strNCopy(password, currentWord.TabWord, MAX_PASSWORD);
                 break;
             }
         }
         RESETWORD();
     }
-    if (username != NULL && password != NULL){
+    if (!strIsEmpty(username) && !strIsEmpty(password)){
         user = createUser(NULL, username, password, 0, dateTime);
         LinkedListUser_pushBack(listUser, user);
         printf("User berhasil didaftarka\n");

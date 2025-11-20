@@ -5,7 +5,7 @@ Trie postTitleDictionary;
 Trie subgrodditNameDictionary;
 
 void searchUser(const char* username) {
-    Trie* prefixTrie = usernameDictionary.
+    // Trie* prefixTrie = usernameDictionary.
 }
 
 void searchPost(const char* postTitle) {
