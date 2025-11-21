@@ -1,7 +1,25 @@
-// #include "mesinkata.h"
+#ifndef CONFIG_H
+#define CONFIG_H
+
 #include "adt/mesin-abstrak/mesinkata.h"
-// #include "../datetime/datetime.h"
-#include "adt/datetime/datetime.h"
+#include "adt/linked-list/linked-list-user.h"
+#include "adt/linked-list/linked-list-post.h"
+#include "adt/linked-list/linked-list-subgrodit.h"
+#include "adt/linked-list/linked-list-tree-comment.h"
+#include "adt/linked-list/linked-list-voting.h"
+
+
+/* Extern global variable supaya bisa dipake di tempat lain */
+extern LinkedListUser globalListUser;
+extern LinkedListTreeComment globalListTreeComment;
+extern LinkedListPost globalListPost;
+extern LinkedListSubgroddit globalListSubgroddit;
+extern LinkedListVoting globalListVoting;
+
+extern int increasingUserID;
+extern int increasingPostID;
+extern int increasingSubgrodditID;
+extern int increasingCommentID;
 
 /* State masing-masing CSV agar memudahkan melacak sedang membaca apa */
 
@@ -63,6 +81,8 @@ void loadSubgroddit();
 
 void loadSocial();
 
+void buildDataPath(char *dest, const char *filename);
+
 boolean isUserID();
 
 boolean isPostID();
@@ -82,3 +102,5 @@ int parseSubgrodditID();
 int parseInteger();
 
 DateTime parseCreatedAt();
+
+#endif

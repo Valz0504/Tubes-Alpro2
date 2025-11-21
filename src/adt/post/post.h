@@ -11,7 +11,7 @@ typedef struct
     char subgrodit_id[MAX_ID+1];
     char author_id[MAX_ID+1];
     char title[MAX_LENGTH+1];
-    char *content;
+    char content[MAX_LENGTH+1];
     DateTime created_at;
     int upvotes;
     int downvotes;

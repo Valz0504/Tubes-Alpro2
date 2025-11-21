@@ -8,6 +8,20 @@ Trie usernameDictionary;
 Trie postTitleDictionary;
 Trie subgrodditNameDictionary;
 
+int outputAllEntry(Trie *dictionary, int number)
+{
+    if (dictionary == NULL) return number;
+    if (!strIsEmpty(dictionary->value)) {
+        printf("%d. %s\n", number++, dictionary->value);
+    }
+    for (int i = 0; i < TRIE_CHAR; i++) {
+        if (dictionary->next[i] != NULL) {
+            number = outputAllEntry(dictionary->next[i], number);
+        }
+    }
+    return number;
+}
+
 void initializeDictionary(LinkedListUser listUser, LinkedListPost listPost, LinkedListSubgroddit listSubgroddit)
 {
     static boolean hasBeenInitialized = false;
@@ -76,18 +90,4 @@ void searchSubgroddit(const char *subgrodditName)
     else {
         outputAllEntry(prefixDictionary, 1);
     }
-}
-
-int outputAllEntry(Trie *dictionary, int number)
-{
-    if (dictionary == NULL) return number;
-    if (!strIsEmpty(dictionary->value)) {
-        printf("%d. %s\n", number++, dictionary->value);
-    }
-    for (int i = 0; i < TRIE_CHAR; i++) {
-        if (dictionary->next[i] != NULL) {
-            number = outputAllEntry(dictionary->next[i], number);
-        }
-    }
-    return number;
 }

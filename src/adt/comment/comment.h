@@ -10,7 +10,7 @@ typedef struct
     char post_id[MAX_ID + 1];
     char author_id[MAX_ID + 1];
     int parent_comment_id;
-    char *content;
+    char content[MAX_ID + 1];
     int upvotes;
     int downvotes;
 } Comment;

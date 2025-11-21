@@ -1,4 +1,5 @@
 #include "main.h"
+#include "adt/mesin-abstrak/config.h"
 
 int main() {
     printf("================================================================\n");
@@ -22,6 +23,12 @@ int main() {
     printf("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠉⠉⠀⠈⠉⠉⠉⠀⠀⠀⠀⠀⠀\n");
     printf("          \\(^_^)/  You got this!\n");
 
+    loadUser();
+    loadSubgroddit();
+    loadPost();
+    loadComment();
+    // loadSocial();
+    // loadVoting();
     inputCommand();
     return 0;
 }

@@ -284,5 +284,5 @@ void LinkedListVoting_update(LinkedListVoting *list, int i, const char *new_vote
         j++;
     }
 
-    strcpy(curr->value.vote_type, new_vote_type);
+    strNCopy(curr->value.vote_type, new_vote_type, strLength(new_vote_type));
 }

@@ -44,6 +44,7 @@ boolean isUpVote() {
 int parseUserID() {
     int result = 0;
     for (int i = 4; i < currentWord.Length; i++) {
+        if (currentWord.TabWord[i] == '\r') continue;
         result *= 10;
         result += (currentWord.TabWord[i] - '0');
     }
@@ -53,6 +54,7 @@ int parseUserID() {
 int parsePostID() {
     int result = 0;
     for (int i = 1; i < currentWord.Length; i++) {
+        if (currentWord.TabWord[i] == '\r') continue;
         result *= 10;
         result += (currentWord.TabWord[i] - '0');
     }
@@ -62,6 +64,7 @@ int parsePostID() {
 int parseSubgrodditID() {
     int result = 0;
     for (int i = 1; i < currentWord.Length; i++) {
+        if (currentWord.TabWord[i] == '\r') continue;
         result *= 10;
         result += (currentWord.TabWord[i] - '0');
     }
@@ -70,11 +73,22 @@ int parseSubgrodditID() {
 
 int parseInteger() {
     int result = 0;
-    for (int i = 0; i < currentWord.Length; i++) {
-        result *= 10;
-        result += (currentWord.TabWord[i] - '0');
+    if (currentWord.TabWord[0] == '-') {
+        for (int i = 1; i < currentWord.Length; i++) {
+            if (currentWord.TabWord[i] == '\r') continue;
+            result *= 10;
+            result += (currentWord.TabWord[i] - '0');
+        }
+        return result * -1;
+    } else 
+    {
+        for (int i = 0; i < currentWord.Length; i++) {
+            if (currentWord.TabWord[i] == '\r') continue;
+            result *= 10;
+            result += (currentWord.TabWord[i] - '0');
+        }
+        return result;
     }
-    return result;
 }
 
 DateTime parseCreatedAt() {
@@ -92,6 +106,7 @@ DateTime parseCreatedAt() {
     Create_At_State state = CREATED_AT_EXPECT_YEAR;
     int temp = 0;
     for (int i = 0; i < currentWord.Length; i++) {
+        if (currentWord.TabWord[i] == '\r') continue;
         if (currentWord.TabWord[i] == DASH || currentWord.TabWord[i] == COLON || currentWord.TabWord[i] == BLANK) 
         {
             switch (state)
@@ -133,4 +148,25 @@ DateTime parseCreatedAt() {
     }
 
     return result;
+}
+
+void buildDataPath(char *dest, const char *filename) {
+    int i = 0;
+    const char *prefix = "data/";
+    
+    // Copy "data/"
+    while (prefix[i] != '\0') {
+        dest[i] = prefix[i];
+        i++;
+    }
+    
+    // Copy filename
+    int j = 0;
+    while (filename[j] != '\0') {
+        dest[i] = filename[j];
+        i++;
+        j++;
+    }
+    
+    dest[i] = '\0';
 }

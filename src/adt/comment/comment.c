@@ -7,7 +7,7 @@ Comment createComment(int comment_id, const char *post_id, const char *author_id
     strNCopy(PostIdComment(c), post_id, MAX_ID);
     strNCopy(AuthorIdComment(c), author_id, MAX_ID);
     ParentCommentId(c) = parent_comment_id;
-    c.content = strDuplicate(content);
+    sprintf(c.content, "%s", content);
     UpvotesComment(c) = 0;
     DownvotesComment(c) = 0;
     return c;

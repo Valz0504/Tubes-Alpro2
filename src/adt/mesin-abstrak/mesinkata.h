@@ -37,6 +37,8 @@ void CopyWord();
 
 void RESETWORD();
 
+char* wordToString(Word w);
+
 boolean isWordEqual(Word w, char *str);
 
 boolean isStringInteger(Word w);
