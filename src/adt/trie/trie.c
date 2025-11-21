@@ -24,7 +24,7 @@ void Trie_free(Trie *trie)
     }
 }
 
-void Trie_insert(Trie *trie, char *str)
+void Trie_insert(Trie *trie, const char *str)
 {
     int n = strLength(str);
     for (int i = 0; i < n; i++) {
@@ -43,7 +43,7 @@ void Trie_insert(Trie *trie, char *str)
     strNCopy(trie->value, str, MAX_LENGTH);
 }
 
-void Trie_remove(Trie *trie, char *str)
+void Trie_remove(Trie *trie, const char *str)
 {
     int n = strLength(str);
     for (int i = 0; i < n; i++) {
@@ -61,7 +61,7 @@ void Trie_remove(Trie *trie, char *str)
     }
 }
 
-boolean Trie_isPresent(Trie *trie, char *str)
+boolean Trie_isPresent(Trie *trie, const char *str)
 {
     int n = strLength(str);
     for (int i = 0; i < n; i++) {
@@ -82,7 +82,7 @@ boolean Trie_isPresent(Trie *trie, char *str)
     }
 }
 
-Trie *Trie_findTrie(Trie *trie, char *str)
+Trie *Trie_findTrie(Trie *trie, const char *str)
 {
     int n = strLength(str);
     for (int i = 0; i < n; i++) {
