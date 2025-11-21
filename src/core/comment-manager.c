@@ -12,10 +12,14 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
     // Cek apakah parent_comment_id adalah -1 (komentar langsung pada post)
     if (parent_comment_id == -1){
         // Tambah komentar langsung pada post
-        int new_comment_id = 1; // ID komentar baru
-        while (LinkedListComment_find(*comments, new_comment_id) != -1) {
-            new_comment_id++;
+        int new_comment_id;
+        if (comments->length == 0){
+            new_comment_id = 1; // ID komentar baru
         }
+        else {
+            new_comment_id = LinkedListComment_getElementPointer(*comments, comments->length-1)->comment_id + 1; // ID komentar baru
+        }
+        
         Comment new_comment = createComment(new_comment_id, post_id, author_id, -1, content);
         LinkedListComment_pushBack(comments, new_comment);        
         TreeComment_addChildValue(&Comments(*p), new_comment);
@@ -30,9 +34,12 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
             return;
         }
         // Tambah komentar pada parent_tree
-        int new_comment_id = 1; // ID komentar baru
-        while (LinkedListComment_find(*comments, new_comment_id) != -1) {
-            new_comment_id++;
+        int new_comment_id;
+        if (comments->length == 0){
+            new_comment_id = 1; // ID komentar baru
+        }
+        else {
+            new_comment_id = LinkedListComment_getElementPointer(*comments, comments->length-1)->comment_id + 1; // ID komentar baru
         }
         Comment new_comment = createComment(new_comment_id, post_id, author_id, parent_comment_id, content);
         LinkedListComment_pushBack(comments, new_comment);
@@ -72,37 +79,40 @@ void deleteComment(TreeComment* comment, const char* post_id, int comment_id, co
 void TreeComment_print(TreeComment *node, int depth, int isLast, LinkedListUser users) {
     if (node == NULL) return;
 
-    // Print garis indentasi
+    // Print indentasi
     for (int i = 0; i < depth; i++) {
-        if (i == depth - 1)
-            printf("%s", isLast ? "|_ " : "|-- ");
-        else
-            printf("|   ");
+        printf("%s", (i == depth - 1)
+                     ? (isLast ? "|__ " : "|-- ")
+                     : "|   ");
     }
 
     User *author = LinkedListUser_findPointerById(users, node->comment.author_id);
 
-    // Print informasi komentar
     printf("[%d] (%s): %s\n",
         node->comment.comment_id,
-        author != NULL ? author->username : node->comment.author_id,
+        author ? author->username : node->comment.author_id,
         node->comment.content
     );
+
+    // Print vote info di bawah komentar, bukan sebagai sibling child
     for (int i = 0; i < depth; i++) {
-        printf("|   ");
+        printf("%s", (i == depth - 1) ? "    " : "│   ");
     }
+    printf("   upvotes: %d, downvotes: %d\n",
+        node->comment.upvotes,
+        node->comment.downvotes
+    );
 
-    printf("upvotes: %d, downvotes: %d\n", node->comment.upvotes, node->comment.downvotes);
-
-    // Ambil jumlah anak
-    int childCount = LinkedListTreeComment_length(*node->children);
-
-    // DFS
+    // Child
+    int count = LinkedListTreeComment_length(*node->children);
     int idx = 0;
-    for (LinkedListTreeCommentNode *p = node->children->front; p != NULL; p = p->next) {
-        idx++;
-        int lastChild = (idx == childCount);
-        TreeComment_print(&p->value, depth + 1, lastChild, users);
+
+    for (LinkedListTreeCommentNode *p = node->children->front;
+         p != NULL;
+         p = p->next)
+    {
+        int last = (++idx == count);
+        TreeComment_print(&p->value, depth + 1, last, users);
     }
 }
 

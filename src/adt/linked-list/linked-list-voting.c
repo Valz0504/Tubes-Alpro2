@@ -257,15 +257,34 @@ void LinkedListVoting_remove(LinkedListVoting *list, int i)
             free(node);
         }
     }
+    list->length--;
 }
 
-int LinkedListVoting_find(LinkedListVoting list, int user_id, const char *target_id)
+int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id, const char* targetType, const char *target_id)
 {
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
-        if (curr->value.user_id == user_id && strCompare(curr->value.target_id, target_id) == 0) {
-            return i;
-        }
+        if (strCompare(curr->value.target_type, targetType) == 0 ){
+            if (curr->value.user_id == user_id && strCompare(curr->value.target_id.post_id, target_id) == 0) {
+                return i;
+            }
+        }      
+        curr = curr->next;
+    }
+
+    return -1;
+}
+
+int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id, const char* targetType, int target_id)
+{   
+    
+    LinkedListVotingNode *curr = list.front;
+    for (int i = 0; i < list.length; i++) {
+        if (strCompare(curr->value.target_type, "COMMENT") == 0 ){
+            if (curr->value.user_id == user_id && curr->value.target_id.comment_id == target_id) {
+                return i;
+            }
+        }      
         curr = curr->next;
     }
 

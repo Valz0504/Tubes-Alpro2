@@ -132,6 +132,12 @@ void LinkedListComment_remove(LinkedListComment *list, int i);
  */
 int LinkedListComment_find(LinkedListComment list, int comment_id);
 
+/**
+ * Find the pointer to the comment with corresponding comment_id.
+ * Returns NULL if not found.
+ */
+Comment *LinkedListComment_findPointerById(LinkedListComment list, int comment_id);
+
 
 
 
