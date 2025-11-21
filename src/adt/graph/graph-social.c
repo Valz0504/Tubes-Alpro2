@@ -1,0 +1,52 @@
+
+#include "adt/graph/graph-social.h"
+#include "adt/boolean.h"
+#include "adt/linked-list/linked-list-social.h"
+#include "adt/trie/trie-list-str.h"
+#include <stdlib.h>
+
+void GraphSocial_create()
+{
+    GraphSocial graph;
+    graph.socialList = LinkedListSocial_create();
+    graph.followerList = TrieListStr_create();
+    graph.followingList = TrieListStr_create();
+    return graph;
+}
+
+void GraphSocial_free(GraphSocial *graph)
+{
+    LinkedListSocial_free(&graph->socialList);
+    TrieListStr_free(&graph->followerList);
+    TrieListStr_free(&graph->followingList);
+}
+
+void GraphSocial_addEdge(GraphSocial *graph, Social edge)
+{
+    LinkedListSocial_pushBack(&graph->socialList, edge);
+    LinkedListStr_pushBack(TrieListStr_findValue(&graph->followerList, edge.following_id), edge.follower_id);
+    LinkedListStr_pushBack(TrieListStr_findValue(&graph->followingList, edge.follower_id), edge.following_id);
+}
+
+void GraphSocial_removeEdge(GraphSocial *graph, Social edge)
+{
+    LinkedListSocial_remove(&graph->socialList, LinkedListSocial_findIndex(graph->socialList, edge));
+    LinkedListStr *followerList = TrieListStr_findValue(&graph->followerList, edge.following_id);
+    if (followerList != NULL) {
+        LinkedListStr_remove(followerList, edge.follower_id);
+    }
+    LinkedListStr *followingList = TrieListStr_findValue(&graph->followingList, edge.follower_id);
+    if (followingList != NULL) {
+        LinkedListStr_remove(followingList, edge.following_id);
+    }
+}
+
+LinkedListStr *GraphSocial_getFollowers(GraphSocial *graph, const char *userId)
+{
+    return TrieListStr_findValue(&graph->followerList, userId);
+}
+
+LinkedListStr *GraphSocial_getFollowings(GraphSocial *graph, const char *userId)
+{
+    return TrieListStr_findValue(&graph->followingList, userId);
+}
