@@ -7,7 +7,7 @@ Post createPost(const char *post_id, const char *subgrodit_id, const char *autho
     strNCopy(SubgroditIdPost(p), subgrodit_id, MAX_ID);
     strNCopy(AuthorId(p), author_id, MAX_ID);
     strNCopy(Title(p), title, MAX_LENGTH);
-    p.content = strdup(content);
+    p.content = strDuplicate(content);
     CreatedAtPost(p) = created_at;
     Upvotes(p) = 0;
     Downvotes(p) = 0;

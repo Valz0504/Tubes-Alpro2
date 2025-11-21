@@ -8,8 +8,11 @@ typedef struct
 {
     int user_id;
     char target_type[MAX_LENGTH + 1];
-    char target_id[MAX_ID + 1];
     char vote_type[MAX_LENGTH + 1];
+    union {
+        char post_id[20];    // untuk target_type = POST
+        int comment_id;      // untuk target_type = COMMENT
+    } target_id;
 } Voting;
 
 #define UserIdVote(v) (v).user_id
@@ -17,6 +20,7 @@ typedef struct
 #define TargetId(v) (v).target_id
 #define VoteType(v) (v).vote_type
 
-Voting createVoting(int user_id, const char *target_type, const char *target_id, const char *vote_type);
+Voting createVotingPost(int user_id, const char *post_id, const char *vote_type);
+Voting createVotingComment(int user_id, int comment_id, const char *vote_type);
 
 #endif

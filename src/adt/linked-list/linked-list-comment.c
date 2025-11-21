@@ -271,3 +271,19 @@ int LinkedListComment_find(LinkedListComment list, int comment_id)
     }
     return -1;
 }
+
+Comment *LinkedListComment_findPointerById(LinkedListComment list, int comment_id)
+{
+    LinkedListCommentNode *node = list.front;
+    int i = 0;
+    while (i < list.length && node != NULL && node->value.comment_id != comment_id) {
+        node = node->next;
+        i++;
+    }
+    if (node != NULL && node->value.comment_id == comment_id) {
+        return &node->value;
+    }
+    else {
+        return NULL;
+    }
+}
