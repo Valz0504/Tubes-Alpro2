@@ -7,6 +7,7 @@ LinkedListTreeComment globalListTreeComment;
 LinkedListPost globalListPost;
 LinkedListSubgroddit globalListSubgroddit;
 LinkedListVoting globalListVoting;
+LinkedListStr globalListStr;
 LinkedListSocial globalListSocial;
 
 int increasingUserID = -1;
@@ -14,10 +15,10 @@ int increasingPostID = -1;
 int increasingSubgrodditID = -1;
 int increasingCommentID = -1;
 
-void loadPost() {
+void loadPost(const char *folder) {
     Post_CSV_State state = POST_EXPECT_POST_ID;
     char path[256];
-    buildDataPath(path, "post.csv");
+    buildDataPath(path, folder, "post.csv");
     STARTWORD(path);
     while (currentChar != NEWLINE) ADV();
     ADV();
@@ -119,7 +120,8 @@ void loadPost() {
                         title.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(post.title, "%s", wordToString(title));
-    
+                    LinkedListStr_pushBack(&globalListStr, post.title);
+
                     // debug
                     printf("Title: %s\n", post.title);
     
@@ -216,10 +218,10 @@ void loadPost() {
     }
 }
 
-void loadUser() {
+void loadUser(const char *folder) {
     User_CSV_State state = USER_EXPECT_USER_ID;
     char path[256];
-    buildDataPath(path, "user.csv");
+    buildDataPath(path, folder, "user.csv");
     STARTWORD(path);
     while (currentChar != NEWLINE) ADV();
     ADV();
@@ -254,6 +256,7 @@ void loadUser() {
                         username.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(user.username, "%s", wordToString(username));
+                    LinkedListStr_pushBack(&globalListStr, user.username);
 
                     // debug
                     printf("Username: %s\n", user.username);
@@ -305,11 +308,10 @@ void loadUser() {
     }
 }
 
-// TODO
-void loadVoting() {
+void loadVoting(const char *folder) {
     Voting_CSV_State state = VOTING_EXPECT_USER_ID;
     char path[256];
-    buildDataPath(path, "voting.csv");
+    buildDataPath(path, folder, "voting.csv");
     STARTWORD(path);
     while (currentChar != NEWLINE) ADV();
     ADV();
@@ -403,10 +405,10 @@ void loadVoting() {
     }
 }
 
-void loadComment() {
+void loadComment(const char *folder) {
     Comment_CSV_State state = COMMENT_EXPECT_COMMENT_ID;
     char path[256];
-    buildDataPath(path, "comment.csv");
+    buildDataPath(path, folder, "comment.csv");
     STARTWORD(path);    
     while (currentChar != NEWLINE) ADV();
     ADV();
@@ -550,10 +552,10 @@ void loadComment() {
     }
 }
 
-void loadSubgroddit() {
+void loadSubgroddit(const char *folder) {
     Subgroddit_CSV_State state = SUBGRODDIT_EXPECT_SUBGRODDIT_ID;
     char path[256];
-    buildDataPath(path, "subgroddit.csv");
+    buildDataPath(path, folder, "subgroddit.csv");
     STARTWORD(path);
     while (currentChar != NEWLINE) ADV();
     ADV();
@@ -589,6 +591,7 @@ void loadSubgroddit() {
                         name.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(subgroddit.nama, "%s", wordToString(name));
+                    LinkedListStr_pushBack(&globalListStr, subgroddit.nama);
 
                     // debug
                     printf("Name: %s\n\n", subgroddit.nama);
@@ -602,11 +605,11 @@ void loadSubgroddit() {
     }
 }
 
-// TODO
-void loadSocial() {
+// TO-DO
+void loadSocial(const char *folder) {
     Social_CSV_State state = SOCIAL_EXPECT_FOLLOWER_ID;
     char path[256];
-    buildDataPath(path, "social.csv");
+    buildDataPath(path, folder, "social.csv");
     STARTWORD(path);
     while (currentChar != NEWLINE) ADV();
     ADV();
@@ -645,4 +648,45 @@ void loadSocial() {
                 }
         }
     }
+}
+
+void initLoad()
+{   
+    printf("Masukkan nama folder yang hendak dimuat: ");
+
+    STARTWORD(NULL);
+
+    if (currentChar != MARK) {
+        printf("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
+        return;
+    }
+
+    char folderName[MAX_LENGTH + 1];
+    int idx = 0, i = 0;
+    while (i < currentWord.Length) {
+        if (currentWord.TabWord[i] == NEWLINE) {
+            i++; continue;
+        }
+
+        folderName[idx++] = currentWord.TabWord[i++];
+    }
+
+    if (!isFolderExists(folderName)) {
+        printf("Folder '%s' tidak ditemukan di direktori data/\n", folderName);
+        printf("Pastikan folder tersebut ada dan berisi file CSV yang diperlukan.\n\n");
+        return;
+    }
+
+    printf("Loading data dari folder '%s'...\n\n", folderName);
+
+    globalListStr = LinkedListStr_create();
+
+    loadUser(folderName);
+    loadSubgroddit(folderName);
+    loadPost(folderName);
+    loadComment(folderName);
+    // loadSocial(folderName);
+    loadVoting(folderName);
+
+    printf("\nData berhasil dimuat dari folder '%s'!\n\n", folderName);
 }

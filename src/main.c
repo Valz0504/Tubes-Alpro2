@@ -23,12 +23,9 @@ int main() {
     printf("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠉⠉⠀⠈⠉⠉⠉⠀⠀⠀⠀⠀⠀\n");
     printf("          \\(^_^)/  You got this!\n");
 
-    loadUser();
-    loadSubgroddit();
-    loadPost();
-    loadComment();
-    // loadSocial();
-    loadVoting();
-    inputCommand();
+    while (1) 
+    {
+        inputCommand();
+    }
     return 0;
 }

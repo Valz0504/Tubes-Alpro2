@@ -17,7 +17,7 @@ void upvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedListU
     int idx = LinkedListVoting_findPostTarget(*votes, user_id, "POST", post_id);
     if (idx == -1) {
         // Belum pernah vote
-        LinkedListVoting_pushBack(votes, createVotingPost(user_id, post_id, "UPVOTE"));
+        LinkedListVoting_pushBack(votes, createVotingPost(changeIntUserToString(user_id), post_id, "UPVOTE"));
         Upvotes(*p)++;
         increaseUserKarma(&users, AuthorId(*p), 1);
         printf("Anda berhasil memberikan upvote pada post [%s].\n", post_id);
@@ -53,7 +53,7 @@ void downvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedLis
     int idx = LinkedListVoting_findPostTarget(*votes, user_id, "POST", post_id);
     if (idx == -1) {
         // Belum pernah vote
-        LinkedListVoting_pushBack(votes, createVotingPost(user_id, post_id, "DOWNVOTE"));
+        LinkedListVoting_pushBack(votes, createVotingPost(changeIntUserToString(user_id), post_id, "DOWNVOTE"));
         Downvotes(*p)++;
         decreaseUserKarma(&users, AuthorId(*p), 1);
         printf("Anda berhasil memberikan downvote pada post [%s].\n", post_id);
@@ -130,7 +130,7 @@ void upvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const c
     int idx = LinkedListVoting_findCommentTarget(*votes, user_id, "COMMENT", comment_id);
     if (idx == -1) {
         // Belum pernah vote
-        LinkedListVoting_pushBack(votes, createVotingComment(user_id, comment_id, "UPVOTE"));
+        LinkedListVoting_pushBack(votes, createVotingComment(changeIntUserToString(user_id), comment_id, "UPVOTE"));
         printf("UpvotesComment dengan id: %d sebelum kenaikkan: %d\n", comment_id, UpvotesComment(*c));
         UpvotesComment(*c)++;
         UpvotesComment(*db)++;
@@ -184,7 +184,7 @@ void downvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const
     int idx = LinkedListVoting_findCommentTarget(*votes, user_id, "COMMENT", comment_id);
     if (idx == -1) {
         // Belum pernah vote
-        LinkedListVoting_pushBack(votes, createVotingComment(user_id, comment_id, "DOWNVOTE"));
+        LinkedListVoting_pushBack(votes, createVotingComment(changeIntUserToString(user_id), comment_id, "DOWNVOTE"));
         DownvotesComment(*c)++;
         DownvotesComment(*db)++;
         decreaseUserKarma(&users, AuthorIdComment(*c), 1);

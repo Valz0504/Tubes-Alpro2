@@ -7,6 +7,7 @@
 #include "adt/linked-list/linked-list-subgrodit.h"
 #include "adt/linked-list/linked-list-tree-comment.h"
 #include "adt/linked-list/linked-list-voting.h"
+#include "adt/linked-list/linked-list-str.h"
 #include "adt/linked-list/linked-list-social.h"
 
 
@@ -16,6 +17,7 @@ extern LinkedListTreeComment globalListTreeComment;
 extern LinkedListPost globalListPost;
 extern LinkedListSubgroddit globalListSubgroddit;
 extern LinkedListVoting globalListVoting;
+extern LinkedListStr globalListStr;
 extern LinkedListSocial globalListSocial;
 
 extern int increasingUserID;
@@ -71,19 +73,23 @@ typedef enum {
     SOCIAL_EXPECT_FOLLOWING_ID
 } Social_CSV_State;
 
-void loadPost();
+void loadPost(const char *folder);
 
-void loadUser();
+void loadUser(const char *folder);
 
-void loadVoting();
+void loadVoting(const char *folder);
 
-void loadComment();
+void loadComment(const char *folder);
 
-void loadSubgroddit();
+void loadSubgroddit(const char *folder);
 
-void loadSocial();
+void loadSocial(const char *folder);
 
-void buildDataPath(char *dest, const char *filename);
+void initLoad();
+
+void buildDataPath(char *dest, const char *folder, const char *filename);
+
+boolean isFolderExists(const char *folder);
 
 boolean isUserID();
 

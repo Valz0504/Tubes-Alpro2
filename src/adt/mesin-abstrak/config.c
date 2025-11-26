@@ -150,18 +150,26 @@ DateTime parseCreatedAt() {
     return result;
 }
 
-void buildDataPath(char *dest, const char *filename) {
+void buildDataPath(char *dest, const char *folder, const char *filename) {
     int i = 0;
     const char *prefix = "data/";
     
-    // Copy "data/"
     while (prefix[i] != '\0') {
         dest[i] = prefix[i];
         i++;
     }
     
-    // Copy filename
     int j = 0;
+    while (folder[j] != '\0') {
+        dest[i] = folder[j];
+        i++;
+        j++;
+    }
+    
+    dest[i] = '/';
+    i++;
+    
+    j = 0;
     while (filename[j] != '\0') {
         dest[i] = filename[j];
         i++;
@@ -169,4 +177,47 @@ void buildDataPath(char *dest, const char *filename) {
     }
     
     dest[i] = '\0';
+}
+
+boolean isFolderExists(const char *folder) {
+    char path[256];
+    int i = 0;
+    const char *prefix = "data/";
+
+    while (prefix[i] != '\0') {
+        path[i] = prefix[i];
+        i++;
+    }
+    
+    int j = 0;
+    while (folder[j] != '\0') {
+        path[i] = folder[j];
+        i++;
+        j++;
+    }
+    path[i] = '\0';
+    
+    char testPath[300];
+    int k = 0;
+    while (path[k] != '\0') {
+        testPath[k] = path[k];
+        k++;
+    }
+    testPath[k] = '/';
+    k++;
+    const char *testFile = "user.csv";
+    j = 0;
+    while (testFile[j] != '\0') {
+        testPath[k] = testFile[j];
+        k++;
+        j++;
+    }
+    testPath[k] = '\0';
+    
+    FILE *file = fopen(testPath, "r");
+    if (file == NULL) {
+        return false;
+    }
+    fclose(file);
+    return true;
 }

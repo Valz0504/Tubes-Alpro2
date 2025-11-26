@@ -1,6 +1,6 @@
 #include "adt/voting/voting.h"
 
-Voting createVotingPost(int user_id, const char *post_id, const char *vote_type) {
+Voting createVotingPost(char* user_id, const char *post_id, const char *vote_type) {
     Voting v;
     sprintf(v.user_id, "%s", user_id);
     strNCopy(TargetType(v), "POST", MAX_LENGTH);
@@ -9,7 +9,7 @@ Voting createVotingPost(int user_id, const char *post_id, const char *vote_type)
     return v;
 }
 
-Voting createVotingComment(int user_id, int comment_id, const char *vote_type) {
+Voting createVotingComment(char* user_id, int comment_id, const char *vote_type) {
     Voting v;
     sprintf(v.user_id, "%s", user_id);
     strNCopy(TargetType(v), "COMMENT", MAX_LENGTH);

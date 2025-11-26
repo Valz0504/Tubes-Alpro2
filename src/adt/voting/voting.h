@@ -20,7 +20,7 @@ typedef struct
 #define TargetId(v) (v).target_id
 #define VoteType(v) (v).vote_type
 
-Voting createVotingPost(int user_id, const char *post_id, const char *vote_type);
-Voting createVotingComment(int user_id, int comment_id, const char *vote_type);
+Voting createVotingPost(char* user_id, const char *post_id, const char *vote_type);
+Voting createVotingComment(char* user_id, int comment_id, const char *vote_type);
 
 #endif
