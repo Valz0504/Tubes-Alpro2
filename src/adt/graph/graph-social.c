@@ -5,7 +5,7 @@
 #include "adt/trie/trie-list-str.h"
 #include <stdlib.h>
 
-void GraphSocial_create()
+GraphSocial GraphSocial_create()
 {
     GraphSocial graph;
     graph.socialList = LinkedListSocial_create();
@@ -33,11 +33,11 @@ void GraphSocial_removeEdge(GraphSocial *graph, Social edge)
     LinkedListSocial_remove(&graph->socialList, LinkedListSocial_findIndex(graph->socialList, edge));
     LinkedListStr *followerList = TrieListStr_findValue(&graph->followerList, edge.following_id);
     if (followerList != NULL) {
-        LinkedListStr_remove(followerList, edge.follower_id);
+        LinkedListStr_remove(followerList, LinkedListStr_findIndex(*followerList, edge.follower_id));
     }
     LinkedListStr *followingList = TrieListStr_findValue(&graph->followingList, edge.follower_id);
     if (followingList != NULL) {
-        LinkedListStr_remove(followingList, edge.following_id);
+        LinkedListStr_remove(followingList, LinkedListStr_findIndex(*followingList, edge.follower_id));
     }
 }
 

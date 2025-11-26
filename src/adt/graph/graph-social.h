@@ -16,7 +16,7 @@ typedef struct GraphSocial {
  * Create an empty graph
  * @return empty graph
  */
-void GraphSocial_create();
+GraphSocial GraphSocial_create();
 
 /**
  * Emptying the graph
