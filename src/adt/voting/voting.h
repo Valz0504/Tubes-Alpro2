@@ -6,7 +6,7 @@
 
 typedef struct
 {
-    int user_id;
+    char user_id[MAX_ID + 1];
     char target_type[MAX_LENGTH + 1];
     char vote_type[MAX_LENGTH + 1];
     union {

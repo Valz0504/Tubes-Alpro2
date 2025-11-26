@@ -28,7 +28,7 @@ int main() {
     loadPost();
     loadComment();
     // loadSocial();
-    // loadVoting();
+    loadVoting();
     inputCommand();
     return 0;
 }

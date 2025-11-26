@@ -12,6 +12,7 @@
     "social.h": "c",
     "subgrodit.h": "c",
     "voting.h": "c",
-    "vote-manager.h": "c"
+    "vote-manager.h": "c",
+    "linked-list-social.h": "c"
   }
 }

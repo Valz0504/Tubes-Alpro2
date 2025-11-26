@@ -7,6 +7,7 @@ LinkedListTreeComment globalListTreeComment;
 LinkedListPost globalListPost;
 LinkedListSubgroddit globalListSubgroddit;
 LinkedListVoting globalListVoting;
+LinkedListSocial globalListSocial;
 
 int increasingUserID = -1;
 int increasingPostID = -1;
@@ -313,6 +314,8 @@ void loadVoting() {
     while (currentChar != NEWLINE) ADV();
     ADV();
 
+    globalListVoting = LinkedListVoting_create();
+    Voting vote;
 
     boolean type = true;
     while (!EOP) {
@@ -321,50 +324,56 @@ void loadVoting() {
         {
             case VOTING_EXPECT_USER_ID:
                 {
-                    // proses isinya (algo ntaran)
                     int userID;
                     if (isUserID())
                     {
                         userID = parseUserID();
+                        increasingUserID = (increasingUserID > userID ? increasingUserID : userID);
+                        sprintf(vote.user_id, "%s", wordToString(currentWord));
                     }
 
                     // debug
+                    printf("User ID: %s\n", vote.user_id);
     
                     state = VOTING_EXPECT_TARGET_TYPE;
                     break;
                 }
             case VOTING_EXPECT_TARGET_TYPE:
                 {
-                    // proses isinya (algo ntaran)
-                    boolean targetType = true;
-                    if (!isTargetPost())
+                    if (isTargetPost())
                     {
-                        targetType = false;
+                        sprintf(vote.target_type, "POST");
+                        type = true;
+                    }
+                    else
+                    {
+                        sprintf(vote.target_type, "COMMENT");
                         type = false;
                     }
 
                     // debug
+                    printf("Target Type: %s\n", vote.target_type);
     
                     state = VOTING_EXPECT_TARGET_ID;
                     break;
                 }
             case VOTING_EXPECT_TARGET_ID:
                 {
-                    // proses isinya (algo ntaran)
-                    int targetID;
-
                     if (type) {
-                        targetID = parsePostID();
-                        // proses target id nya
+                        int targetID = parsePostID();
+                        increasingPostID = (increasingPostID > targetID ? increasingPostID : targetID);
+                        sprintf(vote.target_id.post_id, "%s", wordToString(currentWord));
 
                         // debug 
+                        printf("Target Post ID: %s\n", vote.target_id.post_id);
     
                     } else {
-                        targetID = parseInteger();
-                        // proses target id nya
+                        int targetID = parseInteger();
+                        increasingCommentID = (increasingCommentID > targetID ? increasingCommentID : targetID);
+                        vote.target_id.comment_id = targetID;
 
                         // debug
-    
+                        printf("Target Comment ID: %d\n", vote.target_id.comment_id);
                     }
     
                     state = VOTING_EXPECT_VOTE_TYPE;
@@ -372,18 +381,19 @@ void loadVoting() {
                 }
             case VOTING_EXPECT_VOTE_TYPE:
                 {
-                    // proses isinya (algo ntaran)
-                    boolean voteType = true;
-                    if (!isUpVote())
+                    if (isUpVote())
                     {
-                        voteType = false;
+                        sprintf(vote.vote_type, "UPVOTE");
                     }
-    
-                    // proses votenya
-
+                    else
+                    {
+                        sprintf(vote.vote_type, "DOWNVOTE");
+                    }
 
                     // debug
-                    
+                    printf("Vote Type: %s\n\n", vote.vote_type);
+
+                    LinkedListVoting_pushBack(&globalListVoting, vote);
     
                     state = VOTING_EXPECT_USER_ID;
                     type = true;

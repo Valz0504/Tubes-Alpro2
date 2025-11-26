@@ -2,7 +2,7 @@
 
 Voting createVotingPost(int user_id, const char *post_id, const char *vote_type) {
     Voting v;
-    UserIdVote(v) = user_id;
+    sprintf(v.user_id, "%s", user_id);
     strNCopy(TargetType(v), "POST", MAX_LENGTH);
     strNCopy(VoteType(v), vote_type, MAX_LENGTH);
     strNCopy(TargetId(v).post_id, post_id, 20);
@@ -11,7 +11,7 @@ Voting createVotingPost(int user_id, const char *post_id, const char *vote_type)
 
 Voting createVotingComment(int user_id, int comment_id, const char *vote_type) {
     Voting v;
-    UserIdVote(v) = user_id;
+    sprintf(v.user_id, "%s", user_id);
     strNCopy(TargetType(v), "COMMENT", MAX_LENGTH);
     strNCopy(VoteType(v), vote_type, MAX_LENGTH);
     TargetId(v).comment_id = comment_id;
