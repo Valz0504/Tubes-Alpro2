@@ -299,7 +299,7 @@ int LinkedListUser_findIndexByUsername(LinkedListUser list, const char *username
         node = node->next;
         i++;
     }
-    if (node != NULL && strCompare(node->value.username, username) != 0) {
+    if (node != NULL && strCompare(node->value.username, username) == 0) {
         return i;
     }
     else {
@@ -315,7 +315,7 @@ User *LinkedListUser_findPointerByUsername(LinkedListUser list, const char *user
         node = node->next;
         i++;
     }
-    if (node != NULL && strCompare(node->value.username, username) != 0) {
+    if (node != NULL && strCompare(node->value.username, username) == 0) {
         return &node->value;
     }
     else {
