@@ -117,6 +117,9 @@ void friendRecomendation(const char *username)
     while (nodeUserID != NULL && nodeMutual != NULL) {
         const char *nextUsername = LinkedListUser_findPointerById(globalListUser, nodeUserID->value)->username;
         if (nodeMutual->value == 1) {
+            printf("%d. %s (%d mutual connection)\n", i, nextUsername, nodeMutual->value);
+        }
+        else {
             printf("%d. %s (%d mutual connections)\n", i, nextUsername, nodeMutual->value);
         }
         nodeUserID = nodeUserID->next;
