@@ -41,6 +41,16 @@ void GraphSocial_removeEdge(GraphSocial *graph, Social edge)
     }
 }
 
+boolean GraphSocial_hasNode(GraphSocial *graph, const char *userId)
+{
+    return GraphSocial_getFollowers(graph, userId) != NULL && GraphSocial_getFollowings(graph, userId) != NULL;
+}
+
+boolean GraphSocial_hasEdge(GraphSocial *graph, Social edge)
+{
+    return LinkedListSocial_findIndex(graph->socialList, edge) != -1;
+}
+
 LinkedListStr *GraphSocial_getFollowers(GraphSocial *graph, const char *userId)
 {
     return TrieListStr_findValue(&graph->followerList, userId);
