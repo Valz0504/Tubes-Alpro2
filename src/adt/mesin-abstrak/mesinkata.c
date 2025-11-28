@@ -62,13 +62,16 @@ void CopyWord()
 {
     currentWord.Length = 0;
     if (isFileMode) {
-        while (!EOP && currentChar != COMMA && currentChar != NEWLINE) {
+        while (!EOP && currentChar != COMMA && currentChar != NEWLINE && currentChar != '\r') {
             if (currentWord.Length < MAX_WORD) {
                 currentWord.TabWord[currentWord.Length++] = currentChar;
                 ADV();
             }
             else
             break;
+        }
+        if (currentChar == '\r') {
+            ADV();
         }
         if (currentChar == COMMA || currentChar == NEWLINE) {
             ADV();
