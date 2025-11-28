@@ -6,6 +6,7 @@ Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "LOGOUT")) return COMMAND_LOGOUT;
     if (isWordEqual(perintah, "QUIT")) return COMMAND_QUIT;
     if (isWordEqual(perintah, "POST")) return COMMAND_POST;
+    if (isWordEqual(perintah, "PROFILE")) return COMMAND_PROFILE;
     if (isWordEqual(perintah, "VIEW_POST")) return COMMAND_VIEWPOST;
     if (isWordEqual(perintah, "DELETE_POST")) return COMMAND_DELETE_POST;
     if (isWordEqual(perintah, "CREATE_SUBGRODDIT")) return COMMAND_CREATE_SUBGRODDIT;
