@@ -7,8 +7,14 @@ Word currentWord;
 
 void IgnoreBlanks()
 {
-    while (currentChar == BLANK) {
-        ADV();
+    if (isFileMode) {
+        while (currentChar == BLANK) {
+            ADV();
+        }
+    } else {
+        while (currentChar == BLANK || currentChar == NEWLINE || currentChar == '\r' || currentChar == '\t') {
+            ADV();
+        }
     }
 }
 

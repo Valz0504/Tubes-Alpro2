@@ -7,7 +7,6 @@ LinkedListTreeComment globalListTreeComment;
 LinkedListPost globalListPost;
 LinkedListSubgroddit globalListSubgroddit;
 LinkedListVoting globalListVoting;
-LinkedListStr globalListStr;
 LinkedListSocial globalListSocial;
 
 int increasingUserID = -1;
@@ -120,7 +119,6 @@ void loadPost(const char *folder) {
                         title.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(post.title, "%s", wordToString(title));
-                    LinkedListStr_pushBack(&globalListStr, post.title);
 
                     // debug
                     printf("Title: %s\n", post.title);
@@ -256,7 +254,6 @@ void loadUser(const char *folder) {
                         username.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(user.username, "%s", wordToString(username));
-                    LinkedListStr_pushBack(&globalListStr, user.username);
 
                     // debug
                     printf("Username: %s\n", user.username);
@@ -591,7 +588,6 @@ void loadSubgroddit(const char *folder) {
                         name.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(subgroddit.nama, "%s", wordToString(name));
-                    LinkedListStr_pushBack(&globalListStr, subgroddit.nama);
 
                     // debug
                     printf("Name: %s\n\n", subgroddit.nama);
@@ -678,8 +674,6 @@ void initLoad()
     }
 
     printf("Loading data dari folder '%s'...\n\n", folderName);
-
-    globalListStr = LinkedListStr_create();
 
     loadUser(folderName);
     loadSubgroddit(folderName);
