@@ -3,6 +3,7 @@
 #include "adt/macro.h"
 #include "utils/string/string.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 TrieListStr TrieListStr_create()
 {
@@ -93,7 +94,13 @@ TrieListStr *TrieListStr_findTrie(TrieListStr *trie, const char *str)
     int n = strLength(str);
     for (int i = 0; i < n; i++) {
         if (trie == NULL) break;
-        trie = trie->next[str[i] - 32];
+        char c = str[i];
+        if (!trie->caseSensitive) {
+            if ('A' <= c && c <= 'Z') {
+                c -= 'A' - 'a';
+            }
+        }
+        trie = trie->next[c - 32];
     }
     return trie;
 }
@@ -103,7 +110,13 @@ LinkedListStr *TrieListStr_findValue(TrieListStr *trie, const char *str)
     int n = strLength(str);
     for (int i = 0; i < n; i++) {
         if (trie == NULL) break;
-        trie = trie->next[str[i] - 32];
+        char c = str[i];
+        if (!trie->caseSensitive) {
+            if ('A' <= c && c <= 'Z') {
+                c -= 'A' - 'a';
+            }
+        }
+        trie = trie->next[c - 32];
     }
     if (trie == NULL) return NULL;
     else return trie->value;

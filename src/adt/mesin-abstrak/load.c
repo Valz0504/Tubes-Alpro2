@@ -646,8 +646,7 @@ void loadSocial(const char *folder) {
                     // debug
                     printf("Following ID: %s\n\n", social.following_id);
 
-                    // segfault di sini
-                    // GraphSocial_addEdge(&globalGraphSocial, social);
+                    GraphSocial_addEdge(&globalGraphSocial, social);
 
                     state = SOCIAL_EXPECT_FOLLOWER_ID;
                     break;
