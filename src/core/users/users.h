@@ -6,8 +6,8 @@
 #include "adt/mesin-abstrak/mesinkata.h"
 #include "adt/boolean.h"
 
-Word username;
-Word password;
+extern Word username;
+extern Word password;
 
 void registerUser(LinkedListUser* listUser);
 void loginUser(LinkedListUser listUser);

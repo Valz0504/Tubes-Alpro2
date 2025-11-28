@@ -1,5 +1,9 @@
 #include "core/users/users.h"
 
+// Define global variables
+Word username;
+Word password;
+
 void registerUser(LinkedListUser* listUser) {
     User user;
     char username[MAX_LENGTH + 1], password[MAX_PASSWORD + 1];

@@ -38,8 +38,8 @@ void inputCommand() {
         case COMMAND_REGISTER:
             {
                 if (currentChar == MARK) {
-                    registerUser(&listUserGlobal);
                     printf("Masuk ke dalam register!\n\n");
+                    registerUser(&globalListUser);
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
@@ -48,8 +48,8 @@ void inputCommand() {
         case COMMAND_LOGIN:
             {
                 if (currentChar == MARK) {
-                    loginUser(listUserGlobal);
                     printf("Masuk ke dalam login!\n\n");
+                    loginUser(globalListUser);
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
@@ -89,8 +89,8 @@ void inputCommand() {
                 }
 
                 Word name = currentWord;
-                validasiProfil(listUserGlobal, currentWord);
                 printf("Masuk ke profile!\n\n");
+                
                 break;
             }
         case COMMAND_POST:

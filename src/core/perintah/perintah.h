@@ -36,8 +36,6 @@ typedef enum {
     COMMAND_INVALID
 } Command_State;
 
-LinkedListUser listUserGlobal;
-
 Command_State findState(Word perintah);
 
 void inputCommand();
