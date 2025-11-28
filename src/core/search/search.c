@@ -29,6 +29,7 @@ void initializeDictionary(LinkedListUser listUser, LinkedListPost listPost, Link
     // Initialize username dictionary
     if (hasBeenInitialized) Trie_free(&globalUsernameDictionary);
     globalUsernameDictionary = Trie_create();
+    globalUsernameDictionary.caseSensitive = false;
     LinkedListUserNode *userNode = listUser.front;
     while (userNode != NULL) {
         Trie_insert(&globalUsernameDictionary, userNode->value.username);
@@ -38,6 +39,7 @@ void initializeDictionary(LinkedListUser listUser, LinkedListPost listPost, Link
     // Initialize post title dictionary
     if (hasBeenInitialized) Trie_free(&globalPostTitleDictionary);
     globalPostTitleDictionary = Trie_create();
+    globalPostTitleDictionary.caseSensitive = false;
     LinkedListPostNode *postNode = listPost.front;
     while (postNode != NULL) {
         Trie_insert(&globalPostTitleDictionary, postNode->value.title);
@@ -47,6 +49,7 @@ void initializeDictionary(LinkedListUser listUser, LinkedListPost listPost, Link
     // Initialize subgroddit name dictionary
     if (hasBeenInitialized) Trie_free(&globalSubgrodditNameDictionary);
     globalSubgrodditNameDictionary = Trie_create();
+    globalSubgrodditNameDictionary.caseSensitive = false;
     LinkedListSubgrodditNode *subgrodditNode = listSubgroddit.front;
     while (subgrodditNode != NULL) {
         Trie_insert(&globalSubgrodditNameDictionary, subgrodditNode->value.nama);

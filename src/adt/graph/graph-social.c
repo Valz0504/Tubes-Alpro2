@@ -11,8 +11,6 @@ GraphSocial GraphSocial_create()
     graph.socialList = LinkedListSocial_create();
     graph.followerList = TrieListStr_create();
     graph.followingList = TrieListStr_create();
-    graph.followerList.caseSensitive = true;
-    graph.followingList.caseSensitive = true;
     return graph;
 }
 

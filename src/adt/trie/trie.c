@@ -8,7 +8,7 @@ Trie Trie_create()
 {
     Trie trie = {
         .value = {[0 ... MAX_LENGTH - 1] = 0},
-        .caseSensitive = false,
+        .caseSensitive = true,
         .next = {[0 ... TRIE_CHAR - 1] = NULL}};
 
     return trie;

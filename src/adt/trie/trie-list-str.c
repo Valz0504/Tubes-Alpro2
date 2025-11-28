@@ -9,7 +9,7 @@ TrieListStr TrieListStr_create()
 {
     TrieListStr trie = {
         .value = NULL,
-        .caseSensitive = false,
+        .caseSensitive = true,
         .next = {[0 ... TRIE_CHAR - 1] = NULL}};
 
     return trie;
