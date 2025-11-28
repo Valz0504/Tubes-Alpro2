@@ -17,7 +17,6 @@ extern LinkedListTreeComment globalListTreeComment;
 extern LinkedListPost globalListPost;
 extern LinkedListSubgroddit globalListSubgroddit;
 extern LinkedListVoting globalListVoting;
-extern LinkedListStr globalListStr;
 extern LinkedListSocial globalListSocial;
 
 extern int increasingUserID;

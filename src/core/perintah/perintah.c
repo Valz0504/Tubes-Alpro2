@@ -6,6 +6,7 @@ Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "LOGOUT")) return COMMAND_LOGOUT;
     if (isWordEqual(perintah, "QUIT")) return COMMAND_QUIT;
     if (isWordEqual(perintah, "POST")) return COMMAND_POST;
+    if (isWordEqual(perintah, "PROFILE")) return COMMAND_PROFILE;
     if (isWordEqual(perintah, "VIEW_POST")) return COMMAND_VIEWPOST;
     if (isWordEqual(perintah, "DELETE_POST")) return COMMAND_DELETE_POST;
     if (isWordEqual(perintah, "CREATE_SUBGRODDIT")) return COMMAND_CREATE_SUBGRODDIT;
@@ -38,7 +39,6 @@ void inputCommand() {
         case COMMAND_REGISTER:
             {
                 if (currentChar == MARK) {
-                    registerUser(&listUserGlobal);
                     printf("Masuk ke dalam register!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
@@ -48,7 +48,6 @@ void inputCommand() {
         case COMMAND_LOGIN:
             {
                 if (currentChar == MARK) {
-                    loginUser(listUserGlobal);
                     printf("Masuk ke dalam login!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
@@ -89,7 +88,6 @@ void inputCommand() {
                 }
 
                 Word name = currentWord;
-                validasiProfil(listUserGlobal, currentWord);
                 printf("Masuk ke profile!\n\n");
                 break;
             }
