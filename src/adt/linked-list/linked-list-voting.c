@@ -260,31 +260,48 @@ void LinkedListVoting_remove(LinkedListVoting *list, int i)
     list->length--;
 }
 
-int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id, const char* targetType, const char *target_id)
+int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id_int, const char* targetType, const char *post_id)
 {
+    char uid[20];
+    changeIntegerUserToString(user_id_int, uid);   // "USER002"
+
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
-        if (strCompare(curr->value.target_type, targetType) == 0 ){
-            if (curr->value.user_id == user_id && strCompare(curr->value.target_id.post_id, target_id) == 0) {
+
+        // cocokkan jenis target
+        if (strcmp(curr->value.target_type, "POST") == 0) {
+
+            // cocokkan user_id STRING
+            if (strcmp(curr->value.user_id, uid) == 0 && 
+                strcmp(curr->value.target_id.post_id, post_id) == 0)
+            {
                 return i;
             }
-        }      
+        }
+
         curr = curr->next;
     }
 
     return -1;
 }
 
-int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id, const char* targetType, int target_id)
-{   
-    
+int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id_int, const char* targetType, int comment_id)
+{
+    char uid[20];
+    changeIntegerUserToString(user_id_int, uid);
+
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
-        if (strCompare(curr->value.target_type, "COMMENT") == 0 ){
-            if (curr->value.user_id == user_id && curr->value.target_id.comment_id == target_id) {
+
+        if (strCompare(curr->value.target_type, "COMMENT") == 0) {
+
+            if (strCompare(curr->value.user_id, uid) == 0 &&
+                curr->value.target_id.comment_id == comment_id)
+            {
                 return i;
             }
-        }      
+        }
+
         curr = curr->next;
     }
 
@@ -296,12 +313,9 @@ void LinkedListVoting_update(LinkedListVoting *list, int i, const char *new_vote
     if (i < 0 || i >= list->length) return;
 
     LinkedListVotingNode *curr = list->front;
-    int j = 0;
 
-    while (j < i) {
+    for (int j = 0; j < i; j++)
         curr = curr->next;
-        j++;
-    }
 
-    strNCopy(curr->value.vote_type, new_vote_type, strLength(new_vote_type));
+    strNCopy(curr->value.vote_type, new_vote_type, MAX_LENGTH);
 }
