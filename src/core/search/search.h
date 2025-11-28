@@ -6,15 +6,15 @@
 #include "adt/linked-list/linked-list-user.h"
 #include "adt/trie/trie.h"
 
-extern Trie usernameDictionary;
-extern Trie postTitleDictionary;
-extern Trie subgrodditNameDictionary;
+extern Trie globalUsernameDictionary;
+extern Trie globalPostTitleDictionary;
+extern Trie globalSubgrodditNameDictionary;
+
+int outputAllEntry(Trie *dictionary, int number);
 
 void initializeDictionary(LinkedListUser listUser, LinkedListPost listPost, LinkedListSubgroddit listSubgroddit);
 
 void searchUser(const char *username);
-
-int outputUsername(Trie* dictionary, int number);
 
 void searchPost(const char *postTitle);
 
