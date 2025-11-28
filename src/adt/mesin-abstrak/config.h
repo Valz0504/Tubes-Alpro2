@@ -22,6 +22,7 @@ extern int increasingUserID;
 extern int increasingPostID;
 extern int increasingSubgrodditID;
 extern int increasingCommentID;
+extern char activeUserId[MAX_ID];
 
 /* State masing-masing CSV agar memudahkan melacak sedang membaca apa */
 

@@ -14,6 +14,7 @@ int increasingUserID = -1;
 int increasingPostID = -1;
 int increasingSubgrodditID = -1;
 int increasingCommentID = -1;
+char activeUserId[MAX_ID];
 
 void loadPost(const char *folder) {
     Post_CSV_State state = POST_EXPECT_POST_ID;

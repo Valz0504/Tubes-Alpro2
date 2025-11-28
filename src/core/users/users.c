@@ -5,13 +5,13 @@
 // Define global variables
 Word username;
 Word password;
-char activeUserId[MAX_LENGTH];
 
 void registerUser(LinkedListUser* listUser) {
     User user;
     char usernameStr[MAX_LENGTH + 1];
     char passwordStr[MAX_PASSWORD + 1];
-    DateTime dateTime = createDateTime(0, 0, 0, 0, 0, 0); // Initialize with default values
+    DateTime dateTime = createDateTime(0, 0, 0, 0, 0, 0);
+    
     
     printf("======== REGISTER ========\n");
     printf("Masukan username:\n");
@@ -110,7 +110,12 @@ void loginUser(LinkedListUser listUser) {
 }
 
 void logoutUser() {
-    
+    if (strIsEmpty(activeUserId)) {
+        printf("Tidak ada user yang sedang login\n");
+    } else {
+        strNCopy(activeUserId, "", MAX_LENGTH);
+        printf("Logout berhasil\n");
+    }
 }
 
 void quit(){

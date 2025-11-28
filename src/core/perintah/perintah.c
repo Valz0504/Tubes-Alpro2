@@ -60,7 +60,6 @@ void inputCommand() {
             {
                 if (currentChar == MARK) {
                     logoutUser();
-                    printf("Masuk ke dalam logout!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
