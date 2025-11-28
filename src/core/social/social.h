@@ -6,8 +6,6 @@
 
 #define MAX_FRIEND_DEPTH 3
 
-extern GraphSocial graphSocial;
-
 void follow(const char *currentUsername, const char *followedUsername);
 
 void unfollow(const char *currentUsername, const char *followedUsername);
