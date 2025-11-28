@@ -8,6 +8,7 @@ LinkedListPost globalListPost;
 LinkedListSubgroddit globalListSubgroddit;
 LinkedListVoting globalListVoting;
 LinkedListSocial globalListSocial;
+GraphSocial globalGraphSocial;
 
 int increasingUserID = -1;
 int increasingPostID = -1;
@@ -601,7 +602,6 @@ void loadSubgroddit(const char *folder) {
     }
 }
 
-// TO-DO
 void loadSocial(const char *folder) {
     Social_CSV_State state = SOCIAL_EXPECT_FOLLOWER_ID;
     char path[256];
@@ -610,35 +610,45 @@ void loadSocial(const char *folder) {
     while (currentChar != NEWLINE) ADV();
     ADV();
 
+    globalGraphSocial = GraphSocial_create();
+    Social social;
+
     while (!EndWord) {
         ADVWORD();
         switch (state)
         {
             case SOCIAL_EXPECT_FOLLOWER_ID:
                 {
-                    // proses isinya (algo ntaran)
                     int followerID;
                     if (isUserID()) 
                     {
                         followerID = parseUserID();
+                        increasingUserID = (increasingUserID > followerID ? increasingUserID : followerID);
+                        sprintf(social.follower_id, "%s", wordToString(currentWord));
                     }
                     
                     // debug
+                    printf("Follower ID: %s\n", social.follower_id);
 
                     state = SOCIAL_EXPECT_FOLLOWING_ID;
                     break;
                 }
             case SOCIAL_EXPECT_FOLLOWING_ID:
                 {
-                    // proses isinya (algo ntaran)
                     int followingID;
                     if (isUserID())
                     {
                         followingID = parseUserID();
+                        increasingUserID = (increasingUserID > followingID ? increasingUserID : followingID);
+                        sprintf(social.following_id, "%s", wordToString(currentWord));
                     }
 
                     // debug
-    
+                    printf("Following ID: %s\n\n", social.following_id);
+
+                    // segfault di sini
+                    // GraphSocial_addEdge(&globalGraphSocial, social);
+
                     state = SOCIAL_EXPECT_FOLLOWER_ID;
                     break;
                 }
@@ -679,8 +689,8 @@ void initLoad()
     loadSubgroddit(folderName);
     loadPost(folderName);
     loadComment(folderName);
-    // loadSocial(folderName);
     loadVoting(folderName);
+    loadSocial(folderName);
 
     printf("\nData berhasil dimuat dari folder '%s'!\n\n", folderName);
 }
