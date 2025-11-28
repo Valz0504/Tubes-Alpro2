@@ -124,5 +124,6 @@ void friendRecomendation(const char *username)
         }
         nodeUserID = nodeUserID->next;
         nodeMutual = nodeMutual->next;
+        i++;
     }
 }
