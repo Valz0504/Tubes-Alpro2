@@ -26,7 +26,7 @@ void readInputToBuffer(char *outputBuffer, int maxLength) {
     outputBuffer[0] = '\0';
     int currentLen = 0;
 
-    if (currentChar == MARK) { 
+    if (currentChar == MARK && currentWord.Length == 0) { 
         return; 
     }
 
