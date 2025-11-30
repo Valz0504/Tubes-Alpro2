@@ -5,17 +5,17 @@
 #include "adt/subgrodit/subgrodit.h"
 #include <stdlib.h>
 
-typedef struct LinkedListSubgroditNode {
+typedef struct LinkedListSubgrodditNode {
     Subgrodit value;
-    struct LinkedListSubgroditNode *next;
-    struct LinkedListSubgroditNode *prev;
-} LinkedListSubgroditNode;
+    struct LinkedListSubgrodditNode *next;
+    struct LinkedListSubgrodditNode *prev;
+} LinkedListSubgrodditNode;
 
-typedef struct LinkedListSubgrodit {
+typedef struct LinkedListSubgroddit {
     int length;
-    LinkedListSubgroditNode *front;
-    LinkedListSubgroditNode *back;
-} LinkedListSubgrodit;
+    LinkedListSubgrodditNode *front;
+    LinkedListSubgrodditNode *back;
+} LinkedListSubgroddit;
 
 /***************** CONSTRUCTOR *****************/
 
@@ -24,12 +24,12 @@ typedef struct LinkedListSubgrodit {
  *
  * @return empty list
  */
-LinkedListSubgrodit LinkedListSubgrodit_create();
+LinkedListSubgroddit LinkedListSubgrodit_create();
 
 /**
  * Emptying the list. Deallocating every node.
  */
-void LinkedListSubgrodit_free(LinkedListSubgrodit *list);
+void LinkedListSubgrodit_free(LinkedListSubgroddit *list);
 
 /***************** PREDICATE *****************/
 
@@ -38,7 +38,7 @@ void LinkedListSubgrodit_free(LinkedListSubgrodit *list);
  *
  * @return list.length == 0
  */
-boolean LinkedListSubgrodit_isEmpty(LinkedListSubgrodit list);
+boolean LinkedListSubgrodit_isEmpty(LinkedListSubgroddit list);
 
 /***************** GETTER/SETTER *****************/
 
@@ -47,21 +47,21 @@ boolean LinkedListSubgrodit_isEmpty(LinkedListSubgrodit list);
  *
  * @return the value of list.front
  */
-Subgrodit LinkedListSubgrodit_front(LinkedListSubgrodit list);
+Subgrodit LinkedListSubgrodit_front(LinkedListSubgroddit list);
 
 /**
  * Return the value of back of list
  *
  * @return the value of list.back
  */
-Subgrodit LinkedListSubgrodit_back(LinkedListSubgrodit list);
+Subgrodit LinkedListSubgrodit_back(LinkedListSubgroddit list);
 
 /**
  * Return the length of list
  *
  * @return list.length
  */
-int LinkedListSubgrodit_length(LinkedListSubgrodit list);
+int LinkedListSubgrodit_length(LinkedListSubgroddit list);
 
 /**
  * Get the value of i-th element from the list.
@@ -71,7 +71,7 @@ int LinkedListSubgrodit_length(LinkedListSubgrodit list);
  * @param i index
  * @return the value of i-th element or 0 if i is out of bound
  */
-Subgrodit LinkedListSubgrodit_getElement(LinkedListSubgrodit list, int i);
+Subgrodit LinkedListSubgrodit_getElement(LinkedListSubgroddit list, int i);
 
 /**
  * Get the pointer to the value of i-th element from the list.
@@ -81,7 +81,7 @@ Subgrodit LinkedListSubgrodit_getElement(LinkedListSubgrodit list, int i);
  * @param i index
  * @return the pointer to the value of i-th element or NULL if i is out of bound
  */
-Subgrodit *LinkedListSubgrodit_getElementPointer(LinkedListSubgrodit list, int i);
+Subgrodit *LinkedListSubgrodit_getElementPointer(LinkedListSubgroddit list, int i);
 
 /**
  * Change the value of i-th element from the list.
@@ -90,39 +90,39 @@ Subgrodit *LinkedListSubgrodit_getElementPointer(LinkedListSubgrodit list, int i
  * @param list linked list int
  * @param i index
  */
-void LinkedListSubgrodit_setElement(LinkedListSubgrodit list, int i, Subgrodit value);
+void LinkedListSubgrodit_setElement(LinkedListSubgroddit list, int i, Subgrodit value);
 
 /***************** BASIC OPERATION *****************/
 
 /**
  * Add an element as first element of the list
  */
-void LinkedListSubgrodit_pushFront(LinkedListSubgrodit *list, Subgrodit value);
+void LinkedListSubgrodit_pushFront(LinkedListSubgroddit *list, Subgrodit value);
 
 /**
  * Remove the first element of the list
  */
-void LinkedListSubgrodit_popFront(LinkedListSubgrodit *list);
+void LinkedListSubgrodit_popFront(LinkedListSubgroddit *list);
 
 /**
  * Add an element as last element of the list
  */
-void LinkedListSubgrodit_pushBack(LinkedListSubgrodit *list, Subgrodit value);
+void LinkedListSubgrodit_pushBack(LinkedListSubgroddit *list, Subgrodit value);
 
 /**
  * Remove the last element of the list
  */
-void LinkedListSubgrodit_popBack(LinkedListSubgrodit *list);
+void LinkedListSubgrodit_popBack(LinkedListSubgroddit *list);
 
 /**
  * Add an element as the i-th element of the list
  */
-void LinkedListSubgrodit_insert(LinkedListSubgrodit *list, int i, Subgrodit value);
+void LinkedListSubgrodit_insert(LinkedListSubgroddit *list, int i, Subgrodit value);
 
 /**
  * Remove the i-th element of the list
  */
-void LinkedListSubgrodit_remove(LinkedListSubgrodit *list, int i);
+void LinkedListSubgrodit_remove(LinkedListSubgroddit *list, int i);
 
 /***************** OTHER OPERATION *****************/
 
@@ -131,13 +131,13 @@ void LinkedListSubgrodit_remove(LinkedListSubgrodit *list, int i);
  *
  * @return the index of the id or -1 if not found
  */
-int LinkedListSubgrodit_findIndexById(LinkedListSubgrodit list, const char *id);
+int LinkedListSubgrodit_findIndexById(LinkedListSubgroddit list, const char *id);
 
 /**
  * Get the pointer to subgrodit with the id from the list
  *
  * @return the pointer to subgrodit with the id or NULL if not found
  */
-Subgrodit *LinkedListSubgrodit_findPointerById(LinkedListSubgrodit list, const char *id);
+Subgrodit *LinkedListSubgrodit_findPointerById(LinkedListSubgroddit list, const char *id);
 
 #endif

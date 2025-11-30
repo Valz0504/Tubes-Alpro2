@@ -6,6 +6,7 @@ Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "LOGOUT")) return COMMAND_LOGOUT;
     if (isWordEqual(perintah, "QUIT")) return COMMAND_QUIT;
     if (isWordEqual(perintah, "POST")) return COMMAND_POST;
+    if (isWordEqual(perintah, "PROFILE")) return COMMAND_PROFILE;
     if (isWordEqual(perintah, "VIEW_POST")) return COMMAND_VIEWPOST;
     if (isWordEqual(perintah, "DELETE_POST")) return COMMAND_DELETE_POST;
     if (isWordEqual(perintah, "CREATE_SUBGRODDIT")) return COMMAND_CREATE_SUBGRODDIT;
@@ -38,10 +39,8 @@ void inputCommand() {
         case COMMAND_REGISTER:
             {
                 if (currentChar == MARK) {
-                    // masuk ke prosedur register
-
-                    // debug
                     printf("Masuk ke dalam register!\n\n");
+                    registerUser(&globalListUser);
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
@@ -50,10 +49,8 @@ void inputCommand() {
         case COMMAND_LOGIN:
             {
                 if (currentChar == MARK) {
-                    // masuk ke prosedur login
-
-                    // debug
                     printf("Masuk ke dalam login!\n\n");
+                    loginUser(globalListUser);
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
@@ -62,10 +59,7 @@ void inputCommand() {
         case COMMAND_LOGOUT:
             {
                 if (currentChar == MARK) {
-                    // masuk ke prosedur logout
-
-                    // debug
-                    printf("Masuk ke dalam logout!\n\n");
+                    logoutUser();
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
@@ -74,9 +68,7 @@ void inputCommand() {
         case COMMAND_QUIT:
             {
                 if (currentChar == MARK) {
-                    // masuk ke prosedur quit
-
-                    // debug
+                    quit();
                     printf("Masuk ke dalam quit!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
@@ -96,11 +88,9 @@ void inputCommand() {
                     break;
                 }
 
-                Word name = currentWord;
-                // masuk ke prosedur profile
-
-                // debug
+                // Word name = currentWord;
                 printf("Masuk ke profile!\n\n");
+                
                 break;
             }
         case COMMAND_POST:
@@ -133,7 +123,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
                 // masuk ke prosedur view post
 
                 // debug
@@ -158,7 +148,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
                 // masuk ke prosedur delete post
 
                 // debug
@@ -265,7 +255,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -278,7 +268,7 @@ void inputCommand() {
                     break;
                 }
 
-                int commentID = parseInteger();
+                // int commentID = parseInteger();
 
                 // masuk ke prosedur comment
 
@@ -304,7 +294,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -317,7 +307,7 @@ void inputCommand() {
                     break;
                 }
 
-                int commentID = parseInteger();
+                // int commentID = parseInteger();
 
                 // masuk ke prosedur delete comment
 
@@ -343,7 +333,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
                 // masuk ke prosedur upvote post
 
                 // debug
@@ -368,7 +358,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
                 // masuk ke prosedur downvote post
 
                 // debug
@@ -393,7 +383,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
                 // masuk ke prosedur undovote post
 
                 // debug
@@ -418,7 +408,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -431,7 +421,7 @@ void inputCommand() {
                     break;
                 }
 
-                int commentID = parseInteger();
+                // int commentID = parseInteger();
 
                 // masuk ke prosedur upvote comment
 
@@ -457,7 +447,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -470,7 +460,7 @@ void inputCommand() {
                     break;
                 }
 
-                int commentID = parseInteger();
+                // int commentID = parseInteger();
 
                 // masuk ke prosedur downvote comment
 
@@ -496,7 +486,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -509,7 +499,7 @@ void inputCommand() {
                     break;
                 }
 
-                int commentID = parseInteger();
+                // int commentID = parseInteger();
 
                 // masuk ke prosedur undovote comment
 
@@ -530,7 +520,7 @@ void inputCommand() {
                     break;
                 }
 
-                Word name = currentWord;
+                // Word name = currentWord;
                 // masuk ke prosedur follow
 
                 // debug
@@ -550,7 +540,7 @@ void inputCommand() {
                     break;
                 }
 
-                Word name = currentWord;
+                // Word name = currentWord;
                 // masuk ke prosedur unfollow
 
                 // debug
@@ -570,7 +560,7 @@ void inputCommand() {
                     break;
                 }
 
-                Word name = currentWord;
+                // Word name = currentWord;
                 // masuk ke prosedur followers
 
                 // debug
@@ -590,7 +580,7 @@ void inputCommand() {
                     break;
                 }
 
-                Word name = currentWord;
+                // Word name = currentWord;
                 // masuk ke prosedur following
 
                 // debug
@@ -613,9 +603,8 @@ void inputCommand() {
             {
                 if (currentChar == MARK) {
                     // masuk ke prosedur load
+                    initLoad();
 
-                    // debug
-                    printf("Masuk ke dalam load!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 

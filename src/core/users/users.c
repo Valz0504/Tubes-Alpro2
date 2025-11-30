@@ -1,0 +1,123 @@
+#include "core/users/users.h"
+#include "core/vote-manager.h"
+#include "adt/datetime/datetime.h"
+
+// Define global variables
+Word username;
+Word password;
+
+void registerUser(LinkedListUser* listUser) {
+    User user;
+    char usernameStr[MAX_LENGTH + 1];
+    char passwordStr[MAX_PASSWORD + 1];
+    DateTime dateTime = createDateTime(0, 0, 0, 0, 0, 0);
+    
+    
+    printf("======== REGISTER ========\n");
+    printf("Masukan username:\n");
+    STARTWORD(NULL);
+    
+    if (currentChar == MARK) {
+        char *tempUsername = wordToString(currentWord);
+        
+        if (LinkedListUser_findIndexByUsername(*listUser, tempUsername) != -1) {
+            printf("Username sudah digunakan\n");
+            return;
+        }
+        
+        strNCopy(usernameStr, tempUsername, MAX_LENGTH);
+    } else {
+        printf("Input username tidak valid\n");
+        return;
+    }
+    
+    printf("Masukan password:\n");
+    RESETWORD();
+    
+    while (1) {
+        STARTWORD(NULL);
+        if (currentChar == MARK) {
+            if (currentWord.Length < 8 || currentWord.Length > 20) {
+                printf("Panjang password harus diantara 8-20 karakter\n");
+                RESETWORD();
+            } else {
+                char *tempPassword = wordToString(currentWord);
+                strNCopy(passwordStr, tempPassword, MAX_PASSWORD);
+                break;
+            }
+        } else {
+            printf("Input password tidak valid\n");
+            RESETWORD();
+        }
+    }
+    
+    if (!strIsEmpty(usernameStr) && !strIsEmpty(passwordStr)) {
+        char *userId = changeIntUserToString(increasingUserID);
+        increasingUserID++;
+        
+        user = createUser(userId, usernameStr, passwordStr, 0, dateTime);
+        LinkedListUser_pushBack(listUser, user);
+        printf("User berhasil didaftarkan\n");
+    } else {
+        printf("Registrasi gagal\n");
+    }
+}
+
+void loginUser(LinkedListUser listUser) {
+    User *user;
+    int idx;
+    char usernameStr[MAX_LENGTH + 1];
+    
+    printf("======== LOGIN ========\n");
+    printf("Masukan username:\n");
+    STARTWORD(NULL);
+    
+    if (currentChar == MARK) {
+        char *tempUsername = wordToString(currentWord);
+        strNCopy(usernameStr, tempUsername, MAX_LENGTH);
+        
+        idx = LinkedListUser_findIndexByUsername(listUser, usernameStr);
+        
+        if (idx == -1) {
+            printf("Username tidak ada\n");
+            return;
+        } else {
+            user = LinkedListUser_getElementPointer(listUser, idx);
+        }
+    } else {
+        printf("Input username tidak valid\n");
+        return;
+    }
+
+    printf("Masukan password:\n");
+    RESETWORD();
+    STARTWORD(NULL);
+    
+    if (currentChar == MARK) {
+        char *tempPassword = wordToString(currentWord);
+        
+        if (strCompare(tempPassword, user->password) == 0) {
+            printf("Login berhasil!\n");
+            strNCopy(activeUserId, user->user_id, MAX_LENGTH);
+            printf("Selamat datang, %s!\n", user->username);
+            
+        } else {
+            printf("Password salah\n");
+        }
+    } else {
+        printf("Input password tidak valid\n");
+    }
+}
+
+void logoutUser() {
+    if (strIsEmpty(activeUserId)) {
+        printf("Tidak ada user yang sedang login\n");
+    } else {
+        strNCopy(activeUserId, "", MAX_LENGTH);
+        printf("Logout berhasil\n");
+    }
+}
+
+void quit(){
+    
+}

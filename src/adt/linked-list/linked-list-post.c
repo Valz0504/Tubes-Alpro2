@@ -1,6 +1,6 @@
 #include "adt/linked-list/linked-list-post.h"
+#include "utils/string/string.h"
 #include <stdlib.h>
-#include <string.h>
 
 LinkedListPost LinkedListPost_create()
 {
@@ -151,8 +151,17 @@ void LinkedListPost_pushBack(LinkedListPost *list, Post value)
     newNode->value = value;
     newNode->prev = list->back;
     newNode->next = NULL;
-    list->back->next = newNode;
-    list->back = newNode;
+
+    if (list->back == NULL) {
+        // List masih kosong
+        list->front = newNode;
+        list->back = newNode;
+    }
+    else {
+        // List sudah ada isi
+        list->back->next = newNode;
+        list->back = newNode;
+    }
     list->length++;
 }
 
@@ -253,11 +262,11 @@ int LinkedListPost_findIndexById(LinkedListPost list, const char *id)
 {
     LinkedListPostNode *node = list.front;
     int i = 0;
-    while (i < list.length && node != NULL && strcmp(node->value.post_id, id) != 0) {
+    while (i < list.length && node != NULL && strCompare(node->value.post_id, id) != 0) {
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.post_id, id) != 0) {
+    if (node != NULL && strCompare(node->value.post_id, id) == 0) {
         return i;
     }
     else {
@@ -269,15 +278,14 @@ Post *LinkedListPost_findPointerById(LinkedListPost list, const char *id)
 {
     LinkedListPostNode *node = list.front;
     int i = 0;
-    while (i < list.length && node != NULL && strcmp(node->value.post_id, id) != 0) {
+    while (i < list.length && node != NULL && strCompare(node->value.post_id, id) != 0) {
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.post_id, id) != 0) {
+    if (node != NULL && strCompare(node->value.post_id, id) == 0) {
         return &node->value;
     }
     else {
         return NULL;
-        ;
     }
 }

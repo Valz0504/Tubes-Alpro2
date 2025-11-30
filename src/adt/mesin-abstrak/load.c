@@ -1,12 +1,31 @@
 #include <stdio.h>
-// #include "config.h"
 #include "adt/mesin-abstrak/config.h"
+#include "utils/string/string.h"
 
-void loadPost() {
+LinkedListUser globalListUser;
+LinkedListTreeComment globalListTreeComment;
+LinkedListPost globalListPost;
+LinkedListSubgroddit globalListSubgroddit;
+LinkedListVoting globalListVoting;
+LinkedListSocial globalListSocial;
+GraphSocial globalGraphSocial;
+
+int increasingUserID = -1;
+int increasingPostID = -1;
+int increasingSubgrodditID = -1;
+int increasingCommentID = -1;
+char activeUserId[MAX_ID];
+
+void loadPost(const char *folder) {
     Post_CSV_State state = POST_EXPECT_POST_ID;
-    STARTWORD("post.csv");
+    char path[256];
+    buildDataPath(path, folder, "post.csv");
+    STARTWORD(path);
     while (currentChar != NEWLINE) ADV();
     ADV();
+
+    globalListPost = LinkedListPost_create();
+    Post post;
 
     while (!EOP) {
         switch (state) {
@@ -14,15 +33,16 @@ void loadPost() {
                 {
                     ADVWORD();
     
-                    // proses isinya (algo ntaran)
                     int postID;
                     if (isPostID()) 
                     {
                         postID = parsePostID();
+                        increasingPostID = (increasingPostID > postID ? increasingPostID : postID);
+                        sprintf(post.post_id, "%s", wordToString(currentWord));
                     }
                     
                     // debug
-                    printf("Post ID: %d\n", postID);
+                    printf("Post ID: %s\n", post.post_id);
     
                     state = POST_EXPECT_SUBGRODDIT_ID;
                     break;
@@ -31,15 +51,16 @@ void loadPost() {
                 {
                     ADVWORD();
     
-                    // proses isinya (algo ntaran)
                     int subgrodditID;
                     if (isSubgrodditID())
                     {
                         subgrodditID = parseSubgrodditID();
+                        increasingSubgrodditID = (increasingSubgrodditID > subgrodditID ? increasingSubgrodditID : subgrodditID);
+                        sprintf(post.subgrodit_id, "%s", wordToString(currentWord));
                     }
     
                     // debug
-                    printf("Subgroddit ID: %d\n", subgrodditID);
+                    printf("Subgroddit ID: %s\n", post.subgrodit_id);
     
                     state = POST_EXPECT_AUTHOR_ID;
                     break;
@@ -48,85 +69,105 @@ void loadPost() {
                 {
                     ADVWORD();
     
-                    // proses isinya (algo ntaran)
                     int authorID;
                     if (isUserID())
                     {
                         authorID = parseUserID();
+                        increasingUserID = (increasingUserID > authorID ? increasingUserID : authorID);
+                        sprintf(post.author_id, "%s", wordToString(currentWord));
                     }
     
                     // debug
-                    printf("Author ID: %d\n", authorID);
+                    printf("Author ID: %s\n", post.author_id);
     
                     state = POST_EXPECT_TITLE;
                     break;
                 }
             case POST_EXPECT_TITLE:
-                {
-                    // title bisa jadi ada koma, handle proses isinya separate
-                    // abaikan tanda petik
-                    ADV();
-                    currentWord.Length = 0;
-                    while (!EOP && currentChar != QUOTATION)
+                {   
+                    if (currentChar == QUOTATION) 
                     {
-                        if (currentWord.Length < MAX_WORD)
-                        { 
-                            currentWord.TabWord[currentWord.Length++] = currentChar;
-                            ADV();
+                        ADV();
+                        currentWord.Length = 0;
+                        while (!EOP && currentChar != QUOTATION)
+                        {
+                            if (currentWord.Length < MAX_WORD)
+                            { 
+                                currentWord.TabWord[currentWord.Length++] = currentChar;
+                                ADV();
+                            }
+                            else
+                                break;
                         }
-                        else
-                            break;
+                        ADV(); ADV(); // ngeskip petik dan comma sekaligus
+                    } else 
+                    {
+                        currentWord.Length = 0;
+                        while (!EOP && currentChar != COMMA)
+                        {
+                            if (currentWord.Length < MAX_WORD)
+                            {
+                                currentWord.TabWord[currentWord.Length++] = currentChar;
+                                ADV();
+                            } else 
+                                break;
+                        }
+                        ADV();
                     }
-                    ADV(); ADV(); // ngeskip petik dan comma sekaligus
     
-                    // proses isinya (algo ntaran)
                     Word title;
                     title.Length = currentWord.Length;
                     for (int i = 0; i < currentWord.Length; i++) {
                         title.TabWord[i] = currentWord.TabWord[i];
                     }
-    
+                    sprintf(post.title, "%s", wordToString(title));
+
                     // debug
-                    printf("Title: ");
-                    for (int i = 0; i < title.Length; i++) {
-                        printf("%c", title.TabWord[i]);
-                    }
-                    printf("\n");
+                    printf("Title: %s\n", post.title);
     
                     state = POST_EXPECT_CONTENT;
                     break;
                 }
             case POST_EXPECT_CONTENT:
                 {
-                    // content bisa jadi ada koma, handle proses isinya separate
-                    // abaikan tanda petik
-                    ADV();
-                    currentWord.Length = 0;
-                    while (!EOP && currentChar != QUOTATION)
+                    if (currentChar == QUOTATION) 
                     {
-                        if (currentWord.Length < MAX_WORD)
-                        { 
-                            currentWord.TabWord[currentWord.Length++] = currentChar;
-                            ADV();
+                        ADV();
+                        currentWord.Length = 0;
+                        while (!EOP && currentChar != QUOTATION)
+                        {
+                            if (currentWord.Length < MAX_WORD)
+                            { 
+                                currentWord.TabWord[currentWord.Length++] = currentChar;
+                                ADV();
+                            }
+                            else
+                                break;
                         }
-                        else
-                            break;
+                        ADV(); ADV(); // ngeskip petik dan comma sekaligus
+                    } else 
+                    {
+                        currentWord.Length = 0;
+                        while (!EOP && currentChar != COMMA)
+                        {
+                            if (currentWord.Length < MAX_WORD)
+                            {
+                                currentWord.TabWord[currentWord.Length++] = currentChar;
+                                ADV();
+                            } else 
+                                break;
+                        }
+                        ADV();
                     }
-                    ADV(); ADV(); // ngeskip petik dan comma sekaligus
-    
-                    // proses isinya (algo ntaran)
                     Word content;
                     content.Length = currentWord.Length;
                     for (int i = 0; i < currentWord.Length; i++) {
                         content.TabWord[i] = currentWord.TabWord[i];
                     }
+                    sprintf(post.content, "%s", wordToString(content));
     
                     // debug
-                    printf("Content: ");
-                    for (int i = 0; i < content.Length; i++) {
-                        printf("%c", content.TabWord[i]);
-                    }
-                    printf("\n");
+                    printf("Post content: %s\n", post.content);
     
                     state = POST_EXPECT_CREATED_AT;
                     break;
@@ -135,12 +176,12 @@ void loadPost() {
                 {
                     ADVWORD();
     
-                    // proses isinya (algo ntaran)
                     DateTime createdAt = parseCreatedAt();
+                    post.created_at = createdAt;
     
                     // debug
-                    printf("Date: %d/%d/%d\n", createdAt.day, createdAt.month, createdAt.year);
-                    printf("Time: %d:%d:%d\n", createdAt.hour, createdAt.minute, createdAt.second);
+                    printf("Date: %d/%d/%d\n", post.created_at.day, post.created_at.month, post.created_at.year);
+                    printf("Time: %d:%d:%d\n", post.created_at.hour, post.created_at.minute, post.created_at.second);
     
                     state = POST_EXPECT_UPVOTES;
                     break;
@@ -149,11 +190,11 @@ void loadPost() {
                 {
                     ADVWORD();
     
-                    // proses isinya (algo ntaran)
                     int upVotes = parseInteger();
+                    post.upvotes = upVotes;
     
                     // debug
-                    printf("Upvotes: %d\n", upVotes);
+                    printf("Upvotes: %d\n", post.upvotes);
     
                     state = POST_EXPECT_DOWNVOTES;
                     break;
@@ -162,11 +203,13 @@ void loadPost() {
                 {
                     ADVWORD();
     
-                    // proses isinya (algo ntaran)
                     int downVotes = parseInteger();
-    
+                    post.downvotes = downVotes;
+
                     // debug
-                    printf("Downvotes: %d\n\n", downVotes);
+                    printf("Downvotes: %d\n\n", post.downvotes);
+
+                    LinkedListPost_pushBack(&globalListPost, post);
     
                     state = POST_EXPECT_POST_ID;
                     break;
@@ -175,88 +218,88 @@ void loadPost() {
     }
 }
 
-void loadUser() {
+void loadUser(const char *folder) {
     User_CSV_State state = USER_EXPECT_USER_ID;
-    STARTWORD("user.csv");
+    char path[256];
+    buildDataPath(path, folder, "user.csv");
+    STARTWORD(path);
     while (currentChar != NEWLINE) ADV();
     ADV();
+
+    globalListUser = LinkedListUser_create();
+    User user;
 
     while (!EOP) {
         ADVWORD();
         switch (state) {
             case USER_EXPECT_USER_ID:
                 {
-                    // proses isinya (algo ntaran)
                     int userID;
                     if (isUserID()) 
                     {
                         userID = parseUserID();
+                        increasingUserID = (increasingUserID > userID ? increasingUserID : userID);
+                        sprintf(user.user_id, "%s", wordToString(currentWord));
                     }
                     
                     // debug
-                    printf("User ID: %d\n", userID);
+                    printf("User ID: %s\n", user.user_id);
 
                     state = USER_EXPECT_USERNAME;
                     break;
                 }
             case USER_EXPECT_USERNAME:
                 {
-                    // proses isinya (algo ntaran)
                     Word username;
                     username.Length = currentWord.Length;
                     for (int i = 0; i < currentWord.Length; i++) {
                         username.TabWord[i] = currentWord.TabWord[i];
                     }
+                    sprintf(user.username, "%s", wordToString(username));
 
                     // debug
-                    printf("Username: ");
-                    for (int i = 0; i < username.Length; i++) {
-                        printf("%c", username.TabWord[i]);
-                    }
-                    printf("\n");
+                    printf("Username: %s\n", user.username);
     
                     state = USER_EXPECT_PASSWORD;
                     break;
                 }
             case USER_EXPECT_PASSWORD:
                 {
-                    // proses isinya (algo ntaran)
-                    Word password;
-                    password.Length = currentWord.Length;
-                    for (int i = 0; i < currentWord.Length; i++) {
-                        password.TabWord[i] = currentWord.TabWord[i];
-                    }
+                    // Word password;
+                    // password.Length = currentWord.Length;
+                    // for (int i = 0; i < currentWord.Length; i++) {
+                    //     password.TabWord[i] = currentWord.TabWord[i];
+                    // }
+                    sprintf(user.password, "%s", wordToString(currentWord));
 
                     // debug
-                    printf("Password: ");
-                    for (int i = 0; i < password.Length; i++) {
-                        printf("%c", password.TabWord[i]);
-                    }
-                    printf("\n");
+                    printf("Password: %s\n", user.password);
     
                     state = USER_EXPECT_KARMA;
                     break;
                 }
             case USER_EXPECT_KARMA:
                 {
-                    // proses isinya (algo ntaran)
                     int karma = parseInteger();
+                    user.karma = karma;
 
                     // debug
-                    printf("Karma: %d\n", karma);
+                    printf("Karma: %d\n", user.karma);
     
                     state = USER_EXPECT_CREATED_AT;
                     break;
                 }
             case USER_EXPECT_CREATED_AT:
                 {
-                    // proses isinya (algo ntaran)
                     DateTime createdAt = parseCreatedAt();
-
+                    user.created_at = createdAt;
+                    
                     // debug
-                    printf("Date: %d/%d/%d\n", createdAt.day, createdAt.month, createdAt.year);
-                    printf("Time: %d:%d:%d\n\n", createdAt.hour, createdAt.minute, createdAt.second);
-    
+                    printf("Date: %d/%d/%d\n", user.created_at.day, user.created_at.month, user.created_at.year);
+                    printf("Time: %d:%d:%d\n\n", user.created_at.hour, user.created_at.minute, user.created_at.second);
+
+                    LinkedListUser_pushBack(&globalListUser, user);
+
                     state = USER_EXPECT_USER_ID;
                     break;
                 }
@@ -264,11 +307,16 @@ void loadUser() {
     }
 }
 
-void loadVoting() {
+void loadVoting(const char *folder) {
     Voting_CSV_State state = VOTING_EXPECT_USER_ID;
-    STARTWORD("voting.csv");
+    char path[256];
+    buildDataPath(path, folder, "voting.csv");
+    STARTWORD(path);
     while (currentChar != NEWLINE) ADV();
     ADV();
+
+    globalListVoting = LinkedListVoting_create();
+    Voting vote;
 
     boolean type = true;
     while (!EOP) {
@@ -277,56 +325,56 @@ void loadVoting() {
         {
             case VOTING_EXPECT_USER_ID:
                 {
-                    // proses isinya (algo ntaran)
                     int userID;
                     if (isUserID())
                     {
                         userID = parseUserID();
+                        increasingUserID = (increasingUserID > userID ? increasingUserID : userID);
+                        sprintf(vote.user_id, "%s", wordToString(currentWord));
                     }
 
                     // debug
-                    printf("User ID: %d\n", userID);
+                    printf("User ID: %s\n", vote.user_id);
     
                     state = VOTING_EXPECT_TARGET_TYPE;
                     break;
                 }
             case VOTING_EXPECT_TARGET_TYPE:
                 {
-                    // proses isinya (algo ntaran)
-                    boolean targetType = true;
-                    if (!isTargetPost())
+                    if (isTargetPost())
                     {
-                        targetType = false;
+                        sprintf(vote.target_type, "POST");
+                        type = true;
+                    }
+                    else
+                    {
+                        sprintf(vote.target_type, "COMMENT");
                         type = false;
                     }
 
                     // debug
-                    printf("Target type: ");
-                    if (targetType) printf("POST\n");
-                    else printf("COMMENT\n");
+                    printf("Target Type: %s\n", vote.target_type);
     
                     state = VOTING_EXPECT_TARGET_ID;
                     break;
                 }
             case VOTING_EXPECT_TARGET_ID:
                 {
-                    // proses isinya (algo ntaran)
-                    int targetID;
-
                     if (type) {
-                        targetID = parsePostID();
-                        // proses target id nya
+                        int targetID = parsePostID();
+                        increasingPostID = (increasingPostID > targetID ? increasingPostID : targetID);
+                        sprintf(vote.target_id.post_id, "%s", wordToString(currentWord));
 
                         // debug 
-                        printf("Post ID: %d\n", targetID);
+                        printf("Target Post ID: %s\n", vote.target_id.post_id);
     
                     } else {
-                        targetID = parseInteger();
-                        // proses target id nya
+                        int targetID = parseInteger();
+                        increasingCommentID = (increasingCommentID > targetID ? increasingCommentID : targetID);
+                        vote.target_id.comment_id = targetID;
 
                         // debug
-                        printf("Comment ID: %d\n", targetID);
-    
+                        printf("Target Comment ID: %d\n", vote.target_id.comment_id);
                     }
     
                     state = VOTING_EXPECT_VOTE_TYPE;
@@ -334,21 +382,19 @@ void loadVoting() {
                 }
             case VOTING_EXPECT_VOTE_TYPE:
                 {
-                    // proses isinya (algo ntaran)
-                    boolean voteType = true;
-                    if (!isUpVote())
+                    if (isUpVote())
                     {
-                        voteType = false;
+                        sprintf(vote.vote_type, "UPVOTE");
                     }
-    
-                    // proses votenya
-
+                    else
+                    {
+                        sprintf(vote.vote_type, "DOWNVOTE");
+                    }
 
                     // debug
-                    printf("Vote type: ");
-                    if (voteType) printf("UPVOTE\n\n");
-                    else printf("DOWNVOTE\n\n");
-                    
+                    printf("Vote Type: %s\n\n", vote.vote_type);
+
+                    LinkedListVoting_pushBack(&globalListVoting, vote);
     
                     state = VOTING_EXPECT_USER_ID;
                     type = true;
@@ -358,23 +404,29 @@ void loadVoting() {
     }
 }
 
-void loadComment() {
+void loadComment(const char *folder) {
     Comment_CSV_State state = COMMENT_EXPECT_COMMENT_ID;
-    STARTWORD("comment.csv");    
+    char path[256];
+    buildDataPath(path, folder, "comment.csv");
+    STARTWORD(path);    
     while (currentChar != NEWLINE) ADV();
     ADV();
+
+    globalListTreeComment = LinkedListTreeComment_create();
+    Comment comment;
 
     while (!EOP) {
         switch (state) {
             case COMMENT_EXPECT_COMMENT_ID:
                 {
                     ADVWORD();
-    
-                    // proses isinya (algo ntaran)
+                    
                     int commentID = parseInteger();
+                    increasingCommentID = (increasingCommentID > commentID ? increasingCommentID : commentID);
+                    comment.comment_id = commentID;
                     
                     // debug
-                    printf("Comment ID: %d\n", commentID);
+                    printf("Comment ID: %d\n", comment.comment_id);
 
                     state = COMMENT_EXPECT_POST_ID;
                     break;
@@ -382,16 +434,17 @@ void loadComment() {
             case COMMENT_EXPECT_POST_ID:
                 {
                     ADVWORD();
-    
-                    // proses isinya (algo ntaran)
+
                     int postID;
                     if (isPostID()) 
                     {
                         postID = parsePostID();
+                        increasingPostID = (increasingPostID > postID ? increasingPostID : postID);
+                        sprintf(comment.post_id, "%s", wordToString(currentWord));
                     }
 
                     // debug
-                    printf("Post ID: %d\n", postID);
+                    printf("Post ID: %s\n", comment.post_id);
     
                     state = COMMENT_EXPECT_AUTHOR_ID;
                     break;
@@ -400,15 +453,16 @@ void loadComment() {
                 {
                     ADVWORD();
     
-                    // proses isinya (algo ntaran)
                     int authorID;
                     if (isUserID())
                     {
                         authorID = parseUserID();
+                        increasingUserID = (increasingUserID > authorID ? increasingUserID : authorID);
+                        sprintf(comment.author_id, "%s", wordToString(currentWord));
                     }
 
                     // debug
-                    printf("Author ID: %d\n", authorID);
+                    printf("Author ID: %s\n", comment.author_id);
     
                     state = COMMENT_EXPECT_PARENT_COMMENT_ID;
                     break;
@@ -417,19 +471,18 @@ void loadComment() {
                 {
                     ADVWORD();
     
-                    // proses isinya (algo ntaran)
                     int parentCommentID = parseInteger();
+                    comment.parent_comment_id = parentCommentID;
+                    increasingCommentID = (increasingCommentID > parentCommentID ? increasingCommentID : parentCommentID);
 
                     // debug
-                    printf("Parrent Comment ID: %d\n", parentCommentID);
+                    printf("Parent comment ID: %d\n", comment.parent_comment_id);
     
                     state = COMMENT_EXPECT_CONTENT;
                     break;
                 }
             case COMMENT_EXPECT_CONTENT:
                 {
-                    // content bisa jadi ada koma, handle proses isinya separate
-                    // abaikan tanda petik
                     ADV();
                     currentWord.Length = 0;
                     while (!EOP && currentChar != QUOTATION)
@@ -443,21 +496,16 @@ void loadComment() {
                             break;
                     }
                     ADV(); ADV(); // ngeskip petik dan comma sekaligus
-    
+
                     Word content;
                     content.Length = currentWord.Length;
                     for (int i = 0; i < currentWord.Length; i++) {
                         content.TabWord[i] = currentWord.TabWord[i];
                     }
-    
-                    // proses isinya (algo ntaran)
+                    sprintf(comment.content, "%s", wordToString(content));
 
                     // debug
-                    printf("Content: ");
-                    for (int i = 0; i < content.Length; i++) {
-                        printf("%c", content.TabWord[i]);
-                    }
-                    printf("\n");
+                    printf("Content: %s\n", comment.content);
     
                     state = COMMENT_EXPECT_UPVOTES;
                     break;
@@ -466,11 +514,11 @@ void loadComment() {
                 {
                     ADVWORD();
     
-                    // proses isinya (algo ntaran)
                     int upVotes = parseInteger();
+                    comment.upvotes = upVotes;
 
                     // debug
-                    printf("Upvotes: %d\n", upVotes);
+                    printf("Upvotes: %d\n", comment.upvotes);
     
                     state = COMMENT_EXPECT_DOWNVOTES;
                     break;
@@ -479,12 +527,23 @@ void loadComment() {
                 {
                     ADVWORD();
     
-                    // proses isinya (algo ntaran)
                     int downVotes = parseInteger();
+                    comment.downvotes = downVotes;
 
                     // debug
-                    printf("Downvotes: %d\n\n", downVotes);
-    
+                    printf("Downvotes: %d\n\n", comment.downvotes);
+
+                    TreeComment treeComment = TreeComment_create(comment);
+                    if (comment.parent_comment_id == -1) 
+                    {
+                        LinkedListTreeComment_pushBack(&globalListTreeComment, treeComment);
+                    }
+                    else 
+                    {
+                        TreeComment *parentTreeComment = LinkedListTreeComment_findTreeById(globalListTreeComment, comment.parent_comment_id);
+                        TreeComment_addChildTree(parentTreeComment, treeComment);
+                    }
+
                     state = COMMENT_EXPECT_COMMENT_ID;
                     break;
                 }
@@ -492,11 +551,16 @@ void loadComment() {
     }
 }
 
-void loadSubgroddit() {
+void loadSubgroddit(const char *folder) {
     Subgroddit_CSV_State state = SUBGRODDIT_EXPECT_SUBGRODDIT_ID;
-    STARTWORD("subgroddit.csv");
+    char path[256];
+    buildDataPath(path, folder, "subgroddit.csv");
+    STARTWORD(path);
     while (currentChar != NEWLINE) ADV();
     ADV();
+
+    globalListSubgroddit = LinkedListSubgrodit_create();
+    Subgrodit subgroddit;
 
     while (!EOP) {
         ADVWORD();
@@ -504,34 +568,33 @@ void loadSubgroddit() {
         {
             case SUBGRODDIT_EXPECT_SUBGRODDIT_ID:
                 {
-                    // proses isinya (algo ntaran)
                     int subgrodditID;
                     if (isSubgrodditID())
                     {
                         subgrodditID = parseSubgrodditID();
+                        increasingSubgrodditID = (increasingSubgrodditID > subgrodditID ? increasingSubgrodditID : subgrodditID);
+                        sprintf(subgroddit.subgrodit_id, "%s", wordToString(currentWord));
                     }
                     
                     // debug
-                    printf("Subgroddit ID: %d\n", subgrodditID);
+                    printf("Subgroddit ID: %s\n", subgroddit.subgrodit_id);
 
                     state = SUBGRODDIT_EXPECT_NAME;
                     break;
                 }
             case SUBGRODDIT_EXPECT_NAME:
                 {
-                    // proses isinya (algo ntaran)
                     Word name;
                     name.Length = currentWord.Length;
                     for (int i = 0; i < currentWord.Length; i++) {
                         name.TabWord[i] = currentWord.TabWord[i];
                     }
+                    sprintf(subgroddit.nama, "%s", wordToString(name));
 
                     // debug
-                    printf("Subgroddit name: ");
-                    for (int i = 0; i < name.Length; i++) {
-                        printf("%c", name.TabWord[i]);
-                    }
-                    printf("\n\n");
+                    printf("Name: %s\n\n", subgroddit.nama);
+
+                    LinkedListSubgrodit_pushBack(&globalListSubgroddit, subgroddit);
     
                     state = SUBGRODDIT_EXPECT_SUBGRODDIT_ID;
                     break;
@@ -540,11 +603,16 @@ void loadSubgroddit() {
     }
 }
 
-void loadSocial() {
+void loadSocial(const char *folder) {
     Social_CSV_State state = SOCIAL_EXPECT_FOLLOWER_ID;
-    STARTWORD("social.csv");
+    char path[256];
+    buildDataPath(path, folder, "social.csv");
+    STARTWORD(path);
     while (currentChar != NEWLINE) ADV();
     ADV();
+
+    globalGraphSocial = GraphSocial_create();
+    Social social;
 
     while (!EndWord) {
         ADVWORD();
@@ -552,34 +620,77 @@ void loadSocial() {
         {
             case SOCIAL_EXPECT_FOLLOWER_ID:
                 {
-                    // proses isinya (algo ntaran)
                     int followerID;
                     if (isUserID()) 
                     {
                         followerID = parseUserID();
+                        increasingUserID = (increasingUserID > followerID ? increasingUserID : followerID);
+                        sprintf(social.follower_id, "%s", wordToString(currentWord));
                     }
                     
                     // debug
-                    printf("Follower ID: %d\n", followerID);
+                    printf("Follower ID: %s\n", social.follower_id);
 
                     state = SOCIAL_EXPECT_FOLLOWING_ID;
                     break;
                 }
             case SOCIAL_EXPECT_FOLLOWING_ID:
                 {
-                    // proses isinya (algo ntaran)
                     int followingID;
                     if (isUserID())
                     {
                         followingID = parseUserID();
+                        increasingUserID = (increasingUserID > followingID ? increasingUserID : followingID);
+                        sprintf(social.following_id, "%s", wordToString(currentWord));
                     }
 
                     // debug
-                    printf("Following ID: %d\n\n", followingID);
-    
+                    printf("Following ID: %s\n\n", social.following_id);
+
+                    GraphSocial_addEdge(&globalGraphSocial, social);
+
                     state = SOCIAL_EXPECT_FOLLOWER_ID;
                     break;
                 }
         }
     }
+}
+
+void initLoad()
+{   
+    printf("Masukkan nama folder yang hendak dimuat: ");
+
+    STARTWORD(NULL);
+
+    if (currentChar != MARK) {
+        printf("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
+        return;
+    }
+
+    char folderName[MAX_LENGTH + 1];
+    int idx = 0, i = 0;
+    while (i < currentWord.Length) {
+        if (currentWord.TabWord[i] == NEWLINE) {
+            i++; continue;
+        }
+
+        folderName[idx++] = currentWord.TabWord[i++];
+    }
+
+    if (!isFolderExists(folderName)) {
+        printf("Folder '%s' tidak ditemukan di direktori data/\n", folderName);
+        printf("Pastikan folder tersebut ada dan berisi file CSV yang diperlukan.\n\n");
+        return;
+    }
+
+    printf("Loading data dari folder '%s'...\n\n", folderName);
+
+    loadUser(folderName);
+    loadSubgroddit(folderName);
+    loadPost(folderName);
+    loadComment(folderName);
+    loadVoting(folderName);
+    loadSocial(folderName);
+
+    printf("\nData berhasil dimuat dari folder '%s'!\n\n", folderName);
 }

@@ -4,10 +4,10 @@ Comment createComment(int comment_id, const char *post_id, const char *author_id
 {
     Comment c;
     CommentId(c) = comment_id;
-    snprintf(PostIdComment(c), MAX_ID, "%s", post_id);
-    snprintf(AuthorIdComment(c), MAX_ID, "%s", author_id);
+    strNCopy(PostIdComment(c), post_id, MAX_ID);
+    strNCopy(AuthorIdComment(c), author_id, MAX_ID);
     ParentCommentId(c) = parent_comment_id;
-    c.content = strdup(content);
+    sprintf(c.content, "%s", content);
     UpvotesComment(c) = 0;
     DownvotesComment(c) = 0;
     return c;

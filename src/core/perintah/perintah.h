@@ -3,8 +3,9 @@
 #ifndef __PERINTAH_H__
 #define __PERINTAH_H__
 
-// #include "../../adt/mesin-abstrak/config.h"
 #include "adt/mesin-abstrak/config.h"
+#include "core/users/users.h"
+#include "core/profil/profil.h"
 
 typedef enum {
     COMMAND_REGISTER,

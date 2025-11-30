@@ -6,11 +6,11 @@
 
 #ifndef TRIE_CHAR
 #define TRIE_CHAR 96
-
 #endif
 
 typedef struct Trie {
-    char value[MAX_LENGTH];
+    char value[MAX_LENGTH + 1];
+    boolean caseSensitive;
     struct Trie *next[TRIE_CHAR];
 } Trie;
 
@@ -29,16 +29,21 @@ void Trie_free(Trie *trie);
 /**
  * Insert a string to the trie
  */
-void Trie_insert(Trie *trie, char *str);
+void Trie_insert(Trie *trie, const char *str);
 
 /**
  * Remove a string in the trie
  */
-void Trie_remove(Trie *trie, char *str);
+void Trie_remove(Trie *trie, const char *str);
 
 /**
  * Check if a string is in the trie
  */
-boolean Trie_isPresent(Trie *trie, char *str);
+boolean Trie_isPresent(Trie *trie, const char *str);
+
+/**
+ * Get pointer to a trie with corresponding key
+ */
+Trie *Trie_findTrie(Trie *trie, const char *str);
 
 #endif

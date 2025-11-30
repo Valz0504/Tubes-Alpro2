@@ -1,15 +1,20 @@
 #include <stdio.h>
-// #include "mesinkata.h"
+#include <stdlib.h>
 #include "adt/mesin-abstrak/mesinkata.h"
-#include <stdio.h>
 
 boolean EndWord;
 Word currentWord;
 
 void IgnoreBlanks()
 {
-    while (currentChar == BLANK) {
-        ADV();
+    if (isFileMode) {
+        while (currentChar == BLANK) {
+            ADV();
+        }
+    } else {
+        while (currentChar == BLANK || currentChar == NEWLINE || currentChar == '\r' || currentChar == '\t') {
+            ADV();
+        }
     }
 }
 
@@ -57,13 +62,16 @@ void CopyWord()
 {
     currentWord.Length = 0;
     if (isFileMode) {
-        while (!EOP && currentChar != COMMA && currentChar != NEWLINE) {
+        while (!EOP && currentChar != COMMA && currentChar != NEWLINE && currentChar != '\r') {
             if (currentWord.Length < MAX_WORD) {
                 currentWord.TabWord[currentWord.Length++] = currentChar;
                 ADV();
             }
             else
             break;
+        }
+        if (currentChar == '\r') {
+            ADV();
         }
         if (currentChar == COMMA || currentChar == NEWLINE) {
             ADV();
@@ -95,4 +103,20 @@ boolean isStringInteger(Word w) {
         if (w.TabWord[i] - '0' < 0 || w.TabWord[i] - '0' > 9) return false;
     }
     return true;
+}
+
+char* wordToString(Word w) {
+    char *str = (char*) malloc((w.Length + 1) * sizeof(char));
+    
+    if (str == NULL) {
+        return NULL;
+    }
+
+    for (int i = 0; i < w.Length; i++) {
+        str[i] = w.TabWord[i];
+    }
+
+    str[w.Length] = '\0';
+
+    return str;
 }

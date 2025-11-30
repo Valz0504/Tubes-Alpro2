@@ -1,8 +1,28 @@
-#include <string.h>
-// #include "mesinkata.h"
+#ifndef CONFIG_H
+#define CONFIG_H
+
 #include "adt/mesin-abstrak/mesinkata.h"
-// #include "../datetime/datetime.h"
-#include "adt/datetime/datetime.h"
+#include "adt/linked-list/linked-list-user.h"
+#include "adt/linked-list/linked-list-post.h"
+#include "adt/linked-list/linked-list-subgrodit.h"
+#include "adt/linked-list/linked-list-tree-comment.h"
+#include "adt/linked-list/linked-list-voting.h"
+#include "adt/linked-list/linked-list-str.h"
+#include "adt/graph/graph-social.h"
+
+/* Extern global variable supaya bisa dipake di tempat lain */
+extern LinkedListUser globalListUser;
+extern LinkedListTreeComment globalListTreeComment;
+extern LinkedListPost globalListPost;
+extern LinkedListSubgroddit globalListSubgroddit;
+extern LinkedListVoting globalListVoting;
+extern GraphSocial globalGraphSocial;
+
+extern int increasingUserID;
+extern int increasingPostID;
+extern int increasingSubgrodditID;
+extern int increasingCommentID;
+extern char activeUserId[MAX_ID];
 
 /* State masing-masing CSV agar memudahkan melacak sedang membaca apa */
 
@@ -52,17 +72,23 @@ typedef enum {
     SOCIAL_EXPECT_FOLLOWING_ID
 } Social_CSV_State;
 
-void loadPost();
+void loadPost(const char *folder);
 
-void loadUser();
+void loadUser(const char *folder);
 
-void loadVoting();
+void loadVoting(const char *folder);
 
-void loadComment();
+void loadComment(const char *folder);
 
-void loadSubgroddit();
+void loadSubgroddit(const char *folder);
 
-void loadSocial();
+void loadSocial(const char *folder);
+
+void initLoad();
+
+void buildDataPath(char *dest, const char *folder, const char *filename);
+
+boolean isFolderExists(const char *folder);
 
 boolean isUserID();
 
@@ -83,3 +109,5 @@ int parseSubgrodditID();
 int parseInteger();
 
 DateTime parseCreatedAt();
+
+#endif

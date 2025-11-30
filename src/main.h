@@ -3,8 +3,9 @@
 #include <stdio.h>
 #include "adt/linked-list/linked-list-subgrodit.h"
 #include "adt/linked-list/linked-list-post.h"
+#include "core/perintah/perintah.h"
 
-extern LinkedListSubgrodit listSubgrodit;
+extern LinkedListSubgroddit listSubgrodit;
 extern int currentMaxSubgroditID;
 
 extern LinkedListPost listPost;

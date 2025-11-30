@@ -1,6 +1,6 @@
 #include "adt/linked-list/linked-list-voting.h"
+#include "utils/string/string.h"
 #include <stdlib.h>
-#include <string.h>
 
 LinkedListVoting LinkedListVoting_create()
 {
@@ -151,8 +151,18 @@ void LinkedListVoting_pushBack(LinkedListVoting *list, Voting value)
     newNode->value = value;
     newNode->prev = list->back;
     newNode->next = NULL;
-    list->back->next = newNode;
-    list->back = newNode;
+
+    if (list->back == NULL) {
+        // List masih kosong
+        list->front = newNode;
+        list->back = newNode;
+    }
+    else {
+        // List sudah ada isi
+        list->back->next = newNode;
+        list->back = newNode;
+    }
+
     list->length++;
 }
 
@@ -247,4 +257,51 @@ void LinkedListVoting_remove(LinkedListVoting *list, int i)
             free(node);
         }
     }
+    list->length--;
+}
+
+int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id, const char* targetType, const char *target_id)
+{
+    LinkedListVotingNode *curr = list.front;
+    for (int i = 0; i < list.length; i++) {
+        if (strCompare(curr->value.target_type, targetType) == 0 ){
+            if (atoi(curr->value.user_id) == user_id && strCompare(curr->value.target_id.post_id, target_id) == 0) {
+                return i;
+            }
+        }      
+        curr = curr->next;
+    }
+
+    return -1;
+}
+
+int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id, const char* targetType, int target_id)
+{   
+    (void)targetType;
+    LinkedListVotingNode *curr = list.front;
+    for (int i = 0; i < list.length; i++) {
+        if (strCompare(curr->value.target_type, "COMMENT") == 0 ){
+            if (atoi(curr->value.user_id) == user_id && curr->value.target_id.comment_id == target_id) {
+                return i;
+            }
+        }      
+        curr = curr->next;
+    }
+
+    return -1;
+}
+
+void LinkedListVoting_update(LinkedListVoting *list, int i, const char *new_vote_type)
+{
+    if (i < 0 || i >= list->length) return;
+
+    LinkedListVotingNode *curr = list->front;
+    int j = 0;
+
+    while (j < i) {
+        curr = curr->next;
+        j++;
+    }
+
+    strNCopy(curr->value.vote_type, new_vote_type, strLength(new_vote_type));
 }

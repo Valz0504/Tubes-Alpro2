@@ -126,4 +126,18 @@ void LinkedListVoting_remove(LinkedListVoting *list, int i);
 
 /***************** OTHER OPERATION *****************/
 
+/**
+ * Find a user that has voted to specific target
+ */
+
+/**
+ * Change vote type of a user from a specific target
+ */
+void LinkedListVoting_update(LinkedListVoting *list, int i, const char *new_vote_type);
+
+int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id, const char* targetType, const char *target_id);
+int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id, const char* targetType, int target_id);
+
+
+
 #endif

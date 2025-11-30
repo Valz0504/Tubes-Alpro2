@@ -1,6 +1,6 @@
 #include "adt/linked-list/linked-list-user.h"
+#include "utils/string/string.h"
 #include <stdlib.h>
-#include <string.h>
 
 LinkedListUser LinkedListUser_create()
 {
@@ -149,10 +149,20 @@ void LinkedListUser_pushBack(LinkedListUser *list, User value)
 {
     LinkedListUserNode *newNode = malloc(sizeof(LinkedListUserNode));
     newNode->value = value;
-    newNode->prev = list->back;
     newNode->next = NULL;
-    list->back->next = newNode;
-    list->back = newNode;
+    newNode->prev = list->back;
+
+    if (list->back == NULL) {
+        // List masih kosong
+        list->front = newNode;
+        list->back = newNode;
+    }
+    else {
+        // List sudah ada isi
+        list->back->next = newNode;
+        list->back = newNode;
+    }
+
     list->length++;
 }
 
@@ -253,11 +263,11 @@ int LinkedListUser_findIndexById(LinkedListUser list, const char *id)
 {
     LinkedListUserNode *node = list.front;
     int i = 0;
-    while (i < list.length && node != NULL && strcmp(node->value.user_id, id) != 0) {
+    while (i < list.length && node != NULL && strCompare(node->value.user_id, id) != 0) {
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.user_id, id) != 0) {
+    if (node != NULL && strCompare(node->value.user_id, id) == 0) {
         return i;
     }
     else {
@@ -269,16 +279,15 @@ User *LinkedListUser_findPointerById(LinkedListUser list, const char *id)
 {
     LinkedListUserNode *node = list.front;
     int i = 0;
-    while (i < list.length && node != NULL && strcmp(node->value.user_id, id) != 0) {
+    while (i < list.length && node != NULL && strCompare(node->value.user_id, id) != 0) {
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.user_id, id) != 0) {
+    if (node != NULL && strCompare(node->value.user_id, id) == 0) {
         return &node->value;
     }
     else {
         return NULL;
-        ;
     }
 }
 
@@ -286,11 +295,11 @@ int LinkedListUser_findIndexByUsername(LinkedListUser list, const char *username
 {
     LinkedListUserNode *node = list.front;
     int i = 0;
-    while (i < list.length && node != NULL && strcmp(node->value.username, username) != 0) {
+    while (i < list.length && node != NULL && strCompare(node->value.username, username) != 0) {
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.username, username) != 0) {
+    if (node != NULL && strCompare(node->value.username, username) == 0) {
         return i;
     }
     else {
@@ -302,15 +311,14 @@ User *LinkedListUser_findPointerByUsername(LinkedListUser list, const char *user
 {
     LinkedListUserNode *node = list.front;
     int i = 0;
-    while (i < list.length && node != NULL && strcmp(node->value.username, username) != 0) {
+    while (i < list.length && node != NULL && strCompare(node->value.username, username) != 0) {
         node = node->next;
         i++;
     }
-    if (node != NULL && strcmp(node->value.username, username) != 0) {
+    if (node != NULL && strCompare(node->value.username, username) == 0) {
         return &node->value;
     }
     else {
         return NULL;
-        ;
     }
 }
