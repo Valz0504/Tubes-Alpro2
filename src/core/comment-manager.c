@@ -1,7 +1,7 @@
 #include "comment-manager.h"
 #include "adt/linked-list/linked-list-tree-comment.h"
 
-void commentOnPost(const char* author_id, const char* post_id, const char* content, int parent_comment_id, LinkedListPost* posts, LinkedListComment* comments){
+void commentOnPost(const char* author_id, const char* post_id, const char* content, int parent_comment_id, LinkedListPost* posts){
     // Cek apakah postingan ada
     Post* p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL){
@@ -12,16 +12,9 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
     // Cek apakah parent_comment_id adalah -1 (komentar langsung pada post)
     if (parent_comment_id == -1){
         // Tambah komentar langsung pada post
-        int new_comment_id;
-        if (comments->length == 0){
-            new_comment_id = 1; // ID komentar baru
-        }
-        else {
-            new_comment_id = LinkedListComment_getElementPointer(*comments, comments->length-1)->comment_id + 1; // ID komentar baru
-        }
+        int new_comment_id = increasingCommentID++;
         
         Comment new_comment = createComment(new_comment_id, post_id, author_id, -1, content);
-        LinkedListComment_pushBack(comments, new_comment);        
         TreeComment_addChildValue(&Comments(*p), new_comment);
         
         printf("Komentar berhasil ditambahkan ke post %s.\n", post_id);
@@ -34,22 +27,14 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
             return;
         }
         // Tambah komentar pada parent_tree
-        int new_comment_id;
-        if (comments->length == 0){
-            new_comment_id = 1; // ID komentar baru
-        }
-        else {
-            new_comment_id = LinkedListComment_getElementPointer(*comments, comments->length-1)->comment_id + 1; // ID komentar baru
-        }
+        int new_comment_id = increasingCommentID++;
         Comment new_comment = createComment(new_comment_id, post_id, author_id, parent_comment_id, content);
-        LinkedListComment_pushBack(comments, new_comment);
         TreeComment_addChildValue(parent_tree, new_comment);
         printf("Komentar berhasil ditambahkan ke komentar %d.\n", parent_comment_id);
     }
 }
 
-void deleteComment(TreeComment* comment, const char* post_id, int comment_id, const char* author_id, LinkedListPost* posts, LinkedListComment* comments){
-    (void)comment;
+void deleteComment(const char* post_id, int comment_id, const char* author_id, LinkedListPost* posts){
     // Cek apakah postingan ada
     Post* p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL){
@@ -72,7 +57,6 @@ void deleteComment(TreeComment* comment, const char* post_id, int comment_id, co
 
     // Hapus komentar
     TreeComment_removeChildTree(&Comments(*p), comment_id);
-    LinkedListComment_remove(comments, LinkedListComment_find(*comments, comment_id));
     printf("Komentar dengan ID %d dan semua reply di bawahnya berhasil dihapus dari post %s.\n", comment_id, post_id);
 
 }
@@ -128,6 +112,3 @@ void printPostComments(Post *post, LinkedListUser users) {
         TreeComment_print(&p->value, 0, lastChild, users);
     }
 }
-
-
-

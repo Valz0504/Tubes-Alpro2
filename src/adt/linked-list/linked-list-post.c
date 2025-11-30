@@ -120,10 +120,19 @@ void LinkedListPost_setElement(LinkedListPost list, int i, Post value)
 void LinkedListPost_pushFront(LinkedListPost *list, Post value)
 {
     LinkedListPostNode *newNode = malloc(sizeof(LinkedListPostNode));
+    if (newNode == NULL) return;
+
     newNode->value = value;
     newNode->next = list->front;
     newNode->prev = NULL;
-    list->front->prev = newNode;
+
+    if (list->front != NULL) {
+        list->front->prev = newNode;
+    } else {
+        // Jika list kosong, node baru juga menjadi elemen belakang
+        list->back = newNode;
+    }
+
     list->front = newNode;
     list->length++;
 }
@@ -184,42 +193,61 @@ void LinkedListPost_popBack(LinkedListPost *list)
 
 void LinkedListPost_insert(LinkedListPost *list, int i, Post value)
 {
+    /* 1. Validasi Indeks */
     if (i < 0 || i > list->length) return;
 
+    /* 2. Insert di Depan */
     if (i == 0) {
         LinkedListPost_pushFront(list, value);
     }
+    /* 3. Insert di Belakang */
     else if (i == list->length) {
         LinkedListPost_pushBack(list, value);
     }
+    /* 4. Insert di Tengah (Logic Baru) */
     else {
         LinkedListPostNode *newNode = malloc(sizeof(LinkedListPostNode));
+        if (newNode == NULL) return; // Safety check malloc
+        
         newNode->value = value;
+        newNode->next = NULL; // Wajib inisialisasi
+        newNode->prev = NULL; // Wajib inisialisasi
 
-        LinkedListPostNode *node;
+        // Cari node yang saat ini menempati indeks 'i' (sebut saja curr)
+        // Kita akan menyisipkan newNode SEBELUM curr.
+        LinkedListPostNode *curr;
+        
         if (i < list->length / 2) {
-            node = list->front;
-            while (i > 0 && node != NULL) {
-                node = node->next;
-                i--;
+            curr = list->front;
+            for (int k = 0; k < i; k++) {
+                curr = curr->next;
             }
-        }
-        else {
-            node = list->back;
-            while (i < list->length - 1 && node != NULL) {
-                node = node->prev;
-                i++;
+        } else {
+            curr = list->back;
+            for (int k = list->length - 1; k > i; k--) {
+                curr = curr->prev;
             }
         }
 
-        if (node != NULL) {
-            if (node->next != NULL) {
-                newNode->next = node->next;
-                node->next->prev = newNode;
+        // Proses Linking: [prevNode] <-> [newNode] <-> [curr]
+        if (curr != NULL) {
+            LinkedListPostNode *prevNode = curr->prev;
+            
+            // Hubungkan newNode dengan curr
+            newNode->next = curr;
+            curr->prev = newNode;
+
+            // Hubungkan newNode dengan prevNode
+            newNode->prev = prevNode;
+            if (prevNode != NULL) {
+                prevNode->next = newNode;
+            } else {
+                list->front = newNode; // Seharusnya tidak terjadi karena i!=0, tapi aman
             }
-            node->next = newNode;
-            newNode->prev = node;
         }
+        
+        // Update Length (PENTING!)
+        list->length++;
     }
 }
 

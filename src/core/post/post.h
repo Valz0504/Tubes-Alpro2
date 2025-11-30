@@ -5,6 +5,7 @@
 #include "adt/user/user.h"
 #include "utils/string/string.h"
 #include <stdio.h>
+#include "adt/mesin-abstrak/mesinkata.h"
 
 #define MAX_CONTENT_LENGTH 1024
 
@@ -14,11 +15,10 @@ typedef struct
     char subgrodit_id[MAX_ID+1];
     char author_id[MAX_ID+1];
     char title[MAX_LENGTH+1];
-    char content[MAX_LENGTH+1];
+    char content[MAX_CONTENT_LENGTH];
     DateTime created_at;
     int upvotes;
     int downvotes;
-
     TreeComment comments;
 } Post;
 
@@ -37,5 +37,9 @@ Post createPost(const char *post_id, const char *subgrodit_id, const char *autho
 void inputContent(char *outputBuffer);
 
 void runPost();
+
+void runViewPost(Word wPostID);
+
+void runDeletePost(Word wPostID);
 
 #endif

@@ -209,6 +209,8 @@ void loadPost(const char *folder) {
                     // debug
                     printf("Downvotes: %d\n\n", post.downvotes);
 
+                    post.comments = TreeComment_create(createComment(-1, post.post_id, post.author_id, -1, "ROOT"));
+
                     LinkedListPost_pushBack(&globalListPost, post);
     
                     state = POST_EXPECT_POST_ID;

@@ -1,4 +1,6 @@
-#include "perintah.h"
+#include "core/perintah/perintah.h"
+#include "core/subgrodit/subgrodit.h"
+#include "core/post/post.h"
 
 Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "REGISTER")) return COMMAND_REGISTER;
@@ -97,7 +99,7 @@ void inputCommand() {
             {
                 if (currentChar == MARK) {
                     // masuk ke prosedur post
-
+                    runPost();
                     // debug
                     printf("Masuk ke dalam post!\n\n");
                 } else {
@@ -125,9 +127,10 @@ void inputCommand() {
 
                 // int postID = parsePostID();
                 // masuk ke prosedur view post
+                runViewPost(currentWord);
 
                 // debug
-                printf("Masuk ke view post!\n\n");
+                // printf("Masuk ke view post!\n\n");
                 break;
             }
         case COMMAND_DELETE_POST:
@@ -150,6 +153,7 @@ void inputCommand() {
 
                 // int postID = parsePostID();
                 // masuk ke prosedur delete post
+                runDeletePost(currentWord);
 
                 // debug
                 printf("Masuk ke delete post!\n\n");
@@ -179,9 +183,10 @@ void inputCommand() {
                 }
 
                 // masuk ke prosedur create subgroddit
+                runCreateSubgrodit(subgrodditName);
 
                 // debug
-                printf("Masuk ke create subgroddit!\n\n");
+                // printf("Masuk ke create subgroddit!\n\n");
                 break;
             }
         case COMMAND_VIEW_SUBGRODDIT:
@@ -193,87 +198,38 @@ void inputCommand() {
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
-                    break;
+                    printf("Perintah tidak lengkap!\n\n"); 
+                    break; 
                 }
-
-                Word subgrodditName = currentWord;
-                if (subgrodditName.Length < 2) {
-                    printf("Nama subgroddit tidak valid!\n\n");
-                    break;
-                } 
-                if (subgrodditName.TabWord[0] != 'r' || subgrodditName.TabWord[1] != '/') {
+                Word subName = currentWord;
+                
+                if (subName.Length < 2 || subName.TabWord[0] != 'r' || subName.TabWord[1] != '/') {
                     printf("Nama subgroddit harus diawali dengan 'r/'!\n\n");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
-                    break;
+                    printf("Perintah tidak lengkap!\n\n"); 
+                    break; 
                 }
-
                 Word mode = currentWord;
+                
                 if (!isWordEqual(mode, "NEW") && !isWordEqual(mode, "HOT")) {
-                    printf("Masukan mode tidak valid!\n\n");
+                    printf("Masukan mode tidak valid! (Gunakan HOT atau NEW)\n\n");
                     break;
                 }
 
                 ADVWORD();
-                if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
-                    break;
-                }
+                Word order = currentWord;                
 
-                Word order = currentWord;
                 if (!isWordEqual(order, "INCR") && !isWordEqual(order, "DECR")) {
-                    printf("Masukan order tidak valid!\n\n");
+                    printf("Masukan order tidak valid! (Gunakan INCR atau DECR)\n\n");
                     break;
                 }
 
-                // masuk ke prosedur view subgroddit
-
-                // debug
-                printf("Masuk ke view subgroddit!\n\n");
-                break;
-            }
-        case COMMAND_COMMENT:
-            {
-                if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
-                    break;
-                }
-
-                ADVWORD();
-                if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
-                    break;
-                }
-
-                if (!isPostID()) {
-                    printf("Masukan post id tidak valid!\n\n");
-                    break;
-                }
-
-                // int postID = parsePostID();
-
-                ADVWORD();
-                if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
-                    break;
-                }
-
-                if (!isStringInteger(currentWord)) {
-                    printf("Masukan comment id bukan sebuah integer!\n\n");
-                    break;
-                }
-
-                // int commentID = parseInteger();
-
-                // masuk ke prosedur comment
-
-                // debug
-                printf("Masuk ke comment!\n\n");
+                runViewSubgrodit(subName, mode, order);
+                
                 break;
             }
         case COMMAND_DELETE_COMMENT:
