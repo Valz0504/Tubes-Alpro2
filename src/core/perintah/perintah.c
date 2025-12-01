@@ -1,5 +1,8 @@
 #include "core/perintah/perintah.h"
 #include "core/subgrodit/subgrodit.h"
+#include "core/users/users.h"
+#include "core/vote/vote-manager.h"
+#include "core/comment/comment-manager.h"
 #include "core/post/post.h"
 #include "core/social/social.h"
 
@@ -270,6 +273,7 @@ void inputCommand() {
                 char commentContent[MAX_CONTENT_LENGTH];
                 printf("Masukkan komentar: ");
                 fgets(commentContent, MAX_CONTENT_LENGTH, stdin);
+                
                 commentOnPost(activeUserId, wordToString(postID), commentContent, commentID , &globalListPost);
 
                 // debug
@@ -310,7 +314,6 @@ void inputCommand() {
                 int commentID = parseInteger();
                 // masuk ke prosedur delete comment
                 deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost);
-
                 // debug
                 printf("Masuk ke delete comment!\n\n");
                 break;
@@ -334,7 +337,7 @@ void inputCommand() {
                 }
 
                 // masuk ke prosedur upvote post
-                upvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), globalListUser, globalListPost);                
+                upvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);                
 
                 // debug
                 printf("Masuk ke upvote post!\n\n");
@@ -359,7 +362,7 @@ void inputCommand() {
                 }
 
                 // masuk ke prosedur downvote post
-                downvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), globalListUser, globalListPost);
+                downvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);
 
                 // debug
                 printf("Masuk ke downvote post!\n\n");
@@ -384,7 +387,7 @@ void inputCommand() {
                 }
 
                 // masuk ke prosedur undovote post
-                undovotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), globalListUser, globalListPost);
+                undovotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);
 
                 // debug
                 printf("Masuk ke undovote post!\n\n");
@@ -424,7 +427,7 @@ void inputCommand() {
                 int commentID = parseInteger();
 
                 // masuk ke prosedur upvote comment
-                upvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), globalListUser, globalListPost);
+                upvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
 
                 // debug
                 printf("Masuk ke upvote comment!\n\n");
@@ -464,7 +467,7 @@ void inputCommand() {
                 int commentID = parseInteger();
 
                 // masuk ke prosedur downvote comment
-                downvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), globalListUser, globalListPost);
+                downvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
 
                 // debug
                 printf("Masuk ke downvote comment!\n\n");
@@ -504,7 +507,7 @@ void inputCommand() {
                 int commentID = parseInteger();
 
                 // masuk ke prosedur undovote comment
-                undovoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), globalListUser, globalListPost);
+                undovoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
 
                 // debug
                 printf("Masuk ke undovote comment!\n\n");
