@@ -302,8 +302,8 @@ void loadUser(const char *folder) {
                     user.created_at = createdAt;
                     user.post = LinkedListStr_create();
                     user.comment_count = 0;
-                    user.follower = LinkedListStr_create();
-                    user.following = LinkedListStr_create();
+                    user.follower_count = 0;
+                    user.following_count = 0;
                     
                     // debug
                     printf("Date: %d/%d/%d\n", user.created_at.day, user.created_at.month, user.created_at.year);
@@ -655,22 +655,13 @@ void loadSocial(const char *folder) {
                     if (isUserID())
                     {
                         followingID = parseUserID();
-                        User* user = LinkedListUser_findPointerById(globalListUser, social.follower_id);
-                        User* followingUser = LinkedListUser_findPointerById(globalListUser, wordToString(currentWord));
-                        if (user != NULL){
-                            LinkedListStr_pushBack(&(user->following), wordToString(currentWord));
-                        }
-                        if (followingUser != NULL){
-                            LinkedListStr_pushBack(&(followingUser->follower), social.follower_id);
-                        }
                         increasingUserID = (increasingUserID > followingID ? increasingUserID : followingID);
                         sprintf(social.following_id, "%s", wordToString(currentWord));
+                        GraphSocial_addEdge(&globalGraphSocial, social);
                     }
 
                     // debug
-                    printf("Following ID: %s\n\n", social.following_id);
-
-                    GraphSocial_addEdge(&globalGraphSocial, social);
+                    printf("Following ID: %s\n", social.following_id);
 
                     state = SOCIAL_EXPECT_FOLLOWER_ID;
                     break;

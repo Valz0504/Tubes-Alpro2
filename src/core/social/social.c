@@ -8,10 +8,11 @@
 void follow(const char *username)
 {
     if (strIsEmpty(activeUserId)) {
-        printf("Anda belum login. Silakan login terlebih dahulu.\n");
+        printf("Anda belum login. Silakan login terlebih dahulu.\n\n");
         return;
     }
 
+    User *followerUser = LinkedListUser_findPointerById(globalListUser, activeUserId);
     User *followedUser = LinkedListUser_findPointerByUsername(globalListUser, username);
     if (followedUser == NULL) {
         printf("Tidak ada pengguna dengan username %s\n\n", username);
@@ -31,6 +32,8 @@ void follow(const char *username)
     }
     else {
         GraphSocial_addEdge(&globalGraphSocial, social);
+        followerUser->following_count++;
+        followedUser->follower_count++;
         printf("Anda berhasil mengikuti %s.\n\n", username);
     }
 }
@@ -42,6 +45,7 @@ void unfollow(const char *username)
         return;
     }
 
+    User *followerUser = LinkedListUser_findPointerById(globalListUser, activeUserId);
     User *followedUser = LinkedListUser_findPointerByUsername(globalListUser, username);
     if (followedUser == NULL) {
         printf("Tidak ada pengguna dengan username %s\n\n", username);
@@ -61,6 +65,8 @@ void unfollow(const char *username)
     }
     else {
         GraphSocial_removeEdge(&globalGraphSocial, social);
+        followerUser->following_count--;
+        followedUser->follower_count--;
         printf("Anda berhasil berhenti mengikuti %s.\n\n", username);
     }
 }
@@ -192,7 +198,7 @@ void friendRecommendation()
         LinkedListInt_popFront(&depthQueue);
     }
 
-    printf("Menampilkan rekomendasi teman untuk pengguna:\n\n");
+    printf("Menampilkan rekomendasi teman untuk pengguna:\n");
     int i = 1;
     LinkedListStrNode *nodeUserID = recomendedFriends.front;
     LinkedListIntNode *nodeMutual = mutualConnections.front;

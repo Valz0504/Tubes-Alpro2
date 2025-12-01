@@ -8,10 +8,9 @@ void showProfil(User user){
     printf("account Created : %s\n", dateTimeToString(user.created_at));
     printf("Post            : %d\n", LinkedListStr_length(user.post));
     printf("Comments        : %d\n", user.comment_count);
-    printf("Followers       : %d\n", LinkedListStr_length(user.follower));
-    printf("Following       : %d\n\n", LinkedListStr_length(user.following));
-    int idxFollowing = LinkedListStr_findIndex(user.follower, activeUserId);
-    if(idxFollowing != -1){
+    printf("Followers       : %d\n", user.follower_count);
+    printf("Following       : %d\n\n", user.following_count);
+    if(GraphSocial_hasEdge(globalGraphSocial, createSocial(activeUserId, user.user_id))){
         printf("Anda mengikuti pengguna ini\n");
     }
     printf("\nPost Terbaru:\n");

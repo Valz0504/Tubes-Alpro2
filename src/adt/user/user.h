@@ -32,8 +32,8 @@ typedef struct User {
     DateTime created_at;
     LinkedListStr post;
     int comment_count;
-    LinkedListStr follower;
-    LinkedListStr following;
+    int follower_count;
+    int following_count;
 } User;
 
 #define userId(u) (u).user_id
@@ -43,11 +43,9 @@ typedef struct User {
 #define createdAt(u) (u).created_at
 #define postCount(u) LinkedListStr_length((u).post)
 #define commentCount(u) (u).comment_count
-#define followerCount(u) LinkedListStr_length((u).follower)
-#define followingCount(u) LinkedListStr_length((u).following)
+#define followerCount(u) (u).follower_count
+#define followingCount(u) (u).following_count
     
-User createUser(const char *user_id, const char *username, const char *password, int karma, DateTime created_at, LinkedListStr post, int comment_count, LinkedListStr follower, LinkedListStr following);
-
-boolean isFollowing(User user, const char* targetUserID);
+User createUser(const char *user_id, const char *username, const char *password, int karma, DateTime created_at, LinkedListStr post, int comment_count, int follower_count, int following_count);
 
 #endif
