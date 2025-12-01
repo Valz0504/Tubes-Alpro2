@@ -1,6 +1,7 @@
 #ifndef DATETIME_H
 #define DATETIME_H
 #include <stdio.h>
+#include <stdlib.h>
 #include <time.h>
 
 typedef struct

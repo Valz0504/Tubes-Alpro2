@@ -14,6 +14,7 @@
     "voting.h": "c",
     "vote-manager.h": "c",
     "linked-list-social.h": "c",
-    "perintah.h": "c"
+    "perintah.h": "c",
+    "datetime.h": "c"
   }
 }
