@@ -1,4 +1,5 @@
 #include "adt/linked-list/linked-list-voting.h"
+#include "core/vote/vote-manager.h"
 #include "utils/string/string.h"
 #include <stdlib.h>
 
