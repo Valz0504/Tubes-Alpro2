@@ -116,6 +116,7 @@ void runPost() {
     Post newPost = createPost(idString, SubgroditId(targetSub), activeUserId, title, content, current);
 
     LinkedListPost_pushBack(&globalListPost, newPost);
+    Trie_insert(&globalPostTitleDictionary, newPost.title);
 
     printf("\nPost berhasil dibuat dengan ID: %s di Subgroddit %s!\n", idString, NamaSubgrodit(targetSub));
 }
@@ -201,11 +202,12 @@ void runDeletePost(Word wPostID) {
     
     char *answer = wordToString(currentWord);
     
-    if (strCompare(answer, "Y") == 0 || strCompare(answer, "y") == 0) {
+    if (strICompare(answer, "Y") == 0) {
         if (p.comments.children != NULL) {
             TreeComment_freeChildren(&p.comments); 
             free(p.comments.children); 
         }
+        Trie_remove(&globalPostTitleDictionary, p.title);
         LinkedListPost_remove(&globalListPost, idx);
         
         printf("\nPost [%s] dan seluruh komentar terkait berhasil dihapus.\n", postIDStr);

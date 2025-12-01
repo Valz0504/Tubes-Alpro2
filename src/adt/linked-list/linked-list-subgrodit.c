@@ -289,7 +289,7 @@ Subgrodit *LinkedListSubgrodit_findPointerById(LinkedListSubgroddit list, const 
         node = node->next;
         i++;
     }
-    if (node != NULL && strCompare(node->value.subgrodit_id, id) != 0) {
+    if (node != NULL && strCompare(node->value.subgrodit_id, id) == 0) {
         return &node->value;
     }
     else {

@@ -61,8 +61,9 @@ void registerUser(LinkedListUser* listUser) {
         LinkedListStr follower = LinkedListStr_create();
         LinkedListStr following = LinkedListStr_create();
         
-        user = createUser(userId, usernameStr, passwordStr, 0, current, post, 0, follower, following);
+        user = createUser(userId, usernameStr, passwordStr, 0, current, post, 0, 0, 0);
         LinkedListUser_pushBack(listUser, user);
+        Trie_insert(&globalUsernameDictionary, user.username);
         printf("User berhasil didaftarkan\n");
     } else {
         printf("Registrasi gagal\n");

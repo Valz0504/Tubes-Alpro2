@@ -9,6 +9,7 @@
 #include "adt/linked-list/linked-list-voting.h"
 #include "adt/linked-list/linked-list-str.h"
 #include "adt/graph/graph-social.h"
+#include "adt/trie/trie.h"
 
 /* Extern global variable supaya bisa dipake di tempat lain */
 extern LinkedListUser globalListUser;
@@ -17,6 +18,9 @@ extern LinkedListPost globalListPost;
 extern LinkedListSubgroddit globalListSubgroddit;
 extern LinkedListVoting globalListVoting;
 extern GraphSocial globalGraphSocial;
+extern Trie globalUsernameDictionary;
+extern Trie globalPostTitleDictionary;
+extern Trie globalSubgrodditNameDictionary;
 
 extern int increasingUserID;
 extern int increasingPostID;

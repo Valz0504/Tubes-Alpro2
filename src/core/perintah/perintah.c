@@ -2,6 +2,8 @@
 #include "core/subgrodit/subgrodit.h"
 #include "core/post/post.h"
 #include "core/social/social.h"
+#include "core/search/search.h"
+#include "core/feed/feed.h"
 
 Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "REGISTER")) return COMMAND_REGISTER;
@@ -27,6 +29,10 @@ Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "FOLLOWERS")) return COMMAND_FOLLOWERS;
     if (isWordEqual(perintah, "FOLLOWING")) return COMMAND_FOLLOWING;
     if (isWordEqual(perintah, "FRIEND_RECOMMENDATION")) return COMMAND_FRIEND_RECOMMENDATION;
+    if (isWordEqual(perintah, "SHOW_FEED")) return COMMAND_SHOW_FEED;
+    if (isWordEqual(perintah, "SEARCH_USER")) return COMMAND_SEARCH_USER;
+    if (isWordEqual(perintah, "SEARCH_POST")) return COMMAND_SEARCH_POST;
+    if (isWordEqual(perintah, "SEARCH_SUBGRODDIT")) return COMMAND_SEARCH_SUBGRODDIT;
     if (isWordEqual(perintah, "SAVE")) return COMMAND_SAVE;
     if (isWordEqual(perintah, "LOAD")) return COMMAND_LOAD;
 
@@ -546,6 +552,86 @@ void inputCommand() {
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 }
+                break;
+            }
+        case COMMAND_SHOW_FEED:
+            {   
+                if (currentChar == MARK) {
+                    printf("Perintah tidak lengkap!\n\n");
+                    break;
+                }
+
+                ADVWORD();
+
+                Word order = currentWord;
+                if (currentChar == MARK) {
+                    printf("Perintah tidak lengkap!\n\n");
+                    break;
+                }
+
+                ADVWORD();
+                if (currentChar != MARK) {
+                    printf("Perintah tidak valid!\n\n");
+                    break;
+                }
+
+                int limit = atoi(wordToString(currentWord));
+
+                showFeed(wordToString(order), limit);
+                break;
+            }
+        case COMMAND_SEARCH_USER:
+            {
+                if (currentChar == MARK) {
+                    printf("Perintah tidak lengkap!\n\n");
+                    break;
+                }
+
+                ADVWORD();
+                if (currentChar != MARK) {
+                    printf("Perintah tidak valid!\n\n");
+                    break;
+                }
+
+                Word name = currentWord;
+                searchUser(wordToString(name));
+
+                break;
+            }
+        case COMMAND_SEARCH_POST:
+            {
+                if (currentChar == MARK) {
+                    printf("Perintah tidak lengkap!\n\n");
+                    break;
+                }
+
+                ADVWORD();
+                if (currentChar != MARK) {
+                    printf("Perintah tidak valid!\n\n");
+                    break;
+                }
+
+                Word name = currentWord;
+                searchPost(wordToString(name));
+                
+                break;
+            }
+        case COMMAND_SEARCH_SUBGRODDIT:
+            {
+                if (currentChar == MARK) {
+                    printf("Perintah tidak lengkap!\n\n");
+                    break;
+                }
+
+                ADVWORD();
+                if (currentChar != MARK) {
+                    printf("Perintah tidak valid!\n\n");
+                    break;
+                }
+
+                Word name = currentWord;
+                searchSubgroddit(wordToString(name));
+
                 break;
             }
         case COMMAND_SAVE:

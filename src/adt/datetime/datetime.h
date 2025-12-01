@@ -27,4 +27,6 @@ DateTime getCurrentDateTime();
 
 char* dateTimeToString(DateTime dt);
 
+int compareDateTime(DateTime dt1, DateTime dt2);
+
 #endif
