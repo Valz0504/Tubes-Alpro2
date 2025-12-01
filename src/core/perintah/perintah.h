@@ -4,8 +4,8 @@
 #define __PERINTAH_H__
 
 #include "adt/mesin-abstrak/config.h"
-#include "core/users/users.h"
 #include "core/profil/profil.h"
+#include "core/users/users.h"
 
 typedef enum {
     COMMAND_REGISTER,
@@ -30,6 +30,7 @@ typedef enum {
     COMMAND_UNFOLLOW,
     COMMAND_FOLLOWERS,
     COMMAND_FOLLOWING,
+    COMMAND_FRIEND_RECOMMENDATION,
     COMMAND_SAVE,
     COMMAND_LOAD,
     COMMAND_INVALID

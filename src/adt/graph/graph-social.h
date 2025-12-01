@@ -36,21 +36,21 @@ void GraphSocial_removeEdge(GraphSocial *graph, Social edge);
 /**
  * Return true if there's a corresponding node
  */
-boolean GraphSocial_hasNode(GraphSocial *graph, const char *userId);
+boolean GraphSocial_hasNode(GraphSocial graph, const char *userId);
 
 /**
  * Return true if there's a corresponding egde
  */
-boolean GraphSocial_hasEdge(GraphSocial *graph, Social edge);
+boolean GraphSocial_hasEdge(GraphSocial graph, Social edge);
 
 /**
  * Return a list of followers of user with userId
  */
-LinkedListStr *GraphSocial_getFollowers(GraphSocial *graph, const char *userId);
+LinkedListStr *GraphSocial_getFollowers(GraphSocial graph, const char *userId);
 
 /**
  * Return a list of user which is followed by user with userId
  */
-LinkedListStr *GraphSocial_getFollowings(GraphSocial *graph, const char *userId);
+LinkedListStr *GraphSocial_getFollowings(GraphSocial graph, const char *userId);
 
 #endif
