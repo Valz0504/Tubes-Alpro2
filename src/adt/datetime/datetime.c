@@ -27,3 +27,11 @@ DateTime getCurrentDateTime() {
         tm.tm_sec
     );
 }
+
+char* dateTimeToString(DateTime dt) {
+    char* buffer = (char*)malloc(20 * sizeof(char)); 
+    sprintf(buffer, "%04d-%02d-%02d %02d:%02d:%02d", 
+            Year(dt), Month(dt), Day(dt), 
+            Hour(dt), Minute(dt), Second(dt));
+    return buffer;
+}

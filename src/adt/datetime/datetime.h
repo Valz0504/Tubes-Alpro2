@@ -24,4 +24,6 @@ DateTime createDateTime(int year, int month, int day, int hour, int minute, int 
 
 DateTime getCurrentDateTime();
 
+char* dateTimeToString(DateTime dt);
+
 #endif
