@@ -14,8 +14,6 @@ void registerUser(LinkedListUser* listUser) {
     User user;
     char usernameStr[MAX_LENGTH + 1];
     char passwordStr[MAX_PASSWORD + 1];
-    DateTime dateTime = createDateTime(0, 0, 0, 0, 0, 0);
-    
     
     printf("======== REGISTER ========\n");
     printf("Masukan username: ");
@@ -59,8 +57,11 @@ void registerUser(LinkedListUser* listUser) {
         char *userId = changeIntUserToString(increasingUserID+1);
         increasingUserID++;
         DateTime current = getCurrentDateTime();
+        LinkedListStr post = LinkedListStr_create();
+        LinkedListStr follower = LinkedListStr_create();
+        LinkedListStr following = LinkedListStr_create();
         
-        user = createUser(userId, usernameStr, passwordStr, 0, current, 0, 0, 0, 0);
+        user = createUser(userId, usernameStr, passwordStr, 0, current, post, 0, follower, following);
         LinkedListUser_pushBack(listUser, user);
         printf("User berhasil didaftarkan\n");
     } else {
