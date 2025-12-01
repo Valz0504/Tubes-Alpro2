@@ -75,9 +75,9 @@ void loadPost(const char *folder) {
                         authorID = parseUserID();
                         User* authorUser = LinkedListUser_findPointerById(globalListUser, wordToString(currentWord));
                         if (authorUser != NULL){
-                            authorUser->post_count++;
+                            LinkedListStr_pushBack(&(authorUser->post), post.post_id);
                         }
-                        
+
                         increasingUserID = (increasingUserID > authorID ? increasingUserID : authorID);
                         sprintf(post.author_id, "%s", wordToString(currentWord));
                     }
@@ -300,10 +300,10 @@ void loadUser(const char *folder) {
                 {
                     DateTime createdAt = parseCreatedAt();
                     user.created_at = createdAt;
-                    user.post_count = 0;
+                    user.post = LinkedListStr_create();
                     user.comment_count = 0;
-                    user.follower_count = 0;
-                    user.following_count = 0;
+                    user.follower = LinkedListStr_create();
+                    user.following = LinkedListStr_create();
                     
                     // debug
                     printf("Date: %d/%d/%d\n", user.created_at.day, user.created_at.month, user.created_at.year);
@@ -639,10 +639,6 @@ void loadSocial(const char *folder) {
                     if (isUserID()) 
                     {
                         followerID = parseUserID();
-                        User* followerUser = LinkedListUser_findPointerById(globalListUser, wordToString(currentWord));
-                        if (followerUser != NULL){
-                            followerUser->following_count++;
-                        }
                         increasingUserID = (increasingUserID > followerID ? increasingUserID : followerID);
                         sprintf(social.follower_id, "%s", wordToString(currentWord));
                     }
@@ -659,9 +655,13 @@ void loadSocial(const char *folder) {
                     if (isUserID())
                     {
                         followingID = parseUserID();
+                        User* user = LinkedListUser_findPointerById(globalListUser, social.follower_id);
                         User* followingUser = LinkedListUser_findPointerById(globalListUser, wordToString(currentWord));
+                        if (user != NULL){
+                            LinkedListStr_pushBack(&(user->following), wordToString(currentWord));
+                        }
                         if (followingUser != NULL){
-                            followingUser->follower_count++;
+                            LinkedListStr_pushBack(&(followingUser->follower), social.follower_id);
                         }
                         increasingUserID = (increasingUserID > followingID ? increasingUserID : followingID);
                         sprintf(social.following_id, "%s", wordToString(currentWord));
