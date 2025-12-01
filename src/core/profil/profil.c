@@ -6,35 +6,35 @@ void showProfil(User user){
     printf("ID              : %s\n", user.user_id);
     printf("Karma           : %d\n", user.karma);
     printf("account Created : %s\n", dateTimeToString(user.created_at));
-    printf("Post            : %d\n", LinkedListStr_length(user.post));
-    printf("Comments        : %d\n", user.comment_count);
-    printf("Followers       : %d\n", user.follower_count);
-    printf("Following       : %d\n\n", user.following_count);
-    if(GraphSocial_hasEdge(globalGraphSocial, createSocial(activeUserId, user.user_id))){
-        printf("Anda mengikuti pengguna ini\n");
-    }
-    printf("\nPost Terbaru:\n");
-    if (LinkedListStr_length(user.post) > 0)
-    {
-        int max = 3;
-        if (LinkedListStr_length(user.post) < 3)
-        {
-            max = LinkedListStr_length(user.post);
-        }
+    printf("Post            : %d\n", 0);
+    printf("Comments        : %d\n", 0);
+    printf("Followers       : %d\n", 0);
+    printf("Following       : %d\n\n", 0);
+    // if(GraphSocial_hasEdge(globalGraphSocial, createSocial(activeUserId, user.user_id))){
+    //     printf("Anda mengikuti pengguna ini\n");
+    // }
+    // printf("\nPost Terbaru:\n");
+    // if (LinkedListStr_length(user.post) > 0)
+    // {
+    //     int max = 3;
+    //     if (LinkedListStr_length(user.post) < 3)
+    //     {
+    //         max = LinkedListStr_length(user.post);
+    //     }
 
-        for (int i = 0; i < max; i++)
-        {
-            char* postIDStr = LinkedListStr_getElement(user.post, LinkedListStr_length(user.post) - 1 - i);
-            int postIdx = LinkedListPost_findIndexById(globalListPost, postIDStr);
-            if (postIdx != -1)
-            {
-                Post p = LinkedListPost_getElement(globalListPost, postIdx);
-                printf("%d.\n ", i + 1);
-                showPost(p);
-                printf("----------------------------\n");
-            }
-        }
-    }
+    //     for (int i = 0; i < max; i++)
+    //     {
+    //         char* postIDStr = LinkedListStr_getElement(user.post, LinkedListStr_length(user.post) - 1 - i);
+    //         int postIdx = LinkedListPost_findIndexById(globalListPost, postIDStr);
+    //         if (postIdx != -1)
+    //         {
+    //             Post p = LinkedListPost_getElement(globalListPost, postIdx);
+    //             printf("%d.\n ", i + 1);
+    //             showPost(p);
+    //             printf("----------------------------\n");
+    //         }
+    //     }
+    // }
 
 }
 

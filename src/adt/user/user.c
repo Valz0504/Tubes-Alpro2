@@ -1,6 +1,6 @@
 #include "adt/user/user.h"
 
-User createUser(const char *user_id, const char *username, const char *password, int karma, DateTime created_at, LinkedListStr post, int comment_count, int follower_count, int following_count)
+User createUser(const char *user_id, const char *username, const char *password, int karma, DateTime created_at)
 {
     User u;
     strNCopy(u.user_id, user_id, MAX_ID);
@@ -8,9 +8,5 @@ User createUser(const char *user_id, const char *username, const char *password,
     strNCopy(u.password, password, MAX_PASSWORD);
     u.karma = karma;
     u.created_at = created_at;
-    u.post = post;
-    u.comment_count = comment_count;
-    u.follower_count = follower_count;
-    u.following_count = following_count;
     return u;
 }
