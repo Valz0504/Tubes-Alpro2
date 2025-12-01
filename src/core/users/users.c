@@ -7,6 +7,10 @@ Word username;
 Word password;
 
 void registerUser(LinkedListUser* listUser) {
+    if (!strIsEmpty(activeUserId)) {
+        printf("Logout terlebih dahulu sebelum mendaftar user baru\n");
+        return;
+    }
     User user;
     char usernameStr[MAX_LENGTH + 1];
     char passwordStr[MAX_PASSWORD + 1];
@@ -14,7 +18,7 @@ void registerUser(LinkedListUser* listUser) {
     
     
     printf("======== REGISTER ========\n");
-    printf("Masukan username:\n");
+    printf("Masukan username: ");
     STARTWORD(NULL);
     
     if (currentChar == MARK) {
@@ -31,7 +35,7 @@ void registerUser(LinkedListUser* listUser) {
         return;
     }
     
-    printf("Masukan password:\n");
+    printf("Masukan password: ");
     RESETWORD();
     
     while (1) {
@@ -52,10 +56,11 @@ void registerUser(LinkedListUser* listUser) {
     }
     
     if (!strIsEmpty(usernameStr) && !strIsEmpty(passwordStr)) {
-        char *userId = changeIntUserToString(increasingUserID);
+        char *userId = changeIntUserToString(increasingUserID+1);
         increasingUserID++;
+        DateTime current = getCurrentDateTime();
         
-        user = createUser(userId, usernameStr, passwordStr, 0, dateTime);
+        user = createUser(userId, usernameStr, passwordStr, 0, current, 0, 0, 0, 0);
         LinkedListUser_pushBack(listUser, user);
         printf("User berhasil didaftarkan\n");
     } else {
@@ -64,12 +69,16 @@ void registerUser(LinkedListUser* listUser) {
 }
 
 void loginUser(LinkedListUser listUser) {
+    if (!strIsEmpty(activeUserId)) {
+        printf("Logout terlebih dahulu sebelum login dengan user lain\n");
+        return;
+    }
     User *user;
     int idx;
     char usernameStr[MAX_LENGTH + 1];
     
     printf("======== LOGIN ========\n");
-    printf("Masukan username:\n");
+    printf("Masukan username: ");
     STARTWORD(NULL);
     
     if (currentChar == MARK) {
@@ -89,7 +98,7 @@ void loginUser(LinkedListUser listUser) {
         return;
     }
 
-    printf("Masukan password:\n");
+    printf("Masukan password: ");
     RESETWORD();
     STARTWORD(NULL);
     
@@ -119,5 +128,5 @@ void logoutUser() {
 }
 
 void quit(){
-    
+    exit(0);
 }

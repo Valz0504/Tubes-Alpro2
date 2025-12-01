@@ -8,6 +8,7 @@ int currentMaxSubgroditID = 0;
 int currentMaxPostID = 0;
 
 int main() {
+    system("clear"); // biar rapi aja sih, hehehe
     while (1) 
     {
         printf(">> ");

@@ -6,8 +6,9 @@
 #include "adt/linked-list/linked-list-post.h"
 #include "adt/mesin-abstrak/mesinkata.h"
 #include "adt/boolean.h"
+#include "adt/mesin-abstrak/config.h"
 
-void showProfile(User user);
+void showProfile(LinkedListUser users);
 void showPost(Post post);
 void validasiProfil(LinkedListUser listUser, Word username);
 
