@@ -1,6 +1,8 @@
 #ifndef DATETIME_H
 #define DATETIME_H
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 typedef struct
 {
@@ -19,6 +21,10 @@ typedef struct
 #define Minute(dt)  (dt).minute
 #define Second(dt)  (dt).second
 
-DateTime createDateTime(int year, int month, int day, int hour, int minute, int second  );
+DateTime createDateTime(int year, int month, int day, int hour, int minute, int second);
+
+DateTime getCurrentDateTime();
+
+char* dateTimeToString(DateTime dt);
 
 #endif

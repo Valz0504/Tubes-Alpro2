@@ -3,7 +3,7 @@
 
 boolean isUserID() {
     if (currentWord.Length < 4) return false;
-    char pattern[4] = "USER";
+    char pattern[5] = "USER";
     for (int i = 0; i < 4; i++) {
         if (currentWord.TabWord[i] != pattern[i]) return false;
     }

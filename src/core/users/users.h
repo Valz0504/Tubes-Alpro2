@@ -4,10 +4,13 @@
 #include <stdio.h>
 #include "adt/linked-list/linked-list-user.h"
 #include "adt/mesin-abstrak/mesinkata.h"
+#include "adt/mesin-abstrak/config.h"
+#include "utils/string/string.h"
 #include "adt/boolean.h"
+#include <time.h>
 
-Word username;
-Word password;
+extern Word username;
+extern Word password;
 
 void registerUser(LinkedListUser* listUser);
 void loginUser(LinkedListUser listUser);

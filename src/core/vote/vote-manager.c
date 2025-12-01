@@ -105,7 +105,7 @@ void undovotePost(LinkedListVoting *votes, int user_id, const char *post_id, Lin
     }
 }
 
-void upvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser* users, LinkedListPost *posts, LinkedListTreeComment *comments){
+void upvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser* users, LinkedListPost *posts){
     // Cek apakah post target ada
     Post *p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL) {
@@ -155,7 +155,7 @@ void upvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const c
 
 }
 
-void downvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser* users, LinkedListPost *posts, LinkedListTreeComment *comments){
+void downvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser* users, LinkedListPost *posts){
     // Cek apakah post target ada
     Post *p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL) {
@@ -201,7 +201,7 @@ void downvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const
         printf("Vote Anda pada komentar #%d di post [%s] berhasil diubah menjadi downvote.\n", comment_id, post_id);
     }
 }
-void undovoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser* users, LinkedListPost *posts, LinkedListTreeComment *comments){
+void undovoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser* users, LinkedListPost *posts){
     // Cek apakah post target ada
     Post *p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL) {
@@ -243,6 +243,12 @@ char* changeIntUserToString(int userIntId){ char userIdStr[10]; sprintf(userIdSt
 
 void changeIntegerUserToString(int userIntId, char *buffer) {
     sprintf(buffer, "USER%03d", userIntId);
+}
+
+int changeStringUserToInteger(const char *userIdStr) {
+    int userIntId;
+    sscanf(userIdStr, "USER%d", &userIntId);
+    return userIntId;
 }
 
 void increaseUserKarma(LinkedListUser *users, const char* user_id, int delta) {

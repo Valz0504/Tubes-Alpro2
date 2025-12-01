@@ -7,13 +7,14 @@ LinkedListTreeComment globalListTreeComment;
 LinkedListPost globalListPost;
 LinkedListSubgroddit globalListSubgroddit;
 LinkedListVoting globalListVoting;
-LinkedListStr globalListStr;
 LinkedListSocial globalListSocial;
+GraphSocial globalGraphSocial;
 
 int increasingUserID = -1;
 int increasingPostID = -1;
 int increasingSubgrodditID = -1;
 int increasingCommentID = -1;
+char activeUserId[MAX_ID];
 
 void loadPost(const char *folder) {
     Post_CSV_State state = POST_EXPECT_POST_ID;
@@ -72,6 +73,11 @@ void loadPost(const char *folder) {
                     if (isUserID())
                     {
                         authorID = parseUserID();
+                        User* authorUser = LinkedListUser_findPointerById(globalListUser, wordToString(currentWord));
+                        if (authorUser != NULL){
+                            LinkedListStr_pushBack(&(authorUser->post), post.post_id);
+                        }
+
                         increasingUserID = (increasingUserID > authorID ? increasingUserID : authorID);
                         sprintf(post.author_id, "%s", wordToString(currentWord));
                     }
@@ -120,7 +126,6 @@ void loadPost(const char *folder) {
                         title.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(post.title, "%s", wordToString(title));
-                    LinkedListStr_pushBack(&globalListStr, post.title);
 
                     // debug
                     printf("Title: %s\n", post.title);
@@ -209,6 +214,8 @@ void loadPost(const char *folder) {
                     // debug
                     printf("Downvotes: %d\n\n", post.downvotes);
 
+                    post.comments = TreeComment_create(createComment(-1, post.post_id, post.author_id, -1, "ROOT"));
+
                     LinkedListPost_pushBack(&globalListPost, post);
     
                     state = POST_EXPECT_POST_ID;
@@ -256,7 +263,6 @@ void loadUser(const char *folder) {
                         username.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(user.username, "%s", wordToString(username));
-                    LinkedListStr_pushBack(&globalListStr, user.username);
 
                     // debug
                     printf("Username: %s\n", user.username);
@@ -266,11 +272,11 @@ void loadUser(const char *folder) {
                 }
             case USER_EXPECT_PASSWORD:
                 {
-                    Word password;
-                    password.Length = currentWord.Length;
-                    for (int i = 0; i < currentWord.Length; i++) {
-                        password.TabWord[i] = currentWord.TabWord[i];
-                    }
+                    // Word password;
+                    // password.Length = currentWord.Length;
+                    // for (int i = 0; i < currentWord.Length; i++) {
+                    //     password.TabWord[i] = currentWord.TabWord[i];
+                    // }
                     sprintf(user.password, "%s", wordToString(currentWord));
 
                     // debug
@@ -294,6 +300,10 @@ void loadUser(const char *folder) {
                 {
                     DateTime createdAt = parseCreatedAt();
                     user.created_at = createdAt;
+                    user.post = LinkedListStr_create();
+                    user.comment_count = 0;
+                    user.follower = LinkedListStr_create();
+                    user.following = LinkedListStr_create();
                     
                     // debug
                     printf("Date: %d/%d/%d\n", user.created_at.day, user.created_at.month, user.created_at.year);
@@ -458,6 +468,10 @@ void loadComment(const char *folder) {
                     if (isUserID())
                     {
                         authorID = parseUserID();
+                        User* authorUser = LinkedListUser_findPointerById(globalListUser, wordToString(currentWord));
+                        if (authorUser != NULL){
+                            authorUser->comment_count++;
+                        }
                         increasingUserID = (increasingUserID > authorID ? increasingUserID : authorID);
                         sprintf(comment.author_id, "%s", wordToString(currentWord));
                     }
@@ -591,7 +605,6 @@ void loadSubgroddit(const char *folder) {
                         name.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(subgroddit.nama, "%s", wordToString(name));
-                    LinkedListStr_pushBack(&globalListStr, subgroddit.nama);
 
                     // debug
                     printf("Name: %s\n\n", subgroddit.nama);
@@ -605,7 +618,6 @@ void loadSubgroddit(const char *folder) {
     }
 }
 
-// TO-DO
 void loadSocial(const char *folder) {
     Social_CSV_State state = SOCIAL_EXPECT_FOLLOWER_ID;
     char path[256];
@@ -614,35 +626,52 @@ void loadSocial(const char *folder) {
     while (currentChar != NEWLINE) ADV();
     ADV();
 
+    globalGraphSocial = GraphSocial_create();
+    Social social;
+
     while (!EndWord) {
         ADVWORD();
         switch (state)
         {
             case SOCIAL_EXPECT_FOLLOWER_ID:
                 {
-                    // proses isinya (algo ntaran)
                     int followerID;
                     if (isUserID()) 
                     {
                         followerID = parseUserID();
+                        increasingUserID = (increasingUserID > followerID ? increasingUserID : followerID);
+                        sprintf(social.follower_id, "%s", wordToString(currentWord));
                     }
                     
                     // debug
+                    printf("Follower ID: %s\n", social.follower_id);
 
                     state = SOCIAL_EXPECT_FOLLOWING_ID;
                     break;
                 }
             case SOCIAL_EXPECT_FOLLOWING_ID:
                 {
-                    // proses isinya (algo ntaran)
                     int followingID;
                     if (isUserID())
                     {
                         followingID = parseUserID();
+                        User* user = LinkedListUser_findPointerById(globalListUser, social.follower_id);
+                        User* followingUser = LinkedListUser_findPointerById(globalListUser, wordToString(currentWord));
+                        if (user != NULL){
+                            LinkedListStr_pushBack(&(user->following), wordToString(currentWord));
+                        }
+                        if (followingUser != NULL){
+                            LinkedListStr_pushBack(&(followingUser->follower), social.follower_id);
+                        }
+                        increasingUserID = (increasingUserID > followingID ? increasingUserID : followingID);
+                        sprintf(social.following_id, "%s", wordToString(currentWord));
                     }
 
                     // debug
-    
+                    printf("Following ID: %s\n\n", social.following_id);
+
+                    GraphSocial_addEdge(&globalGraphSocial, social);
+
                     state = SOCIAL_EXPECT_FOLLOWER_ID;
                     break;
                 }
@@ -679,14 +708,12 @@ void initLoad()
 
     printf("Loading data dari folder '%s'...\n\n", folderName);
 
-    globalListStr = LinkedListStr_create();
-
     loadUser(folderName);
     loadSubgroddit(folderName);
     loadPost(folderName);
     loadComment(folderName);
-    // loadSocial(folderName);
     loadVoting(folderName);
+    loadSocial(folderName);
 
     printf("\nData berhasil dimuat dari folder '%s'!\n\n", folderName);
 }

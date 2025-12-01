@@ -267,7 +267,7 @@ int LinkedListSubgrodit_findIndexById(LinkedListSubgroddit list, const char *id)
         node = node->next;
         i++;
     }
-    if (node != NULL && strCompare(node->value.subgrodit_id, id) != 0) {
+    if (node != NULL && strCompare(node->value.subgrodit_id, id) == 0) {
         return i;
     }
     else {

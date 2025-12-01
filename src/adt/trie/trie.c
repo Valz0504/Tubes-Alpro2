@@ -8,7 +8,7 @@ Trie Trie_create()
 {
     Trie trie = {
         .value = {[0 ... MAX_LENGTH - 1] = 0},
-        .caseSensitive = false,
+        .caseSensitive = true,
         .next = {[0 ... TRIE_CHAR - 1] = NULL}};
 
     return trie;
@@ -87,7 +87,13 @@ Trie *Trie_findTrie(Trie *trie, const char *str)
     int n = strLength(str);
     for (int i = 0; i < n; i++) {
         if (trie == NULL) break;
-        trie = trie->next[str[i] - 32];
+        char c = str[i];
+        if (!trie->caseSensitive) {
+            if ('A' <= c && c <= 'Z') {
+                c -= 'A' - 'a';
+            }
+        }
+        trie = trie->next[c - 32];
     }
     return trie;
 }

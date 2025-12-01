@@ -8,8 +8,7 @@
 #include "adt/linked-list/linked-list-tree-comment.h"
 #include "adt/linked-list/linked-list-voting.h"
 #include "adt/linked-list/linked-list-str.h"
-#include "adt/linked-list/linked-list-social.h"
-
+#include "adt/graph/graph-social.h"
 
 /* Extern global variable supaya bisa dipake di tempat lain */
 extern LinkedListUser globalListUser;
@@ -17,13 +16,13 @@ extern LinkedListTreeComment globalListTreeComment;
 extern LinkedListPost globalListPost;
 extern LinkedListSubgroddit globalListSubgroddit;
 extern LinkedListVoting globalListVoting;
-extern LinkedListStr globalListStr;
-extern LinkedListSocial globalListSocial;
+extern GraphSocial globalGraphSocial;
 
 extern int increasingUserID;
 extern int increasingPostID;
 extern int increasingSubgrodditID;
 extern int increasingCommentID;
+extern char activeUserId[MAX_ID];
 
 /* State masing-masing CSV agar memudahkan melacak sedang membaca apa */
 

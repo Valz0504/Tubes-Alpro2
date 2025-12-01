@@ -4,9 +4,9 @@
 #include "adt/linked-list/linked-list-user.h"
 #include "adt/trie/trie.h"
 
-Trie usernameDictionary;
-Trie postTitleDictionary;
-Trie subgrodditNameDictionary;
+Trie globalUsernameDictionary;
+Trie globalPostTitleDictionary;
+Trie globalSubgrodditNameDictionary;
 
 int outputAllEntry(Trie *dictionary, int number)
 {
@@ -27,29 +27,32 @@ void initializeDictionary(LinkedListUser listUser, LinkedListPost listPost, Link
     static boolean hasBeenInitialized = false;
 
     // Initialize username dictionary
-    if (hasBeenInitialized) Trie_free(&usernameDictionary);
-    usernameDictionary = Trie_create();
+    if (hasBeenInitialized) Trie_free(&globalUsernameDictionary);
+    globalUsernameDictionary = Trie_create();
+    globalUsernameDictionary.caseSensitive = false;
     LinkedListUserNode *userNode = listUser.front;
     while (userNode != NULL) {
-        Trie_insert(&usernameDictionary, userNode->value.username);
+        Trie_insert(&globalUsernameDictionary, userNode->value.username);
         userNode = userNode->next;
     }
 
     // Initialize post title dictionary
-    if (hasBeenInitialized) Trie_free(&postTitleDictionary);
-    postTitleDictionary = Trie_create();
+    if (hasBeenInitialized) Trie_free(&globalPostTitleDictionary);
+    globalPostTitleDictionary = Trie_create();
+    globalPostTitleDictionary.caseSensitive = false;
     LinkedListPostNode *postNode = listPost.front;
     while (postNode != NULL) {
-        Trie_insert(&postTitleDictionary, postNode->value.title);
+        Trie_insert(&globalPostTitleDictionary, postNode->value.title);
         postNode = postNode->next;
     }
 
     // Initialize subgroddit name dictionary
-    if (hasBeenInitialized) Trie_free(&subgrodditNameDictionary);
-    subgrodditNameDictionary = Trie_create();
+    if (hasBeenInitialized) Trie_free(&globalSubgrodditNameDictionary);
+    globalSubgrodditNameDictionary = Trie_create();
+    globalSubgrodditNameDictionary.caseSensitive = false;
     LinkedListSubgrodditNode *subgrodditNode = listSubgroddit.front;
     while (subgrodditNode != NULL) {
-        Trie_insert(&subgrodditNameDictionary, subgrodditNode->value.nama);
+        Trie_insert(&globalSubgrodditNameDictionary, subgrodditNode->value.nama);
         subgrodditNode = subgrodditNode->next;
     }
 
@@ -59,7 +62,7 @@ void initializeDictionary(LinkedListUser listUser, LinkedListPost listPost, Link
 void searchUser(const char *username)
 {
     printf("Menampilkan hasil pencarian user dengan prefix \"%s\"...\n", username);
-    Trie *prefixDictionary = Trie_findTrie(&usernameDictionary, username);
+    Trie *prefixDictionary = Trie_findTrie(&globalUsernameDictionary, username);
     if (prefixDictionary == NULL) {
         printf("Tidak ada user dengan prefix \"%s\"\n", username);
     }
@@ -71,7 +74,7 @@ void searchUser(const char *username)
 void searchPost(const char *postTitle)
 {
     printf("Menampilkan hasil pencarian post dengan prefix \"%s\"...\n", postTitle);
-    Trie *prefixDictionary = Trie_findTrie(&postTitleDictionary, postTitle);
+    Trie *prefixDictionary = Trie_findTrie(&globalPostTitleDictionary, postTitle);
     if (prefixDictionary == NULL) {
         printf("Tidak ada post dengan prefix \"%s\"\n", postTitle);
     }
@@ -83,7 +86,7 @@ void searchPost(const char *postTitle)
 void searchSubgroddit(const char *subgrodditName)
 {
     printf("Menampilkan hasil pencarian subgroddit dengan prefix \"%s\"...\n", subgrodditName);
-    Trie *prefixDictionary = Trie_findTrie(&subgrodditNameDictionary, subgrodditName);
+    Trie *prefixDictionary = Trie_findTrie(&globalSubgrodditNameDictionary, subgrodditName);
     if (prefixDictionary == NULL) {
         printf("Tidak ada subgroddit dengan prefix \"%s\"\n", subgrodditName);
     }

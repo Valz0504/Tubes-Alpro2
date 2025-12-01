@@ -2,7 +2,7 @@
 #define LINKEDLISTSUBGRODIT_H
 
 #include "adt/boolean.h"
-#include "adt/subgrodit/subgrodit.h"
+#include "core/subgrodit/subgrodit.h"
 #include <stdlib.h>
 
 typedef struct LinkedListSubgrodditNode {

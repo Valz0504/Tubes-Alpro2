@@ -267,14 +267,8 @@ int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id_int, cons
 
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
-
-        // cocokkan jenis target
-        if (strcmp(curr->value.target_type, "POST") == 0) {
-
-            // cocokkan user_id STRING
-            if (strcmp(curr->value.user_id, uid) == 0 && 
-                strcmp(curr->value.target_id.post_id, post_id) == 0)
-            {
+        if (strCompare(curr->value.target_type, targetType) == 0 ){
+            if (atoi(curr->value.user_id) == user_id && strCompare(curr->value.target_id.post_id, target_id) == 0) {
                 return i;
             }
         }
@@ -285,19 +279,13 @@ int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id_int, cons
     return -1;
 }
 
-int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id_int, const char* targetType, int comment_id)
-{
-    char uid[20];
-    changeIntegerUserToString(user_id_int, uid);
-
+int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id, const char* targetType, int target_id)
+{   
+    (void)targetType;
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
-
-        if (strCompare(curr->value.target_type, "COMMENT") == 0) {
-
-            if (strCompare(curr->value.user_id, uid) == 0 &&
-                curr->value.target_id.comment_id == comment_id)
-            {
+        if (strCompare(curr->value.target_type, "COMMENT") == 0 ){
+            if (atoi(curr->value.user_id) == user_id && curr->value.target_id.comment_id == target_id) {
                 return i;
             }
         }

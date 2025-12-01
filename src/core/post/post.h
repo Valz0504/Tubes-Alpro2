@@ -1,9 +1,13 @@
 #ifndef POST_H
 #define POST_H
+
 #include "adt/tree/tree-comment.h"
 #include "adt/user/user.h"
 #include "utils/string/string.h"
 #include <stdio.h>
+#include "adt/mesin-abstrak/mesinkata.h"
+
+#define MAX_CONTENT_LENGTH 1024
 
 typedef struct
 {
@@ -11,11 +15,10 @@ typedef struct
     char subgrodit_id[MAX_ID+1];
     char author_id[MAX_ID+1];
     char title[MAX_LENGTH+1];
-    char content[MAX_LENGTH+1];
+    char content[MAX_CONTENT_LENGTH];
     DateTime created_at;
     int upvotes;
     int downvotes;
-
     TreeComment comments;
 } Post;
 
@@ -30,5 +33,13 @@ typedef struct
 #define Comments(p) (p).comments
 
 Post createPost(const char *post_id, const char *subgrodit_id, const char *author_id, const char *title, const char *content, DateTime created_at);
+
+void inputContent(char *outputBuffer);
+
+void runPost();
+
+void runViewPost(Word wPostID);
+
+void runDeletePost(Word wPostID);
 
 #endif

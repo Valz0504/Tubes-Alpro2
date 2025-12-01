@@ -1,4 +1,6 @@
-#include "perintah.h"
+#include "core/perintah/perintah.h"
+#include "core/subgrodit/subgrodit.h"
+#include "core/post/post.h"
 
 Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "REGISTER")) return COMMAND_REGISTER;
@@ -6,6 +8,7 @@ Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "LOGOUT")) return COMMAND_LOGOUT;
     if (isWordEqual(perintah, "QUIT")) return COMMAND_QUIT;
     if (isWordEqual(perintah, "POST")) return COMMAND_POST;
+    if (isWordEqual(perintah, "PROFILE")) return COMMAND_PROFILE;
     if (isWordEqual(perintah, "VIEW_POST")) return COMMAND_VIEWPOST;
     if (isWordEqual(perintah, "DELETE_POST")) return COMMAND_DELETE_POST;
     if (isWordEqual(perintah, "CREATE_SUBGRODDIT")) return COMMAND_CREATE_SUBGRODDIT;
@@ -38,8 +41,7 @@ void inputCommand() {
         case COMMAND_REGISTER:
             {
                 if (currentChar == MARK) {
-                    registerUser(&listUserGlobal);
-                    printf("Masuk ke dalam register!\n\n");
+                    registerUser(&globalListUser);
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
@@ -48,8 +50,7 @@ void inputCommand() {
         case COMMAND_LOGIN:
             {
                 if (currentChar == MARK) {
-                    loginUser(listUserGlobal);
-                    printf("Masuk ke dalam login!\n\n");
+                    loginUser(globalListUser);
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
@@ -59,7 +60,6 @@ void inputCommand() {
             {
                 if (currentChar == MARK) {
                     logoutUser();
-                    printf("Masuk ke dalam logout!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
@@ -68,8 +68,9 @@ void inputCommand() {
         case COMMAND_QUIT:
             {
                 if (currentChar == MARK) {
+                    system("clear");
+                    printf("\nTerima kasih telah menggunakan aplikasi kami!\n\n");
                     quit();
-                    printf("Masuk ke dalam quit!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
@@ -88,16 +89,16 @@ void inputCommand() {
                     break;
                 }
 
-                Word name = currentWord;
-                validasiProfil(listUserGlobal, currentWord);
-                printf("Masuk ke profile!\n\n");
+                // Word name = currentWord;
+                validasiProfil(globalListUser, currentWord);
+                
                 break;
             }
         case COMMAND_POST:
             {
                 if (currentChar == MARK) {
                     // masuk ke prosedur post
-
+                    runPost();
                     // debug
                     printf("Masuk ke dalam post!\n\n");
                 } else {
@@ -123,11 +124,12 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
                 // masuk ke prosedur view post
+                runViewPost(currentWord);
 
                 // debug
-                printf("Masuk ke view post!\n\n");
+                // printf("Masuk ke view post!\n\n");
                 break;
             }
         case COMMAND_DELETE_POST:
@@ -148,8 +150,9 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
                 // masuk ke prosedur delete post
+                runDeletePost(currentWord);
 
                 // debug
                 printf("Masuk ke delete post!\n\n");
@@ -179,9 +182,10 @@ void inputCommand() {
                 }
 
                 // masuk ke prosedur create subgroddit
+                runCreateSubgrodit(subgrodditName);
 
                 // debug
-                printf("Masuk ke create subgroddit!\n\n");
+                // printf("Masuk ke create subgroddit!\n\n");
                 break;
             }
         case COMMAND_VIEW_SUBGRODDIT:
@@ -193,48 +197,38 @@ void inputCommand() {
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
-                    break;
+                    printf("Perintah tidak lengkap!\n\n"); 
+                    break; 
                 }
-
-                Word subgrodditName = currentWord;
-                if (subgrodditName.Length < 2) {
-                    printf("Nama subgroddit tidak valid!\n\n");
-                    break;
-                } 
-                if (subgrodditName.TabWord[0] != 'r' || subgrodditName.TabWord[1] != '/') {
+                Word subName = currentWord;
+                
+                if (subName.Length < 2 || subName.TabWord[0] != 'r' || subName.TabWord[1] != '/') {
                     printf("Nama subgroddit harus diawali dengan 'r/'!\n\n");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
-                    break;
+                    printf("Perintah tidak lengkap!\n\n"); 
+                    break; 
                 }
-
                 Word mode = currentWord;
+                
                 if (!isWordEqual(mode, "NEW") && !isWordEqual(mode, "HOT")) {
-                    printf("Masukan mode tidak valid!\n\n");
+                    printf("Masukan mode tidak valid! (Gunakan HOT atau NEW)\n\n");
                     break;
                 }
 
                 ADVWORD();
-                if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
-                    break;
-                }
+                Word order = currentWord;                
 
-                Word order = currentWord;
                 if (!isWordEqual(order, "INCR") && !isWordEqual(order, "DECR")) {
-                    printf("Masukan order tidak valid!\n\n");
+                    printf("Masukan order tidak valid! (Gunakan INCR atau DECR)\n\n");
                     break;
                 }
 
-                // masuk ke prosedur view subgroddit
-
-                // debug
-                printf("Masuk ke view subgroddit!\n\n");
+                runViewSubgrodit(subName, mode, order);
+                
                 break;
             }
         case COMMAND_COMMENT:
@@ -255,7 +249,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                Word postID = currentWord;
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -271,9 +265,15 @@ void inputCommand() {
                 int commentID = parseInteger();
 
                 // masuk ke prosedur comment
+                char commentContent[MAX_CONTENT_LENGTH];
+                printf("Masukkan komentar: ");
+                fgets(commentContent, MAX_CONTENT_LENGTH, stdin);
+                commentOnPost(activeUserId, wordToString(postID), commentContent, commentID , &globalListPost);
+
+                // masuk ke prosedur delete comment
 
                 // debug
-                printf("Masuk ke comment!\n\n");
+                printf("Masuk ke delete comment!\n\n");
                 break;
             }
         case COMMAND_DELETE_COMMENT:
@@ -294,7 +294,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                Word postID = currentWord;
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -308,6 +308,8 @@ void inputCommand() {
                 }
 
                 int commentID = parseInteger();
+
+                deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost);
 
                 // masuk ke prosedur delete comment
 
@@ -333,7 +335,10 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                upvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), globalListUser, globalListPost);
+
+
+                // int postID = parsePostID();
                 // masuk ke prosedur upvote post
 
                 // debug
@@ -358,8 +363,10 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
                 // masuk ke prosedur downvote post
+
+                downvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), globalListUser, globalListPost);
 
                 // debug
                 printf("Masuk ke downvote post!\n\n");
@@ -383,8 +390,9 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                // int postID = parsePostID();
                 // masuk ke prosedur undovote post
+                undovotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), globalListUser, globalListPost);
 
                 // debug
                 printf("Masuk ke undovote post!\n\n");
@@ -408,7 +416,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                Word postID = currentWord;
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -424,6 +432,7 @@ void inputCommand() {
                 int commentID = parseInteger();
 
                 // masuk ke prosedur upvote comment
+                upvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), globalListUser, globalListPost);
 
                 // debug
                 printf("Masuk ke upvote comment!\n\n");
@@ -447,7 +456,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                Word postID = currentWord;
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -463,6 +472,8 @@ void inputCommand() {
                 int commentID = parseInteger();
 
                 // masuk ke prosedur downvote comment
+
+                downvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), globalListUser, globalListPost);
 
                 // debug
                 printf("Masuk ke downvote comment!\n\n");
@@ -486,7 +497,7 @@ void inputCommand() {
                     break;
                 }
 
-                int postID = parsePostID();
+                Word postID = currentWord;
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -502,6 +513,7 @@ void inputCommand() {
                 int commentID = parseInteger();
 
                 // masuk ke prosedur undovote comment
+                undovoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), globalListUser, globalListPost);
 
                 // debug
                 printf("Masuk ke undovote comment!\n\n");
@@ -520,7 +532,7 @@ void inputCommand() {
                     break;
                 }
 
-                Word name = currentWord;
+                // Word name = currentWord;
                 // masuk ke prosedur follow
 
                 // debug
@@ -540,7 +552,7 @@ void inputCommand() {
                     break;
                 }
 
-                Word name = currentWord;
+                // Word name = currentWord;
                 // masuk ke prosedur unfollow
 
                 // debug
@@ -560,7 +572,7 @@ void inputCommand() {
                     break;
                 }
 
-                Word name = currentWord;
+                // Word name = currentWord;
                 // masuk ke prosedur followers
 
                 // debug
@@ -580,7 +592,7 @@ void inputCommand() {
                     break;
                 }
 
-                Word name = currentWord;
+                // Word name = currentWord;
                 // masuk ke prosedur following
 
                 // debug

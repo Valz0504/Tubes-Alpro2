@@ -2,7 +2,7 @@
 #define LINKEDLISTPOST_H
 
 #include "adt/boolean.h"
-#include "adt/post/post.h"
+#include "core/post/post.h"
 #include <stdlib.h>
 
 typedef struct LinkedListPostNode {

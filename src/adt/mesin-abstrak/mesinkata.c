@@ -7,8 +7,14 @@ Word currentWord;
 
 void IgnoreBlanks()
 {
-    while (currentChar == BLANK) {
-        ADV();
+    if (isFileMode) {
+        while (currentChar == BLANK) {
+            ADV();
+        }
+    } else {
+        while (currentChar == BLANK || currentChar == NEWLINE || currentChar == '\r' || currentChar == '\t') {
+            ADV();
+        }
     }
 }
 
@@ -56,13 +62,16 @@ void CopyWord()
 {
     currentWord.Length = 0;
     if (isFileMode) {
-        while (!EOP && currentChar != COMMA && currentChar != NEWLINE) {
+        while (!EOP && currentChar != COMMA && currentChar != NEWLINE && currentChar != '\r') {
             if (currentWord.Length < MAX_WORD) {
                 currentWord.TabWord[currentWord.Length++] = currentChar;
                 ADV();
             }
             else
             break;
+        }
+        if (currentChar == '\r') {
+            ADV();
         }
         if (currentChar == COMMA || currentChar == NEWLINE) {
             ADV();
