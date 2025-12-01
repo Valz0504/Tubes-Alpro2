@@ -1,5 +1,5 @@
 #include "core/users/users.h"
-#include "core/vote-manager.h"
+#include "core/vote/vote-manager.h"
 #include "adt/datetime/datetime.h"
 
 // Define global variables

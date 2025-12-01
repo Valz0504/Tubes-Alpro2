@@ -1,4 +1,5 @@
 #include "adt/linked-list/linked-list-voting.h"
+#include "core/vote/vote-manager.h"
 #include "utils/string/string.h"
 #include <stdlib.h>
 
@@ -269,6 +270,9 @@ void LinkedListVoting_remove(LinkedListVoting *list, int i)
 
 int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id, const char *targetType, const char *target_id)
 {
+    char uid[20];
+    changeIntegerUserToString(user_id, uid);   // "USER002"
+
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
         if (strCompare(curr->value.target_type, targetType) == 0) {
@@ -303,12 +307,9 @@ void LinkedListVoting_update(LinkedListVoting *list, int i, const char *new_vote
     if (i < 0 || i >= list->length) return;
 
     LinkedListVotingNode *curr = list->front;
-    int j = 0;
 
-    while (j < i) {
+    for (int j = 0; j < i; j++)
         curr = curr->next;
-        j++;
-    }
 
-    strNCopy(curr->value.vote_type, new_vote_type, strLength(new_vote_type));
+    strNCopy(curr->value.vote_type, new_vote_type, MAX_LENGTH);
 }

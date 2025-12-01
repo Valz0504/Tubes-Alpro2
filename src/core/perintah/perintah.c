@@ -1,5 +1,8 @@
 #include "core/perintah/perintah.h"
 #include "core/subgrodit/subgrodit.h"
+#include "core/users/users.h"
+#include "core/vote/vote-manager.h"
+#include "core/comment/comment-manager.h"
 #include "core/post/post.h"
 #include "core/social/social.h"
 #include "core/search/search.h"
@@ -239,6 +242,69 @@ void inputCommand() {
                 
                 break;
             }
+        case COMMAND_COMMENT:
+            {
+                if (currentChar == MARK) {
+                    printf("Perintah tidak lengkap!\n\n");
+                    break;
+                }
+
+                ADVWORD();
+                if (currentChar == MARK) {
+                    printf("Perintah tidak lengkap!\n\n");
+                    break;
+                }
+
+                if (!isPostID()) {
+                    printf("Masukan post id tidak valid!\n\n");
+                    break;
+                }
+
+                Word postID = currentWord;
+
+                ADVWORD();
+                if (currentChar != MARK) {
+                    printf("Perintah tidak valid!\n\n");
+                    break;
+                }
+
+                if (!isStringInteger(currentWord)) {
+                    printf("Masukan comment id bukan sebuah integer!\n\n");
+                    break;
+                }
+                
+                int commentID = parseInteger();
+
+                int c;
+                while ((c = getchar()) != '\n' && c != EOF) {}
+
+                char commentContent[MAX_CONTENT_LENGTH];
+                printf("Masukkan komentar: ");
+                if (fgets(commentContent, MAX_CONTENT_LENGTH, stdin) == NULL) {
+                    printf("Komentar gagal dibaca!\n\n");
+                    break;
+                }
+
+                size_t len = strLength(commentContent);
+
+                if (len > 0 && commentContent[len - 1] == '\n') {
+                    commentContent[len - 1] = '\0';
+                    len--;
+                }
+
+                while (len > 0 && commentContent[len - 1] == ';') {
+                    commentContent[len - 1] = '\0';
+                    len--;
+                }
+
+                commentOnPost(activeUserId, wordToString(postID),
+                            commentContent, commentID, &globalListPost);
+
+                printf("Masuk ke comment!\n\n");
+                currentChar = ";";
+                break;
+            }
+
         case COMMAND_DELETE_COMMENT:
             {
                 if (currentChar == MARK) {
@@ -257,7 +323,7 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
+                Word postID = currentWord;
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -270,10 +336,9 @@ void inputCommand() {
                     break;
                 }
 
-                // int commentID = parseInteger();
-
+                int commentID = parseInteger();
                 // masuk ke prosedur delete comment
-
+                deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost);
                 // debug
                 printf("Masuk ke delete comment!\n\n");
                 break;
@@ -296,8 +361,8 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
                 // masuk ke prosedur upvote post
+                upvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);                
 
                 // debug
                 printf("Masuk ke upvote post!\n\n");
@@ -321,8 +386,8 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
                 // masuk ke prosedur downvote post
+                downvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);
 
                 // debug
                 printf("Masuk ke downvote post!\n\n");
@@ -346,8 +411,8 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
                 // masuk ke prosedur undovote post
+                undovotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);
 
                 // debug
                 printf("Masuk ke undovote post!\n\n");
@@ -371,7 +436,7 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
+                Word postID = currentWord;
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -384,9 +449,10 @@ void inputCommand() {
                     break;
                 }
 
-                // int commentID = parseInteger();
+                int commentID = parseInteger();
 
                 // masuk ke prosedur upvote comment
+                upvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
 
                 // debug
                 printf("Masuk ke upvote comment!\n\n");
@@ -410,7 +476,7 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
+                Word postID = currentWord;
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -423,9 +489,10 @@ void inputCommand() {
                     break;
                 }
 
-                // int commentID = parseInteger();
+                int commentID = parseInteger();
 
                 // masuk ke prosedur downvote comment
+                downvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
 
                 // debug
                 printf("Masuk ke downvote comment!\n\n");
@@ -449,7 +516,7 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
+                Word postID = currentWord;
 
                 ADVWORD();
                 if (currentChar != MARK) {
@@ -462,9 +529,10 @@ void inputCommand() {
                     break;
                 }
 
-                // int commentID = parseInteger();
+                int commentID = parseInteger();
 
                 // masuk ke prosedur undovote comment
+                undovoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
 
                 // debug
                 printf("Masuk ke undovote comment!\n\n");

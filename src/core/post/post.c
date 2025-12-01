@@ -1,6 +1,6 @@
 #include "core/post/post.h"
 #include "adt/mesin-abstrak/config.h" 
-#include "core/comment-manager.h"
+#include "core/comment/comment-manager.h"
 #include "utils/string/string.h"
 #include <stdio.h>
 #include <stdlib.h>

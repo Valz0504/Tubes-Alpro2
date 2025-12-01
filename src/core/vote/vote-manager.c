@@ -1,14 +1,16 @@
 #include "vote-manager.h"
 
-void upvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedListUser users, LinkedListPost posts) {
-    Post *p = LinkedListPost_findPointerById(posts, post_id);
+void upvotePost(LinkedListVoting *votes, int user_id, const char *post_id, LinkedListUser* users, LinkedListPost *posts) {
+    Post *p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL) {
         printf("Post dengan ID %s tidak ditemukan!\n", post_id);
         return;
     }
 
     // Cegah voting pada post sendiri
-    if (strCompare(AuthorId(*p), changeIntUserToString(user_id)) == 0) {
+    char buf[10];
+    changeIntegerUserToString(user_id, buf);
+    if (strCompare(AuthorId(*p), buf) == 0) {
         printf("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
         return;
     }
@@ -17,9 +19,9 @@ void upvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedListU
     int idx = LinkedListVoting_findPostTarget(*votes, user_id, "POST", post_id);
     if (idx == -1) {
         // Belum pernah vote
-        LinkedListVoting_pushBack(votes, createVotingPost(changeIntUserToString(user_id), post_id, "UPVOTE"));
+        LinkedListVoting_pushBack(votes, createVotingPost(buf, post_id, "UPVOTE"));
         Upvotes(*p)++;
-        increaseUserKarma(&users, AuthorId(*p), 1);
+        increaseUserKarma(users, AuthorId(*p), 1);
         printf("Anda berhasil memberikan upvote pada post [%s].\n", post_id);
         return;
     }
@@ -31,20 +33,22 @@ void upvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedListU
         Upvotes(*p)++;
         if (Downvotes(*p) > 0) Downvotes(*p)--;
         LinkedListVoting_update(votes, idx, "UPVOTE");
-        increaseUserKarma(&users, AuthorId(*p), 2); // +2: cancel -1 + tambah +1
+        increaseUserKarma(users, AuthorId(*p), 2); // +2: cancel -1 + tambah +1
         printf("Vote Anda pada post [%s] berhasil diubah menjadi upvote.\n", post_id);
     }
 }
 
-void downvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedListUser users, LinkedListPost posts) {
-    Post *p = LinkedListPost_findPointerById(posts, post_id);
+void downvotePost(LinkedListVoting *votes, int user_id, const char *post_id, LinkedListUser* users, LinkedListPost *posts) {
+    Post *p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL) {
         printf("Post dengan ID %s tidak ditemukan!\n", post_id);
         return;
     }
 
     // Cegah voting pada post sendiri
-    if (strCompare(AuthorId(*p), changeIntUserToString(user_id)) == 0) {
+    char buf[10];
+    changeIntegerUserToString(user_id, buf);
+    if (strCompare(AuthorId(*p), buf) == 0) {
         printf("Anda tidak dapat memberikan vote pada post Anda sendiri!\n");
         return;
     }
@@ -53,9 +57,9 @@ void downvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedLis
     int idx = LinkedListVoting_findPostTarget(*votes, user_id, "POST", post_id);
     if (idx == -1) {
         // Belum pernah vote
-        LinkedListVoting_pushBack(votes, createVotingPost(changeIntUserToString(user_id), post_id, "DOWNVOTE"));
+        LinkedListVoting_pushBack(votes, createVotingPost(buf, post_id, "DOWNVOTE"));
         Downvotes(*p)++;
-        decreaseUserKarma(&users, AuthorId(*p), 1);
+        decreaseUserKarma(users, AuthorId(*p), 1);
         printf("Anda berhasil memberikan downvote pada post [%s].\n", post_id);
         return;
     }
@@ -67,13 +71,13 @@ void downvotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedLis
         Downvotes(*p)++;
         if (Upvotes(*p) > 0) Upvotes(*p)--;
         LinkedListVoting_update(votes, idx, "DOWNVOTE");
-        decreaseUserKarma(&users, AuthorId(*p), 2); // -2: cancel +1 + tambah -1
+        decreaseUserKarma(users, AuthorId(*p), 2); // -2: cancel +1 + tambah -1
         printf("Vote Anda pada post [%s] berhasil diubah menjadi downvote.\n", post_id);
     }
 }
 
-void undovotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedListUser users, LinkedListPost posts) {
-    Post *p = LinkedListPost_findPointerById(posts, post_id);
+void undovotePost(LinkedListVoting *votes, int user_id, const char *post_id, LinkedListUser* users, LinkedListPost *posts) {
+    Post *p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL) {
         printf("Post dengan ID %s tidak ditemukan!\n", post_id);
         return;
@@ -91,19 +95,19 @@ void undovotePost(LinkedListVoting *votes, int user_id, char *post_id, LinkedLis
     if (strCompare(VoteType(LinkedListVoting_getElement(*votes, idx)), "UPVOTE") == 0) {
         Upvotes(*p)--;
         LinkedListVoting_remove(votes, idx);
-        decreaseUserKarma(&users, AuthorId(*p), 1); // -2: cancel +1
+        decreaseUserKarma(users, AuthorId(*p), 1); // -2: cancel +1
         printf("Anda sudah membatalkan upvote pada post [%s].\n", post_id);
     } else {
         Downvotes(*p)--;
         LinkedListVoting_remove(votes, idx);
-        increaseUserKarma(&users, AuthorId(*p), 1); // -2: cancel +1
+        increaseUserKarma(users, AuthorId(*p), 1); // -2: cancel +1
         printf("Anda sudah membatalkan downvote pada post [%s].\n", post_id);
     }
 }
 
-void upvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser users, LinkedListPost posts, LinkedListComment comments){
+void upvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser* users, LinkedListPost *posts){
     // Cek apakah post target ada
-    Post *p = LinkedListPost_findPointerById(posts, post_id);
+    Post *p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL) {
         printf("Post dengan ID %s tidak ditemukan!\n", post_id);
         return;
@@ -117,11 +121,10 @@ void upvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const c
     }
 
     // Cegah voting pada komentar sendiri
-    Comment *c = &target_comment->comment;
-
-    Comment *db = LinkedListComment_findPointerById(comments, comment_id);
- 
-    if (strCompare(AuthorIdComment(*c), changeIntUserToString(user_id)) == 0) {
+    Comment *c = &target_comment->comment; 
+    char buf[10];
+    changeIntegerUserToString(user_id, buf);
+    if (strCompare(AuthorIdComment(*c), buf) == 0) {
         printf("Anda tidak dapat memberikan vote pada komentar Anda sendiri!\n");
         return;
     }
@@ -130,12 +133,11 @@ void upvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const c
     int idx = LinkedListVoting_findCommentTarget(*votes, user_id, "COMMENT", comment_id);
     if (idx == -1) {
         // Belum pernah vote
-        LinkedListVoting_pushBack(votes, createVotingComment(changeIntUserToString(user_id), comment_id, "UPVOTE"));
+        LinkedListVoting_pushBack(votes, createVotingComment(buf, comment_id, "UPVOTE"));
         printf("UpvotesComment dengan id: %d sebelum kenaikkan: %d\n", comment_id, UpvotesComment(*c));
         UpvotesComment(*c)++;
-        UpvotesComment(*db)++;
         printf("UpvotesComment dengan id: %d setelah kenaikkan: %d\n", comment_id, UpvotesComment(*c));
-        increaseUserKarma(&users, AuthorIdComment(*c), 1);
+        increaseUserKarma(users, AuthorIdComment(*c), 1);
         printf("Anda berhasil memberikan upvote pada komentar #%d di post [%s].\n", comment_id, post_id);
         return;
     }
@@ -145,19 +147,17 @@ void upvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const c
         printf("Anda sudah memberikan upvote pada komentar #%d di post [%s].\n", comment_id, post_id);
     } else {
         UpvotesComment(*c)++;
-        UpvotesComment(*db)++;
         if (DownvotesComment(*c) > 0) DownvotesComment(*c)--;
-        if (DownvotesComment(*db) > 0) DownvotesComment(*db)--;
         LinkedListVoting_update(votes, idx, "UPVOTE");
-        increaseUserKarma(&users, AuthorIdComment(*c), 2); // +2: cancel -1 + tambah +1
+        increaseUserKarma(users, AuthorIdComment(*c), 2);
         printf("Vote Anda pada komentar #%d di post [%s] berhasil diubah menjadi upvote.\n", comment_id, post_id);
     }
 
 }
 
-void downvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser users, LinkedListPost posts, LinkedListComment comments){
+void downvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser* users, LinkedListPost *posts){
     // Cek apakah post target ada
-    Post *p = LinkedListPost_findPointerById(posts, post_id);
+    Post *p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL) {
         printf("Post dengan ID %s tidak ditemukan!\n", post_id);
         return;
@@ -172,10 +172,9 @@ void downvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const
 
     // Cegah voting pada komentar sendiri
     Comment *c = &target_comment->comment;
-
-    Comment *db = LinkedListComment_findPointerById(comments, comment_id);
-
-    if (strCompare(AuthorIdComment(*c), changeIntUserToString(user_id)) == 0) {
+    char buf[10];
+    changeIntegerUserToString(user_id, buf);
+    if (strCompare(AuthorIdComment(*c), buf) == 0) {
         printf("Anda tidak dapat memberikan vote pada komentar Anda sendiri!\n");
         return;
     }
@@ -184,10 +183,9 @@ void downvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const
     int idx = LinkedListVoting_findCommentTarget(*votes, user_id, "COMMENT", comment_id);
     if (idx == -1) {
         // Belum pernah vote
-        LinkedListVoting_pushBack(votes, createVotingComment(changeIntUserToString(user_id), comment_id, "DOWNVOTE"));
+        LinkedListVoting_pushBack(votes, createVotingComment(buf, comment_id, "DOWNVOTE"));
         DownvotesComment(*c)++;
-        DownvotesComment(*db)++;
-        decreaseUserKarma(&users, AuthorIdComment(*c), 1);
+        decreaseUserKarma(users, AuthorIdComment(*c), 1);
         printf("Anda berhasil memberikan downvote pada komentar #%d di post [%s].\n", comment_id, post_id);
         return;
     }
@@ -196,18 +194,16 @@ void downvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const
     if (strCompare(VoteType(LinkedListVoting_getElement(*votes, idx)), "DOWNVOTE") == 0) {
         printf("Anda sudah memberikan downvote pada komentar #%d di post [%s].\n", comment_id, post_id);
     } else {
-        DownvotesComment(*c)++;
-        DownvotesComment(*db)++;
-        if (UpvotesComment(*c) > 0) UpvotesComment(*c)--;
-        if (UpvotesComment(*db) > 0) UpvotesComment(*db)--;
+        UpvotesComment(*c)++;
+        if (DownvotesComment(*c) > 0) DownvotesComment(*c)--;
         LinkedListVoting_update(votes, idx, "DOWNVOTE");
-        decreaseUserKarma(&users, AuthorIdComment(*c), 2); // +2: cancel -1 + tambah +1
+        decreaseUserKarma(users, AuthorIdComment(*c), 2); 
         printf("Vote Anda pada komentar #%d di post [%s] berhasil diubah menjadi downvote.\n", comment_id, post_id);
     }
 }
-void undovoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser users, LinkedListPost posts, LinkedListComment comments){
+void undovoteComment(LinkedListVoting *votes, int user_id, int comment_id, const char* post_id, LinkedListUser* users, LinkedListPost *posts){
     // Cek apakah post target ada
-    Post *p = LinkedListPost_findPointerById(posts, post_id);
+    Post *p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL) {
         printf("Post dengan ID %s tidak ditemukan!\n", post_id);
         return;
@@ -222,9 +218,6 @@ void undovoteComment(LinkedListVoting *votes, int user_id, int comment_id, const
 
     // Cari apakah user sudah pernah vote komentar ini
     Comment *c = &target_comment->comment;
-    
-    Comment *db = LinkedListComment_findPointerById(comments, comment_id);
-
     int idx = LinkedListVoting_findCommentTarget(*votes, user_id, "COMMENT", comment_id);
     if (idx == -1) {
         // Belum pernah vote
@@ -235,23 +228,27 @@ void undovoteComment(LinkedListVoting *votes, int user_id, int comment_id, const
     // Sudah pernah vote → cek jenisnya
     if (strCompare(VoteType(LinkedListVoting_getElement(*votes, idx)), "UPVOTE") == 0) {
         UpvotesComment(*c)--;
-        UpvotesComment(*db)--;
         LinkedListVoting_remove(votes, idx);
-        decreaseUserKarma(&users, AuthorIdComment(*c), 1); // -2: cancel +1
+        decreaseUserKarma(users, AuthorIdComment(*c), 1); 
         printf("Anda sudah membatalkan upvote pada komentar #%d di post [%s].\n", comment_id, post_id);
     } else {
         DownvotesComment(*c)--;
-        DownvotesComment(*db)--;
         LinkedListVoting_remove(votes, idx);
-        increaseUserKarma(&users, AuthorIdComment(*c), 1); // -2: cancel +1
+        increaseUserKarma(users, AuthorIdComment(*c), 1);
         printf("Anda sudah membatalkan downvote pada komentar #%d di post [%s].\n", comment_id, post_id);
     }
 }
 
-char* changeIntUserToString(int userIntId){
-    char *userIdStr = malloc(20);
-    sprintf(userIdStr, "USER%03d", userIntId);
-    return userIdStr;
+char* changeIntUserToString(int userIntId){ char userIdStr[10]; sprintf(userIdStr, "USER%03d", userIntId); return userIdStr; }
+
+void changeIntegerUserToString(int userIntId, char *buffer) {
+    sprintf(buffer, "USER%03d", userIntId);
+}
+
+int changeStringUserToInteger(const char *userIdStr) {
+    int userIntId;
+    sscanf(userIdStr, "USER%d", &userIntId);
+    return userIntId;
 }
 
 void increaseUserKarma(LinkedListUser *users, const char* user_id, int delta) {

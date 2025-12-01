@@ -112,3 +112,6 @@ void printPostComments(Post *post, LinkedListUser users) {
         TreeComment_print(&p->value, 0, lastChild, users);
     }
 }
+
+
+
