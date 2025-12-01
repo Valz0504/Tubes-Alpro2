@@ -123,7 +123,15 @@ void LinkedListSubgrodit_pushFront(LinkedListSubgroddit *list, Subgrodit value)
     newNode->value = value;
     newNode->next = list->front;
     newNode->prev = NULL;
-    list->front->prev = newNode;
+
+    if (list->front == NULL) {
+        // List masih kosong
+        list->back = newNode;
+    }
+    else {
+        // List sudah ada isi
+        list->front->prev = newNode;
+    }
     list->front = newNode;
     list->length++;
 }
@@ -149,20 +157,18 @@ void LinkedListSubgrodit_pushBack(LinkedListSubgroddit *list, Subgrodit value)
 {
     LinkedListSubgrodditNode *newNode = malloc(sizeof(LinkedListSubgrodditNode));
     newNode->value = value;
-    newNode->next = NULL;
     newNode->prev = list->back;
+    newNode->next = NULL;
 
     if (list->back == NULL) {
         // List masih kosong
         list->front = newNode;
-        list->back = newNode;
     }
     else {
         // List sudah ada isi
         list->back->next = newNode;
-        list->back = newNode;
     }
-
+    list->back = newNode;
     list->length++;
 }
 

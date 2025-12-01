@@ -120,15 +120,14 @@ void LinkedListPost_setElement(LinkedListPost list, int i, Post value)
 void LinkedListPost_pushFront(LinkedListPost *list, Post value)
 {
     LinkedListPostNode *newNode = malloc(sizeof(LinkedListPostNode));
-    if (newNode == NULL) return;
-
     newNode->value = value;
     newNode->next = list->front;
     newNode->prev = NULL;
 
     if (list->front != NULL) {
         list->front->prev = newNode;
-    } else {
+    }
+    else {
         // Jika list kosong, node baru juga menjadi elemen belakang
         list->back = newNode;
     }
@@ -164,13 +163,12 @@ void LinkedListPost_pushBack(LinkedListPost *list, Post value)
     if (list->back == NULL) {
         // List masih kosong
         list->front = newNode;
-        list->back = newNode;
     }
     else {
         // List sudah ada isi
         list->back->next = newNode;
-        list->back = newNode;
     }
+    list->back = newNode;
     list->length++;
 }
 
@@ -208,7 +206,7 @@ void LinkedListPost_insert(LinkedListPost *list, int i, Post value)
     else {
         LinkedListPostNode *newNode = malloc(sizeof(LinkedListPostNode));
         if (newNode == NULL) return; // Safety check malloc
-        
+
         newNode->value = value;
         newNode->next = NULL; // Wajib inisialisasi
         newNode->prev = NULL; // Wajib inisialisasi
@@ -216,13 +214,14 @@ void LinkedListPost_insert(LinkedListPost *list, int i, Post value)
         // Cari node yang saat ini menempati indeks 'i' (sebut saja curr)
         // Kita akan menyisipkan newNode SEBELUM curr.
         LinkedListPostNode *curr;
-        
+
         if (i < list->length / 2) {
             curr = list->front;
             for (int k = 0; k < i; k++) {
                 curr = curr->next;
             }
-        } else {
+        }
+        else {
             curr = list->back;
             for (int k = list->length - 1; k > i; k--) {
                 curr = curr->prev;
@@ -232,7 +231,7 @@ void LinkedListPost_insert(LinkedListPost *list, int i, Post value)
         // Proses Linking: [prevNode] <-> [newNode] <-> [curr]
         if (curr != NULL) {
             LinkedListPostNode *prevNode = curr->prev;
-            
+
             // Hubungkan newNode dengan curr
             newNode->next = curr;
             curr->prev = newNode;
@@ -241,11 +240,12 @@ void LinkedListPost_insert(LinkedListPost *list, int i, Post value)
             newNode->prev = prevNode;
             if (prevNode != NULL) {
                 prevNode->next = newNode;
-            } else {
+            }
+            else {
                 list->front = newNode; // Seharusnya tidak terjadi karena i!=0, tapi aman
             }
         }
-        
+
         // Update Length (PENTING!)
         list->length++;
     }

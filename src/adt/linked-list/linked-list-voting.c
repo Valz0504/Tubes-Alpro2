@@ -123,7 +123,15 @@ void LinkedListVoting_pushFront(LinkedListVoting *list, Voting value)
     newNode->value = value;
     newNode->next = list->front;
     newNode->prev = NULL;
-    list->front->prev = newNode;
+
+    if (list->front == NULL) {
+        // List masih kosong
+        list->back = newNode;
+    }
+    else {
+        // List sudah ada isi
+        list->front->prev = newNode;
+    }
     list->front = newNode;
     list->length++;
 }
@@ -155,13 +163,12 @@ void LinkedListVoting_pushBack(LinkedListVoting *list, Voting value)
     if (list->back == NULL) {
         // List masih kosong
         list->front = newNode;
-        list->back = newNode;
     }
     else {
         // List sudah ada isi
         list->back->next = newNode;
-        list->back = newNode;
     }
+    list->back = newNode;
 
     list->length++;
 }
@@ -260,31 +267,31 @@ void LinkedListVoting_remove(LinkedListVoting *list, int i)
     list->length--;
 }
 
-int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id, const char* targetType, const char *target_id)
+int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id, const char *targetType, const char *target_id)
 {
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
-        if (strCompare(curr->value.target_type, targetType) == 0 ){
+        if (strCompare(curr->value.target_type, targetType) == 0) {
             if (atoi(curr->value.user_id) == user_id && strCompare(curr->value.target_id.post_id, target_id) == 0) {
                 return i;
             }
-        }      
+        }
         curr = curr->next;
     }
 
     return -1;
 }
 
-int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id, const char* targetType, int target_id)
-{   
+int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id, const char *targetType, int target_id)
+{
     (void)targetType;
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
-        if (strCompare(curr->value.target_type, "COMMENT") == 0 ){
+        if (strCompare(curr->value.target_type, "COMMENT") == 0) {
             if (atoi(curr->value.user_id) == user_id && curr->value.target_id.comment_id == target_id) {
                 return i;
             }
-        }      
+        }
         curr = curr->next;
     }
 

@@ -108,7 +108,7 @@ void loginUser(LinkedListUser listUser) {
         
         if (strCompare(tempPassword, user->password) == 0) {
             printf("Login berhasil!\n");
-            strNCopy(activeUserId, user->user_id, MAX_LENGTH);
+            strNCopy(activeUserId, user->user_id, MAX_ID);
             printf("Selamat datang, %s!\n", user->username);
             
         } else {
@@ -123,7 +123,7 @@ void logoutUser() {
     if (strIsEmpty(activeUserId)) {
         printf("Tidak ada user yang sedang login\n");
     } else {
-        strNCopy(activeUserId, "", MAX_LENGTH);
+        strNCopy(activeUserId, "", MAX_ID);
         printf("Logout berhasil\n");
     }
 }
