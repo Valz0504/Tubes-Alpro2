@@ -123,7 +123,15 @@ void LinkedListComment_pushFront(LinkedListComment *list, Comment value)
     newNode->value = value;
     newNode->next = list->front;
     newNode->prev = NULL;
-    list->front->prev = newNode;
+    
+    if (list->front == NULL) {
+        // List masih kosong
+        list->back = newNode;
+    }
+    else {
+        // List sudah ada isi
+        list->front->prev = newNode;
+    }
     list->front = newNode;
     list->length++;
 }
@@ -155,14 +163,12 @@ void LinkedListComment_pushBack(LinkedListComment *list, Comment value)
     if (list->back == NULL) {
         // List masih kosong
         list->front = newNode;
-        list->back = newNode;
     }
     else {
         // List sudah ada isi
         list->back->next = newNode;
-        list->back = newNode;
     }
-
+    list->back = newNode;
     list->length++;
 }
 

@@ -1,4 +1,5 @@
 #include "adt/linked-list/linked-list-int.h"
+#include <stdio.h>
 #include <stdlib.h>
 
 LinkedListInt LinkedListInt_create()
@@ -121,7 +122,15 @@ void LinkedListInt_pushFront(LinkedListInt *list, int value)
     newNode->value = value;
     newNode->next = list->front;
     newNode->prev = NULL;
-    list->front->prev = newNode;
+
+    if (list->front == NULL) {
+        // List masih kosong
+        list->back = newNode;
+    }
+    else {
+        // List sudah ada isi
+        list->front->prev = newNode;
+    }
     list->front = newNode;
     list->length++;
 }
@@ -149,7 +158,15 @@ void LinkedListInt_pushBack(LinkedListInt *list, int value)
     newNode->value = value;
     newNode->prev = list->back;
     newNode->next = NULL;
-    list->back->next = newNode;
+
+    if (list->back == NULL) {
+        // List masih kosong
+        list->front = newNode;
+    }
+    else {
+        // List sudah ada isi
+        list->back->next = newNode;
+    }
     list->back = newNode;
     list->length++;
 }

@@ -1,4 +1,4 @@
-    #include "adt/linked-list/linked-list-str.h"
+#include "adt/linked-list/linked-list-str.h"
 #include "utils/string/string.h"
 #include <stdlib.h>
 
@@ -90,29 +90,26 @@ void LinkedListStr_setElement(LinkedListStr list, int i, const char *value)
     }
 
     if (node != NULL) {
-        int n = strLength(value);
-        int i = 0;
-        while (i < n && i < MAX_LENGTH) {
-            node->value[i] = value[i];
-            i++;
-        }
-        node->value[i] = '\0';
+        strNCopy(node->value, value, MAX_LENGTH);
     }
 }
 
 void LinkedListStr_pushFront(LinkedListStr *list, const char *value)
 {
     LinkedListStrNode *newNode = malloc(sizeof(LinkedListStrNode));
-    int n = strLength(value);
-    int i = 0;
-    while (i < n && i < MAX_LENGTH) {
-        newNode->value[i] = value[i];
-        i++;
-    }
-    newNode->value[i] = '\0';
+    strNCopy(newNode->value, value, MAX_LENGTH);
+
     newNode->next = list->front;
     newNode->prev = NULL;
-    list->front->prev = newNode;
+
+    if (list->front == NULL) {
+        // List masih kosong
+        list->back = newNode;
+    }
+    else {
+        // List sudah ada isi
+        list->front->prev = newNode;
+    }
     list->front = newNode;
     list->length++;
 }
@@ -137,27 +134,20 @@ void LinkedListStr_popFront(LinkedListStr *list)
 void LinkedListStr_pushBack(LinkedListStr *list, const char *value)
 {
     LinkedListStrNode *newNode = malloc(sizeof(LinkedListStrNode));
-    int n = strLength(value);
-    int i = 0;
-    while (i < n && i < MAX_LENGTH) {
-        newNode->value[i] = value[i];
-        i++;
-    }
-    newNode->value[i] = '\0';
+    strNCopy(newNode->value, value, MAX_LENGTH);
+
     newNode->next = NULL;
     newNode->prev = list->back;
 
     if (list->back == NULL) {
         // List masih kosong
         list->front = newNode;
-        list->back = newNode;
     }
     else {
         // List sudah ada isi
         list->back->next = newNode;
-        list->back = newNode;
     }
-
+    list->back = newNode;
     list->length++;
 }
 
@@ -190,13 +180,7 @@ void LinkedListStr_insert(LinkedListStr *list, int i, const char *value)
     }
     else {
         LinkedListStrNode *newNode = malloc(sizeof(LinkedListStrNode));
-        int n = strLength(value);
-        int i = 0;
-        while (i < n && i < MAX_LENGTH) {
-            newNode->value[i] = value[i];
-            i++;
-        }
-        newNode->value[i] = '\0';
+        strNCopy(newNode->value, value, MAX_LENGTH);
 
         LinkedListStrNode *node;
         if (i < list->length / 2) {

@@ -6,14 +6,14 @@
 
 #define MAX_FRIEND_DEPTH 3
 
-void follow(const char *currentUsername, const char *followedUsername);
+void follow(const char *username);
 
-void unfollow(const char *currentUsername, const char *followedUsername);
+void unfollow(const char *username);
 
 void followers(const char *username);
 
 void following(const char *username);
 
-void friendRecomendation(const char *username);
+void friendRecommendation();
 
 #endif

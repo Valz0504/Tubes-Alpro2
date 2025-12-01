@@ -123,7 +123,15 @@ void LinkedListSocial_pushFront(LinkedListSocial *list, Social value)
     newNode->value = value;
     newNode->next = list->front;
     newNode->prev = NULL;
-    list->front->prev = newNode;
+
+    if (list->front == NULL) {
+        // List masih kosong
+        list->back = newNode;
+    }
+    else {
+        // List sudah ada isi
+        list->front->prev = newNode;
+    }
     list->front = newNode;
     list->length++;
 }
@@ -155,13 +163,12 @@ void LinkedListSocial_pushBack(LinkedListSocial *list, Social value)
     if (list->back == NULL) {
         // List masih kosong
         list->front = newNode;
-        list->back = newNode;
     }
     else {
         // List sudah ada isi
         list->back->next = newNode;
-        list->back = newNode;
     }
+    list->back = newNode;
     list->length++;
 }
 
@@ -262,11 +269,11 @@ int LinkedListSocial_findIndex(LinkedListSocial list, Social social)
 {
     LinkedListSocialNode *node = list.front;
     int i = 0;
-    while (i < list.length && node != NULL && strCompare(node->value.follower_id, social.follower_id) != 0 && strCompare(node->value.following_id, social.following_id) != 0) {
+    while (i < list.length && node != NULL && !(strCompare(node->value.follower_id, social.follower_id) == 0 && strCompare(node->value.following_id, social.following_id) == 0)) {
         node = node->next;
         i++;
     }
-    if (node != NULL && strCompare(node->value.follower_id, social.follower_id) != 0 && strCompare(node->value.following_id, social.following_id) != 0) {
+    if (node != NULL && strCompare(node->value.follower_id, social.follower_id) == 0 && strCompare(node->value.following_id, social.following_id) == 0) {
         return i;
     }
     else {

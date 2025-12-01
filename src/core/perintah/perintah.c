@@ -1,6 +1,7 @@
 #include "core/perintah/perintah.h"
 #include "core/subgrodit/subgrodit.h"
 #include "core/post/post.h"
+#include "core/social/social.h"
 
 Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "REGISTER")) return COMMAND_REGISTER;
@@ -25,6 +26,7 @@ Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "UNFOLLOW")) return COMMAND_UNFOLLOW;
     if (isWordEqual(perintah, "FOLLOWERS")) return COMMAND_FOLLOWERS;
     if (isWordEqual(perintah, "FOLLOWING")) return COMMAND_FOLLOWING;
+    if (isWordEqual(perintah, "FRIEND_RECOMMENDATION")) return COMMAND_FRIEND_RECOMMENDATION;
     if (isWordEqual(perintah, "SAVE")) return COMMAND_SAVE;
     if (isWordEqual(perintah, "LOAD")) return COMMAND_LOAD;
 
@@ -270,8 +272,6 @@ void inputCommand() {
                 fgets(commentContent, MAX_CONTENT_LENGTH, stdin);
                 commentOnPost(activeUserId, wordToString(postID), commentContent, commentID , &globalListPost);
 
-                // masuk ke prosedur delete comment
-
                 // debug
                 printf("Masuk ke delete comment!\n\n");
                 break;
@@ -308,10 +308,8 @@ void inputCommand() {
                 }
 
                 int commentID = parseInteger();
-
-                deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost);
-
                 // masuk ke prosedur delete comment
+                deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost);
 
                 // debug
                 printf("Masuk ke delete comment!\n\n");
@@ -335,11 +333,8 @@ void inputCommand() {
                     break;
                 }
 
-                upvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), globalListUser, globalListPost);
-
-
-                // int postID = parsePostID();
                 // masuk ke prosedur upvote post
+                upvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), globalListUser, globalListPost);                
 
                 // debug
                 printf("Masuk ke upvote post!\n\n");
@@ -363,9 +358,7 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
                 // masuk ke prosedur downvote post
-
                 downvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), globalListUser, globalListPost);
 
                 // debug
@@ -390,7 +383,6 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
                 // masuk ke prosedur undovote post
                 undovotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), globalListUser, globalListPost);
 
@@ -472,7 +464,6 @@ void inputCommand() {
                 int commentID = parseInteger();
 
                 // masuk ke prosedur downvote comment
-
                 downvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), globalListUser, globalListPost);
 
                 // debug
@@ -532,11 +523,9 @@ void inputCommand() {
                     break;
                 }
 
-                // Word name = currentWord;
-                // masuk ke prosedur follow
+                Word name = currentWord;
+                follow(wordToString(name));
 
-                // debug
-                printf("Masuk ke follow!\n\n");
                 break;
             }
         case COMMAND_UNFOLLOW:
@@ -551,12 +540,9 @@ void inputCommand() {
                     printf("Perintah tidak valid!\n\n");
                     break;
                 }
-
-                // Word name = currentWord;
-                // masuk ke prosedur unfollow
-
-                // debug
-                printf("Masuk ke unfollow!\n\n");
+                
+                Word name = currentWord;
+                unfollow(wordToString(name));
                 break;
             }
         case COMMAND_FOLLOWERS:
@@ -572,11 +558,14 @@ void inputCommand() {
                     break;
                 }
 
-                // Word name = currentWord;
-                // masuk ke prosedur followers
-
-                // debug
-                printf("Masuk ke followers!\n\n");
+                // Kalo belum login
+                // if (strIsEmpty(activeUserId)) {
+                //     printf("Anda belum login. Silakan login terlebih dahulu.\n");
+                //     break;
+                // }
+                
+                Word name = currentWord;
+                followers(wordToString(name));
                 break;
             }
         case COMMAND_FOLLOWING:
@@ -592,11 +581,17 @@ void inputCommand() {
                     break;
                 }
 
-                // Word name = currentWord;
-                // masuk ke prosedur following
-
-                // debug
-                printf("Masuk ke following!\n\n");
+                Word name = currentWord;
+                following(wordToString(name));
+                break;
+            }
+        case COMMAND_FRIEND_RECOMMENDATION:
+            {
+                if (currentChar == MARK) {
+                    friendRecommendation();
+                } else {
+                    printf("Perintah tidak valid!\n\n");
+                }
                 break;
             }
         case COMMAND_SAVE:
