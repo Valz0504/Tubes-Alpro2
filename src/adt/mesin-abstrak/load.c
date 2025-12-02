@@ -76,11 +76,6 @@ void loadPost(const char *folder) {
                     if (isUserID())
                     {
                         authorID = parseUserID();
-                        User* authorUser = LinkedListUser_findPointerById(globalListUser, wordToString(currentWord));
-                        if (authorUser != NULL){
-                            LinkedListStr_pushBack(&(authorUser->post), post.post_id);
-                        }
-
                         increasingUserID = (increasingUserID > authorID ? increasingUserID : authorID);
                         sprintf(post.author_id, "%s", wordToString(currentWord));
                     }
@@ -304,10 +299,6 @@ void loadUser(const char *folder) {
                 {
                     DateTime createdAt = parseCreatedAt();
                     user.created_at = createdAt;
-                    user.post = LinkedListStr_create();
-                    user.comment_count = 0;
-                    user.follower_count = 0;
-                    user.following_count = 0;
                     
                     // debug
                     printf("Date: %d/%d/%d\n", user.created_at.day, user.created_at.month, user.created_at.year);
@@ -473,10 +464,6 @@ void loadComment(const char *folder) {
                     if (isUserID())
                     {
                         authorID = parseUserID();
-                        User* authorUser = LinkedListUser_findPointerById(globalListUser, wordToString(currentWord));
-                        if (authorUser != NULL){
-                            authorUser->comment_count++;
-                        }
                         increasingUserID = (increasingUserID > authorID ? increasingUserID : authorID);
                         sprintf(comment.author_id, "%s", wordToString(currentWord));
                     }

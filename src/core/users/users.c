@@ -57,11 +57,8 @@ void registerUser(LinkedListUser* listUser) {
         char *userId = changeIntUserToString(increasingUserID+1);
         increasingUserID++;
         DateTime current = getCurrentDateTime();
-        LinkedListStr post = LinkedListStr_create();
-        LinkedListStr follower = LinkedListStr_create();
-        LinkedListStr following = LinkedListStr_create();
         
-        user = createUser(userId, usernameStr, passwordStr, 0, current, post, 0, 0, 0);
+        user = createUser(userId, usernameStr, passwordStr, 0, current);
         LinkedListUser_pushBack(listUser, user);
         Trie_insert(&globalUsernameDictionary, user.username);
         printf("User berhasil didaftarkan\n");

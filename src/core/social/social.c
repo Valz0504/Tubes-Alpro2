@@ -32,8 +32,6 @@ void follow(const char *username)
     }
     else {
         GraphSocial_addEdge(&globalGraphSocial, social);
-        followerUser->following_count++;
-        followedUser->follower_count++;
         printf("Anda berhasil mengikuti %s.\n\n", username);
     }
 }
@@ -65,8 +63,6 @@ void unfollow(const char *username)
     }
     else {
         GraphSocial_removeEdge(&globalGraphSocial, social);
-        followerUser->following_count--;
-        followedUser->follower_count--;
         printf("Anda berhasil berhenti mengikuti %s.\n\n", username);
     }
 }
