@@ -301,7 +301,7 @@ void inputCommand() {
                             commentContent, commentID, &globalListPost);
 
                 printf("Masuk ke comment!\n\n");
-                currentChar = ";";
+                currentChar = ';';
                 break;
             }
 
@@ -705,10 +705,8 @@ void inputCommand() {
         case COMMAND_SAVE:
             {
                 if (currentChar == MARK) {
-                    // masuk ke prosedur save
+                    initSave();
 
-                    // debug
-                    printf("Masuk ke dalam save!\n\n");
                 } else {
                     printf("Perintah tidak valid!\n\n");
                 } 
