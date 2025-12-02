@@ -266,20 +266,39 @@ void inputCommand() {
                     printf("Masukan comment id bukan sebuah integer!\n\n");
                     break;
                 }
-
+                
                 int commentID = parseInteger();
 
-                // masuk ke prosedur comment
+                int c;
+                while ((c = getchar()) != '\n' && c != EOF) {}
+
                 char commentContent[MAX_CONTENT_LENGTH];
                 printf("Masukkan komentar: ");
-                fgets(commentContent, MAX_CONTENT_LENGTH, stdin);
-                
-                commentOnPost(activeUserId, wordToString(postID), commentContent, commentID , &globalListPost);
+                if (fgets(commentContent, MAX_CONTENT_LENGTH, stdin) == NULL) {
+                    printf("Komentar gagal dibaca!\n\n");
+                    break;
+                }
 
-                // debug
-                printf("Masuk ke delete comment!\n\n");
+                size_t len = strLength(commentContent);
+
+                if (len > 0 && commentContent[len - 1] == '\n') {
+                    commentContent[len - 1] = '\0';
+                    len--;
+                }
+
+                while (len > 0 && commentContent[len - 1] == ';') {
+                    commentContent[len - 1] = '\0';
+                    len--;
+                }
+
+                commentOnPost(activeUserId, wordToString(postID),
+                            commentContent, commentID, &globalListPost);
+
+                printf("Masuk ke comment!\n\n");
+                currentChar = ";";
                 break;
             }
+
         case COMMAND_DELETE_COMMENT:
             {
                 if (currentChar == MARK) {

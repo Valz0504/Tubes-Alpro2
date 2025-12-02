@@ -424,7 +424,7 @@ void loadComment(const char *folder) {
                     ADVWORD();
                     
                     int commentID = parseInteger();
-                    increasingCommentID = (increasingCommentID > commentID ? increasingCommentID : commentID);
+                    if (commentID >= increasingCommentID) increasingCommentID = commentID + 1;
                     comment.comment_id = commentID;
                     
                     // debug
@@ -534,16 +534,44 @@ void loadComment(const char *folder) {
 
                     // debug
                     printf("Downvotes: %d\n\n", comment.downvotes);
+                    Post* postPtr = LinkedListPost_findPointerById(globalListPost, comment.post_id);
 
-                    TreeComment treeComment = TreeComment_create(comment);
-                    if (comment.parent_comment_id == -1) 
-                    {
-                        LinkedListTreeComment_pushBack(&globalListTreeComment, treeComment);
+                    if (postPtr == NULL) {
+                        printf("[WARN] Post %s tidak ditemukan untuk comment %d\n",
+                            comment.post_id,
+                            comment.comment_id);
+                        continue;
                     }
-                    else 
+
+                    TreeComment *treeComment = malloc(sizeof(TreeComment));
+                    *treeComment = TreeComment_create(comment);
+
+                    if (comment.parent_comment_id == -1)
                     {
-                        TreeComment *parentTreeComment = LinkedListTreeComment_findTreeById(globalListTreeComment, comment.parent_comment_id);
-                        TreeComment_addChildTree(parentTreeComment, treeComment);
+                        if (postPtr->comments.children == NULL)
+                        {
+                            postPtr->comments.children = malloc(sizeof(LinkedListTreeComment));
+                            *postPtr->comments.children = LinkedListTreeComment_create();
+                        }
+
+                        LinkedListTreeComment_pushBack(postPtr->comments.children, *treeComment);
+                    }
+                    else
+                    {
+                        TreeComment *parent =
+                            TreeComment_findTreeById(&postPtr->comments, comment.parent_comment_id);
+
+                        if (parent == NULL)
+                        {
+                            printf("[WARN] Parent comment %d untuk post %s tidak ditemukan. Comment di-skip.\n",
+                                comment.parent_comment_id,
+                                comment.post_id);
+
+                            free(treeComment);
+                            continue;
+                        }
+
+                        TreeComment_addChildTree(parent, *treeComment);
                     }
 
                     state = COMMENT_EXPECT_COMMENT_ID;
