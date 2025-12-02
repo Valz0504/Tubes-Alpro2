@@ -50,6 +50,7 @@ void runCreateSubgrodit(Word wName) {
 
     Subgrodit newSg = createSubgrodit(idString, nameString);
     LinkedListSubgrodit_pushBack(&globalListSubgroddit, newSg);
+    Trie_insert(&globalSubgrodditNameDictionary, newSg.nama);
 
     printf("Subgroddit %s berhasil dibuat!\n", nameString);
     free(nameString);

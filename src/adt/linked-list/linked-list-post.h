@@ -140,4 +140,11 @@ int LinkedListPost_findIndexById(LinkedListPost list, const char *id);
  */
 Post *LinkedListPost_findPointerById(LinkedListPost list, const char *id);
 
+/**
+ * Get the pointer to post with the title from the list
+ *
+ * @return the pointer to post with the title or NULL if not found
+ */
+Post *LinkedListPost_findPointerByTitle(LinkedListPost list, const char *title);
+
 #endif

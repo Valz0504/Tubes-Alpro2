@@ -317,3 +317,19 @@ Post *LinkedListPost_findPointerById(LinkedListPost list, const char *id)
         return NULL;
     }
 }
+
+Post *LinkedListPost_findPointerByTitle(LinkedListPost list, const char *title)
+{
+    LinkedListPostNode *node = list.front;
+    int i = 0;
+    while (i < list.length && node != NULL && strCompare(node->value.title, title) != 0) {
+        node = node->next;
+        i++;
+    }
+    if (node != NULL && strCompare(node->value.title, title) == 0) {
+        return &node->value;
+    }
+    else {
+        return NULL;
+    }
+}

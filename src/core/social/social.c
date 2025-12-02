@@ -77,7 +77,7 @@ void followers(const char *username)
 
     const char *userId = user->user_id;
     LinkedListStr *followerList = GraphSocial_getFollowers(globalGraphSocial, userId);
-    if (followerList == NULL) {
+    if (followerList == NULL || LinkedListStr_isEmpty(*followerList)) {
         printf("%s tidak memiliki pengikut.\n\n", username);
         return;
     }
@@ -108,7 +108,7 @@ void following(const char *username)
 
     const char *userId = user->user_id;
     LinkedListStr *followingList = GraphSocial_getFollowings(globalGraphSocial, userId);
-    if (followingList == NULL) {
+    if (followingList == NULL && LinkedListStr_isEmpty(*followingList)) {
         printf("%s tidak mengikuti siapa pun.\n\n", username);
         return;
     }
@@ -128,9 +128,6 @@ void following(const char *username)
     }
     printf("\n");
 }
-
-// TEST:
-// LOAD; config1; LOGIN; kebinganteng; pass_kb_123; FRIEND_RECOMMENDATION;
 
 void friendRecommendation()
 {
@@ -152,7 +149,7 @@ void friendRecommendation()
     while (!LinkedListStr_isEmpty(queue)) {
         char *friendID = LinkedListStr_front(queue);
         int depth = LinkedListInt_front(depthQueue);
-        
+
         if (depth > MAX_FRIEND_DEPTH) { // Sudah terlalu jauh
             LinkedListStr_popFront(&queue);
             LinkedListInt_popFront(&depthQueue);

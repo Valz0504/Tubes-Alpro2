@@ -9,6 +9,9 @@ LinkedListSubgroddit globalListSubgroddit;
 LinkedListVoting globalListVoting;
 LinkedListSocial globalListSocial;
 GraphSocial globalGraphSocial;
+Trie globalUsernameDictionary;
+Trie globalPostTitleDictionary;
+Trie globalSubgrodditNameDictionary;
 
 int increasingUserID = -1;
 int increasingPostID = -1;
@@ -212,6 +215,7 @@ void loadPost(const char *folder) {
                     post.comments = TreeComment_create(createComment(-1, post.post_id, post.author_id, -1, "ROOT"));
 
                     LinkedListPost_pushBack(&globalListPost, post);
+                    Trie_insert(&globalPostTitleDictionary, post.title);
     
                     state = POST_EXPECT_POST_ID;
                     break;
@@ -301,6 +305,7 @@ void loadUser(const char *folder) {
                     printf("Time: %d:%d:%d\n\n", user.created_at.hour, user.created_at.minute, user.created_at.second);
 
                     LinkedListUser_pushBack(&globalListUser, user);
+                    Trie_insert(&globalUsernameDictionary, user.username);
 
                     state = USER_EXPECT_USER_ID;
                     break;
@@ -625,6 +630,7 @@ void loadSubgroddit(const char *folder) {
                     printf("Name: %s\n\n", subgroddit.nama);
 
                     LinkedListSubgrodit_pushBack(&globalListSubgroddit, subgroddit);
+                    Trie_insert(&globalSubgrodditNameDictionary, subgroddit.nama);
     
                     state = SUBGRODDIT_EXPECT_SUBGRODDIT_ID;
                     break;

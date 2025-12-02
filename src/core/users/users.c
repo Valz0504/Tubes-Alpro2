@@ -60,6 +60,7 @@ void registerUser(LinkedListUser* listUser) {
         
         user = createUser(userId, usernameStr, passwordStr, 0, current);
         LinkedListUser_pushBack(listUser, user);
+        Trie_insert(&globalUsernameDictionary, user.username);
         printf("User berhasil didaftarkan\n");
     } else {
         printf("Registrasi gagal\n");
