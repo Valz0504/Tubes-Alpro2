@@ -4,13 +4,17 @@
 #include "utils/string/string.h"
 #include <stdio.h>
 
+#ifndef MAX_CONTENT_LENGTH
+#define MAX_CONTENT_LENGTH 1024
+#endif
+
 typedef struct
 {
     int comment_id;
     char post_id[MAX_ID + 1];
     char author_id[MAX_ID + 1];
     int parent_comment_id;
-    char content[MAX_ID + 1];
+    char content[MAX_CONTENT_LENGTH + 1];
     int upvotes;
     int downvotes;
 } Comment;

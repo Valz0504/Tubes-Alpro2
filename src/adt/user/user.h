@@ -12,7 +12,7 @@
 typedef struct User {
     char user_id[MAX_ID + 1];
     char username[MAX_LENGTH + 1];
-    char password[MAX_PASSWORD + 1];
+    char password[MAX_LENGTH + 1]; // Dibuat besarnya MAX_LENGTH untuk menyimpan hashing
     int karma;
     DateTime created_at;
 } User;

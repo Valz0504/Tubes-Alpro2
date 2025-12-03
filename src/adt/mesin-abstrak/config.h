@@ -2,6 +2,7 @@
 #define CONFIG_H
 
 #include "adt/mesin-abstrak/mesinkata.h"
+#include "utils/encrypt/encrypt616.h"
 #include "adt/linked-list/linked-list-user.h"
 #include "adt/linked-list/linked-list-post.h"
 #include "adt/linked-list/linked-list-subgrodit.h"
@@ -27,6 +28,9 @@ extern int increasingPostID;
 extern int increasingSubgrodditID;
 extern int increasingCommentID;
 extern char activeUserId[MAX_ID];
+
+extern boolean hashingEnabled;
+extern boolean encryptionEnabled;
 
 /* State masing-masing CSV agar memudahkan melacak sedang membaca apa */
 
@@ -76,6 +80,11 @@ typedef enum {
     SOCIAL_EXPECT_FOLLOWING_ID
 } Social_CSV_State;
 
+typedef enum {
+    SECURITY_EXPECT_NAME = 0,
+    SECURITY_EXPECT_HASHING_ENABLED
+} Security_CSV_State;
+
 void loadPost(const char *folder);
 
 void loadUser(const char *folder);
@@ -87,6 +96,8 @@ void loadComment(const char *folder);
 void loadSubgroddit(const char *folder);
 
 void loadSocial(const char *folder);
+
+void loadSecurity(const char *folder);
 
 void initLoad();
 
@@ -104,6 +115,8 @@ void saveSubgroddit(const char *folder);
 
 void saveSocial(const char *folder);
 
+void hashAllPassword();
+
 void initSave();
 
 void buildDataPath(char *dest, const char *folder, const char *filename);
@@ -119,6 +132,10 @@ boolean isSubgrodditID();
 boolean isTargetPost();
 
 boolean isUpVote();
+
+boolean isSecurityHashing();
+
+boolean isSecurityEncryption();
 
 int parseUserID();
 

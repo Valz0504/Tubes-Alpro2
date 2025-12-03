@@ -1,5 +1,6 @@
 // #include "config.h"
 #include "adt/mesin-abstrak/config.h"
+#include "utils/encrypt/encrypt616.h"
 
 boolean isUserID() {
     if (currentWord.Length < 4) return false;
@@ -40,6 +41,15 @@ boolean isTargetPost() {
 boolean isUpVote() {
     return (isWordEqual(currentWord, "UPVOTE"));
 }
+
+boolean isSecurityHashing() {
+    return (isWordEqual(currentWord, "HASHING"));
+}
+
+boolean isSecurityEncryption() {
+    return (isWordEqual(currentWord, "ENCRYPTED"));
+}
+
 
 int parseUserID() {
     int result = 0;
@@ -101,7 +111,7 @@ DateTime parseCreatedAt() {
         CREATED_AT_EXPECT_MINUTE,
         CREATED_AT_EXPECT_SECOND
     } Create_At_State;
-    
+
     DateTime result;
     Create_At_State state = CREATED_AT_EXPECT_YEAR;
     int temp = 0;

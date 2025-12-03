@@ -7,7 +7,9 @@
 #include <stdio.h>
 #include "adt/mesin-abstrak/mesinkata.h"
 
+#ifndef MAX_CONTENT_LENGTH
 #define MAX_CONTENT_LENGTH 1024
+#endif
 
 typedef struct
 {
@@ -15,7 +17,7 @@ typedef struct
     char subgrodit_id[MAX_ID+1];
     char author_id[MAX_ID+1];
     char title[MAX_LENGTH+1];
-    char content[MAX_CONTENT_LENGTH];
+    char content[MAX_CONTENT_LENGTH+1];
     DateTime created_at;
     int upvotes;
     int downvotes;

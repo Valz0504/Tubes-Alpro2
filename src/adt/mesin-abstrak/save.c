@@ -5,6 +5,8 @@
 #include <sys/stat.h>
 #include "adt/mesin-abstrak/config.h"
 #include "utils/string/string.h"
+#include "utils/hash/sha256.h"
+#include "utils/encrypt/encrypt616.h"
 
 void saveCommentRecursive(FILE *file, TreeComment *tree) {
     if (tree == NULL) return;
@@ -12,15 +14,43 @@ void saveCommentRecursive(FILE *file, TreeComment *tree) {
     Comment c = tree->comment;
     
     if (c.comment_id != -1) {
-        fprintf(file, "%d,%s,%s,%d,\"%s\",%d,%d\n",
-            c.comment_id,
-            c.post_id,
-            c.author_id,
-            c.parent_comment_id,
-            c.content,
-            c.upvotes,
-            c.downvotes
-        );
+        if (encryptionEnabled) {
+            Word encrypted[7];
+            snprintf(encrypted[0].TabWord, MAX_ID, "%d", c.comment_id);
+            encrypted[0].Length = strLength(encrypted[0].TabWord);
+            strNCopy(encrypted[1].TabWord, c.post_id, MAX_ID);
+            encrypted[1].Length = strLength(c.post_id);
+            strNCopy(encrypted[2].TabWord, c.author_id, MAX_ID);
+            encrypted[2].Length = strLength(c.author_id);
+            snprintf(encrypted[3].TabWord, MAX_ID, "%d", c.parent_comment_id);
+            encrypted[3].Length = strLength(encrypted[3].TabWord);
+            strNCopy(encrypted[4].TabWord, c.content, MAX_WORD);
+            encrypted[4].Length = strLength(c.content);
+            snprintf(encrypted[5].TabWord, MAX_WORD, "%d", c.upvotes);
+            encrypted[5].Length = strLength(encrypted[5].TabWord);
+            snprintf(encrypted[6].TabWord, MAX_WORD, "%d", c.downvotes);
+            encrypted[6].Length = strLength(encrypted[6].TabWord);
+            fprintf(file, "%s,%s,%s,%s,\"%s\",%s,%s\n",
+                wordToString(encryptWord(encrypted[0])),
+                wordToString(encryptWord(encrypted[1])),
+                wordToString(encryptWord(encrypted[2])),
+                wordToString(encryptWord(encrypted[3])),
+                wordToString(encryptWord(encrypted[4])),
+                wordToString(encryptWord(encrypted[5])),
+                wordToString(encryptWord(encrypted[6]))
+            );
+        }
+        else {
+            fprintf(file, "%d,%s,%s,%d,\"%s\",%d,%d\n",
+                c.comment_id,
+                c.post_id,
+                c.author_id,
+                c.parent_comment_id,
+                c.content,
+                c.upvotes,
+                c.downvotes
+            );
+        }
     }
     
     if (tree->children != NULL) {
@@ -42,27 +72,74 @@ void savePost(const char *folder) {
         return;
     }
     
-    fprintf(file, "post_id,subgroddit_id,author_id,title,content,created_at,upvotes,downvotes\n");
+    if (encryptionEnabled) {
+        fprintf(file, "ENCRYPTED\n");
+        Word encrypted;
+        strNCopy(encrypted.TabWord, "post_id,subgroddit_id,author_id,title,content,created_at,upvotes,downvotes", MAX_WORD);
+        encrypted.Length = strLength("post_id,subgroddit_id,author_id,title,content,created_at,upvotes,downvotes");
+        fprintf(file, "%s\n", wordToString(encryptWord(encrypted)));
+    }
+    else {
+        fprintf(file, "post_id,subgroddit_id,author_id,title,content,created_at,upvotes,downvotes\n");
+    }
     
     LinkedListPostNode *node = globalListPost.front;
     while (node != NULL) {
         Post p = node->value;
         
-        fprintf(file, "%s,%s,%s,%s,%s,%04d-%02d-%02d %02d:%02d:%02d,%d,%d\n",
-            p.post_id,
-            p.subgrodit_id,
-            p.author_id,
-            p.title,
-            p.content,
-            p.created_at.year,
-            p.created_at.month,
-            p.created_at.day,
-            p.created_at.hour,
-            p.created_at.minute,
-            p.created_at.second,
-            p.upvotes,
-            p.downvotes
-        );
+        if (encryptionEnabled) {
+            Word encrypted[8];
+            strNCopy(encrypted[0].TabWord, p.post_id, MAX_ID);
+            encrypted[0].Length = strLength(p.post_id);
+            strNCopy(encrypted[1].TabWord, p.subgrodit_id, MAX_ID);
+            encrypted[1].Length = strLength(p.subgrodit_id);
+            strNCopy(encrypted[2].TabWord, p.author_id, MAX_ID);
+            encrypted[2].Length = strLength(p.author_id);
+            strNCopy(encrypted[3].TabWord, p.title, MAX_LENGTH);
+            encrypted[3].Length = strLength(p.title);
+            strNCopy(encrypted[4].TabWord, p.content, MAX_CONTENT_LENGTH);
+            encrypted[4].Length = strLength(p.content);
+            snprintf(encrypted[5].TabWord, MAX_WORD, "%04d-%02d-%02d %02d:%02d:%02d",
+                p.created_at.year,
+                p.created_at.month,
+                p.created_at.day,
+                p.created_at.hour,
+                p.created_at.minute,
+                p.created_at.second
+            );
+            encrypted[5].Length = strLength(encrypted[5].TabWord);
+            snprintf(encrypted[6].TabWord, MAX_WORD, "%d", p.upvotes);
+            encrypted[6].Length = strLength(encrypted[6].TabWord);
+            snprintf(encrypted[7].TabWord, MAX_WORD, "%d", p.downvotes);
+            encrypted[7].Length = strLength(encrypted[7].TabWord);
+            fprintf(file, "%s,%s,%s,%s,%s,%s,%s,%s\n",
+                wordToString(encryptWord(encrypted[0])),
+                wordToString(encryptWord(encrypted[1])),
+                wordToString(encryptWord(encrypted[2])),
+                wordToString(encryptWord(encrypted[3])),
+                wordToString(encryptWord(encrypted[4])),
+                wordToString(encryptWord(encrypted[5])),
+                wordToString(encryptWord(encrypted[6])),
+                wordToString(encryptWord(encrypted[7]))
+            );
+        }
+        else {
+            fprintf(file, "%s,%s,%s,%s,%s,%04d-%02d-%02d %02d:%02d:%02d,%d,%d\n",
+                p.post_id,
+                p.subgrodit_id,
+                p.author_id,
+                p.title,
+                p.content,
+                p.created_at.year,
+                p.created_at.month,
+                p.created_at.day,
+                p.created_at.hour,
+                p.created_at.minute,
+                p.created_at.second,
+                p.upvotes,
+                p.downvotes
+            );
+        }
         
         node = node->next;
     }
@@ -80,25 +157,63 @@ void saveUser(const char *folder) {
         return;
     }
     
-    fprintf(file, "user_id,username,password,karma,created_at\n");
+    if (encryptionEnabled) {
+        fprintf(file, "ENCRYPTED\n");
+        Word encrypted;
+        strNCopy(encrypted.TabWord, "user_id,username,password,karma,created_at", MAX_WORD);
+        encrypted.Length = strLength("user_id,username,password,karma,created_at");
+        fprintf(file, "%s\n", wordToString(encryptWord(encrypted)));
+    }
+    else {
+        fprintf(file, "user_id,username,password,karma,created_at\n");
+    }
     
     LinkedListUserNode *node = globalListUser.front;
     while (node != NULL) {
         User u = node->value;
         
-        fprintf(file, "%s,%s,%s,%d,%04d-%02d-%02d %02d:%02d:%02d\n",
-            u.user_id,
-            u.username,
-            u.password,
-            u.karma,
-            u.created_at.year,
-            u.created_at.month,
-            u.created_at.day,
-            u.created_at.hour,
-            u.created_at.minute,
-            u.created_at.second
-        );
-        
+        if (encryptionEnabled) {
+            Word encrypted[5];
+            strNCopy(encrypted[0].TabWord, u.user_id, MAX_ID);
+            encrypted[0].Length = strLength(u.user_id);
+            strNCopy(encrypted[1].TabWord, u.username, MAX_LENGTH);
+            encrypted[1].Length = strLength(u.username);
+            strNCopy(encrypted[2].TabWord, u.password, MAX_LENGTH);
+            encrypted[2].Length = strLength(u.password);
+            snprintf(encrypted[3].TabWord, MAX_WORD, "%d", u.karma);
+            encrypted[3].Length = strLength(encrypted[3].TabWord);
+            snprintf(encrypted[4].TabWord, MAX_WORD, "%04d-%02d-%02d %02d:%02d:%02d",
+                u.created_at.year,
+                u.created_at.month,
+                u.created_at.day,
+                u.created_at.hour,
+                u.created_at.minute,
+                u.created_at.second
+            );
+            encrypted[4].Length = strLength(encrypted[4].TabWord);
+            fprintf(file, "%s,%s,%s,%s,%s\n",
+                wordToString(encryptWord(encrypted[0])),
+                wordToString(encryptWord(encrypted[1])),
+                wordToString(encryptWord(encrypted[2])),
+                wordToString(encryptWord(encrypted[3])),
+                wordToString(encryptWord(encrypted[4]))
+            );
+        }
+        else {
+            fprintf(file, "%s,%s,%s,%d,%04d-%02d-%02d %02d:%02d:%02d\n",
+                u.user_id,
+                u.username,
+                u.password,
+                u.karma,
+                u.created_at.year,
+                u.created_at.month,
+                u.created_at.day,
+                u.created_at.hour,
+                u.created_at.minute,
+                u.created_at.second
+            );
+        }
+            
         node = node->next;
     }
     
@@ -115,26 +230,73 @@ void saveVoting(const char *folder) {
         return;
     }
     
-    fprintf(file, "user_id,target_type,target_id,vote_type\n");
+    if (encryptionEnabled) {
+        fprintf(file, "ENCRYPTED\n");
+        Word encrypted;
+        strNCopy(encrypted.TabWord, "user_id,target_type,target_id,vote_type", MAX_WORD);
+        encrypted.Length = strLength("user_id,target_type,target_id,vote_type");
+        fprintf(file, "%s\n", wordToString(encryptWord(encrypted)));
+    }
+    else {
+        fprintf(file, "user_id,target_type,target_id,vote_type\n");
+    }
     
     LinkedListVotingNode *node = globalListVoting.front;
     while (node != NULL) {
         Voting v = node->value;
         
         if (strcmp(v.target_type, "POST") == 0) {
-            fprintf(file, "%s,%s,%s,%s\n",
-                v.user_id,
-                v.target_type,
-                v.target_id.post_id,
-                v.vote_type
-            );
+            if (encryptionEnabled) {
+                Word encrypted[4];
+                strNCopy(encrypted[0].TabWord, v.user_id, MAX_ID);
+                encrypted[0].Length = strLength(v.user_id);
+                strNCopy(encrypted[1].TabWord, v.target_type, MAX_LENGTH);
+                encrypted[1].Length = strLength(v.target_type);
+                strNCopy(encrypted[2].TabWord, v.target_id.post_id, MAX_ID);
+                encrypted[2].Length = strLength(v.target_id.post_id);
+                strNCopy(encrypted[3].TabWord, v.vote_type, MAX_LENGTH);
+                encrypted[3].Length = strLength(v.vote_type);
+                fprintf(file, "%s,%s,%s,%s\n",
+                    wordToString(encryptWord(encrypted[0])),
+                    wordToString(encryptWord(encrypted[1])),
+                    wordToString(encryptWord(encrypted[2])),
+                    wordToString(encryptWord(encrypted[3]))
+                );
+            }
+            else {
+                fprintf(file, "%s,%s,%s,%s\n",
+                    v.user_id,
+                    v.target_type,
+                    v.target_id.post_id,
+                    v.vote_type
+                );
+            }
         } else {
-            fprintf(file, "%s,%s,%d,%s\n",
-                v.user_id,
-                v.target_type,
-                v.target_id.comment_id,
-                v.vote_type
-            );
+            if (encryptionEnabled) {
+                Word encrypted[4];
+                strNCopy(encrypted[0].TabWord, v.user_id, MAX_ID);
+                encrypted[0].Length = strLength(v.user_id);
+                strNCopy(encrypted[1].TabWord, v.target_type, MAX_LENGTH);
+                encrypted[1].Length = strLength(v.target_type);
+                snprintf(encrypted[2].TabWord, MAX_WORD, "%d", v.target_id.comment_id);
+                encrypted[2].Length = strLength(encrypted[2].TabWord);
+                strNCopy(encrypted[3].TabWord, v.vote_type, MAX_LENGTH);
+                encrypted[3].Length = strLength(v.vote_type);
+                fprintf(file, "%s,%s,%s,%s\n",
+                    wordToString(encryptWord(encrypted[0])),
+                    wordToString(encryptWord(encrypted[1])),
+                    wordToString(encryptWord(encrypted[2])),
+                    wordToString(encryptWord(encrypted[3]))
+                );
+            }
+            else {
+                fprintf(file, "%s,%s,%d,%s\n",
+                    v.user_id,
+                    v.target_type,
+                    v.target_id.comment_id,
+                    v.vote_type
+                );
+            }
         }
         
         node = node->next;
@@ -153,7 +315,16 @@ void saveComment(const char *folder) {
         return;
     }
     
-    fprintf(file, "comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes\n");
+    if (encryptionEnabled) {
+        fprintf(file, "ENCRYPTED\n");
+        Word encrypted;
+        strNCopy(encrypted.TabWord, "comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes", MAX_WORD);
+        encrypted.Length = strLength("comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes");
+        fprintf(file, "%s\n", wordToString(encryptWord(encrypted)));
+    }
+    else {
+        fprintf(file, "comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes\n");
+    }
     
     LinkedListPostNode *postNode = globalListPost.front;
     while (postNode != NULL) {
@@ -174,16 +345,38 @@ void saveSubgroddit(const char *folder) {
         return;
     }
     
-    fprintf(file, "subgroddit_id,name\n");
+    if (encryptionEnabled) {
+        fprintf(file, "ENCRYPTED\n");
+        Word encrypted;
+        strNCopy(encrypted.TabWord, "subgroddit_id,name", MAX_WORD);
+        encrypted.Length = strLength("subgroddit_id,name");
+        fprintf(file, "%s\n", wordToString(encryptWord(encrypted)));
+    }
+    else {
+        fprintf(file, "subgroddit_id,name\n");
+    }
     
     LinkedListSubgrodditNode *node = globalListSubgroddit.front;
     while (node != NULL) {
         Subgrodit s = node->value;
         
-        fprintf(file, "%s,%s\n",
-            s.subgrodit_id,
-            s.nama
-        );
+        if (encryptionEnabled) {
+            Word encrypted[2];
+            strNCopy(encrypted[0].TabWord, s.subgrodit_id, MAX_ID);
+            encrypted[0].Length = strLength(s.subgrodit_id);
+            strNCopy(encrypted[1].TabWord, s.nama, MAX_LENGTH);
+            encrypted[1].Length = strLength(s.nama);
+            fprintf(file, "%s,%s\n",
+                wordToString(encryptWord(encrypted[0])),
+                wordToString(encryptWord(encrypted[1]))
+            );
+        }
+        else {
+            fprintf(file, "%s,%s\n",
+                s.subgrodit_id,
+                s.nama
+            );
+        }
         
         node = node->next;
     }
@@ -201,21 +394,82 @@ void saveSocial(const char *folder) {
         return;
     }
     
-    fprintf(file, "user_id,following_id\n");
+    if (encryptionEnabled) {
+        fprintf(file, "ENCRYPTED\n");
+        Word encrypted;
+        strNCopy(encrypted.TabWord, "user_id,following_id", MAX_WORD);
+        encrypted.Length = strLength("user_id,following_id");
+        fprintf(file, "%s\n", wordToString(encryptWord(encrypted)));
+    }
+    else {
+        fprintf(file, "user_id,following_id\n");
+    }
     
     LinkedListSocialNode *node = globalGraphSocial.socialList.front;
     while (node != NULL) {
         Social s = node->value;
         
-        fprintf(file, "%s,%s\n",
-            s.follower_id,
-            s.following_id
-        );
+        if (encryptionEnabled) {
+            Word encrypted[2];
+            strNCopy(encrypted[0].TabWord, s.follower_id, MAX_ID);
+            encrypted[0].Length = strLength(s.follower_id);
+            strNCopy(encrypted[1].TabWord, s.following_id, MAX_ID);
+            encrypted[1].Length = strLength(s.following_id);
+            fprintf(file, "%s,%s\n",
+                wordToString(encryptWord(encrypted[0])),
+                wordToString(encryptWord(encrypted[1]))
+            );
+        }
+        else {
+            fprintf(file, "%s,%s\n",
+                s.follower_id,
+                s.following_id
+            );
+        }
         
         node = node->next;
     }
     
     fclose(file);
+}
+
+void saveSecurity(const char* folder) {
+    char path[256];
+    buildDataPath(path, folder, "security.csv");
+    
+    FILE *file = fopen(path, "w");
+    if (file == NULL) {
+        printf("Gagal membuka file %s untuk ditulis.\n", path);
+        return;
+    }
+    
+    if (encryptionEnabled) {
+        fprintf(file, "ENCRYPTED\n");
+        Word encrypted[3];
+        strNCopy(encrypted[0].TabWord, "name,enabled", MAX_WORD);
+        encrypted[0].Length = strLength("HASHING");
+        fprintf(file, "%s\n", wordToString(encryptWord(encrypted[0])));
+        strNCopy(encrypted[1].TabWord, "HASHING", MAX_WORD);
+        encrypted[1].Length = strLength("HASHING");
+        snprintf(encrypted[2].TabWord, 4, "%d", hashingEnabled);
+        encrypted[2].Length = 1;
+        fprintf(file, "%s,%s\n",
+            wordToString(encryptWord(encrypted[1])),
+            wordToString(encryptWord(encrypted[2]))
+        );
+    }
+    else {
+        fprintf(file, "name,enabled\n");
+        fprintf(file, "HASHING,%d\n", hashingEnabled);
+    }
+    
+    fclose(file);
+}
+
+void hashAllPassword() {
+    for (LinkedListUserNode* node = globalListUser.front; node != NULL; node = node->next) {
+        strNCopy(node->value.password, calculateHash(node->value.password).hex, MAX_LENGTH);
+    }
 }
 
 void initSave() 
@@ -262,11 +516,51 @@ void initSave()
             return;
         }
     }
+
+    if (hashingEnabled) {
+        printf("Hashing sudah diaktifkan.");
+    }
+    else {
+        printf("Aktifkan hashing password? (Y/N): ");
+
+        STARTWORD(NULL);
+
+        if (currentChar != MARK) {
+            printf("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
+            return;
+        }
+
+        if (strICompare(wordToString(currentWord), "Y") == 0) {
+            printf("Hashing password diaktifkan.\n");
+            hashAllPassword();
+            hashingEnabled = true;
+        }
+        else {
+            printf("Hashing password tidak diaktifkan.\n");
+        }
+    }
+
+    printf("Apakah Anda ingin mengaktifkan enkripsi file? (Y/N): ");
+    STARTWORD(NULL);
+    if (currentChar != MARK) {
+        printf("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
+        return;
+    }
+
+    if (strICompare(wordToString(currentWord), "Y") == 0) {
+        printf("Enkripsi file diaktifkan.\n");
+        encryptionEnabled = true;
+    }
+    else {
+        printf("Enkripsi file tidak diaktifkan.\n");
+        encryptionEnabled = false;
+    }
     
     printf("Anda akan melakukan penyimpanan di %s.\n\n", folderName);
     printf("Mohon tunggu...\n");
     printf("1...\n2...\n3...\n\n");
 
+    saveSecurity(folderName);
     saveUser(folderName);
     saveSubgroddit(folderName);
     savePost(folderName);

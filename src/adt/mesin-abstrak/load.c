@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "adt/mesin-abstrak/config.h"
 #include "utils/string/string.h"
+#include "utils/encrypt/encrypt616.h"
 
 LinkedListUser globalListUser;
 LinkedListTreeComment globalListTreeComment;
@@ -19,11 +20,15 @@ int increasingSubgrodditID = -1;
 int increasingCommentID = -1;
 char activeUserId[MAX_ID];
 
+boolean hashingEnabled = false;
+boolean encryptionEnabled = false;
+
 void loadPost(const char *folder) {
     Post_CSV_State state = POST_EXPECT_POST_ID;
     char path[256];
     buildDataPath(path, folder, "post.csv");
     STARTWORD(path);
+    if (EOP) return;
     while (currentChar != NEWLINE) ADV();
     ADV();
 
@@ -35,7 +40,9 @@ void loadPost(const char *folder) {
             case POST_EXPECT_POST_ID:
                 {
                     ADVWORD();
-    
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
                     int postID;
                     if (isPostID()) 
                     {
@@ -53,7 +60,9 @@ void loadPost(const char *folder) {
             case POST_EXPECT_SUBGRODDIT_ID:
                 {
                     ADVWORD();
-    
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
                     int subgrodditID;
                     if (isSubgrodditID())
                     {
@@ -71,6 +80,9 @@ void loadPost(const char *folder) {
             case POST_EXPECT_AUTHOR_ID:
                 {
                     ADVWORD();
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
     
                     int authorID;
                     if (isUserID())
@@ -118,6 +130,9 @@ void loadPost(const char *folder) {
                         ADV();
                     }
     
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
                     Word title;
                     title.Length = currentWord.Length;
                     for (int i = 0; i < currentWord.Length; i++) {
@@ -162,6 +177,9 @@ void loadPost(const char *folder) {
                         }
                         ADV();
                     }
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
                     Word content;
                     content.Length = currentWord.Length;
                     for (int i = 0; i < currentWord.Length; i++) {
@@ -178,6 +196,9 @@ void loadPost(const char *folder) {
             case POST_EXPECT_CREATED_AT:
                 {
                     ADVWORD();
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
     
                     DateTime createdAt = parseCreatedAt();
                     post.created_at = createdAt;
@@ -192,6 +213,9 @@ void loadPost(const char *folder) {
             case POST_EXPECT_UPVOTES:
                 {
                     ADVWORD();
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
     
                     int upVotes = parseInteger();
                     post.upvotes = upVotes;
@@ -205,6 +229,9 @@ void loadPost(const char *folder) {
             case POST_EXPECT_DOWNVOTES:
                 {
                     ADVWORD();
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
     
                     int downVotes = parseInteger();
                     post.downvotes = downVotes;
@@ -215,6 +242,7 @@ void loadPost(const char *folder) {
                     post.comments = TreeComment_create(createComment(-1, post.post_id, post.author_id, -1, "ROOT"));
 
                     LinkedListPost_pushBack(&globalListPost, post);
+                    printf("POST: [%s]\n", post.post_id);
                     Trie_insert(&globalPostTitleDictionary, post.title);
     
                     state = POST_EXPECT_POST_ID;
@@ -229,6 +257,8 @@ void loadUser(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "user.csv");
     STARTWORD(path);
+    if (EOP) return;
+    encryptionEnabled = isSecurityEncryption();
     while (currentChar != NEWLINE) ADV();
     ADV();
 
@@ -237,6 +267,9 @@ void loadUser(const char *folder) {
 
     while (!EOP) {
         ADVWORD();
+        if (encryptionEnabled) {
+            currentWord = decryptWord(currentWord);
+        }
         switch (state) {
             case USER_EXPECT_USER_ID:
                 {
@@ -297,6 +330,13 @@ void loadUser(const char *folder) {
                 }
             case USER_EXPECT_CREATED_AT:
                 {
+                    printf("DATETIME: ");
+                    for (int i = 0; i < currentWord.Length; i++)
+                    {
+                        printf("%c", currentWord.TabWord[i]);
+                    }
+                    printf("\n");
+                    
                     DateTime createdAt = parseCreatedAt();
                     user.created_at = createdAt;
                     
@@ -319,6 +359,8 @@ void loadVoting(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "voting.csv");
     STARTWORD(path);
+    if (EOP) return;
+    encryptionEnabled = isSecurityEncryption();
     while (currentChar != NEWLINE) ADV();
     ADV();
 
@@ -328,6 +370,9 @@ void loadVoting(const char *folder) {
     boolean type = true;
     while (!EOP) {
         ADVWORD();
+        if (encryptionEnabled) {
+            currentWord = decryptWord(currentWord);
+        }
         switch (state) 
         {
             case VOTING_EXPECT_USER_ID:
@@ -415,7 +460,9 @@ void loadComment(const char *folder) {
     Comment_CSV_State state = COMMENT_EXPECT_COMMENT_ID;
     char path[256];
     buildDataPath(path, folder, "comment.csv");
-    STARTWORD(path);    
+    STARTWORD(path);
+    if (EOP) return;    
+    encryptionEnabled = isSecurityEncryption();
     while (currentChar != NEWLINE) ADV();
     ADV();
 
@@ -427,6 +474,9 @@ void loadComment(const char *folder) {
             case COMMENT_EXPECT_COMMENT_ID:
                 {
                     ADVWORD();
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
                     
                     int commentID = parseInteger();
                     if (commentID >= increasingCommentID) increasingCommentID = commentID + 1;
@@ -441,6 +491,9 @@ void loadComment(const char *folder) {
             case COMMENT_EXPECT_POST_ID:
                 {
                     ADVWORD();
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
 
                     int postID;
                     if (isPostID()) 
@@ -459,6 +512,9 @@ void loadComment(const char *folder) {
             case COMMENT_EXPECT_AUTHOR_ID:
                 {
                     ADVWORD();
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
     
                     int authorID;
                     if (isUserID())
@@ -477,6 +533,9 @@ void loadComment(const char *folder) {
             case COMMENT_EXPECT_PARENT_COMMENT_ID:
                 {
                     ADVWORD();
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
     
                     int parentCommentID = parseInteger();
                     comment.parent_comment_id = parentCommentID;
@@ -494,7 +553,7 @@ void loadComment(const char *folder) {
                     currentWord.Length = 0;
                     while (!EOP && currentChar != QUOTATION)
                     {
-                        if (currentWord.Length < MAX_WORD)
+                        if (currentWord.Length < MAX_CONTENT_LENGTH)
                         { 
                             currentWord.TabWord[currentWord.Length++] = currentChar;
                             ADV();
@@ -503,7 +562,9 @@ void loadComment(const char *folder) {
                             break;
                     }
                     ADV(); ADV(); // ngeskip petik dan comma sekaligus
-
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
                     Word content;
                     content.Length = currentWord.Length;
                     for (int i = 0; i < currentWord.Length; i++) {
@@ -520,6 +581,9 @@ void loadComment(const char *folder) {
             case COMMENT_EXPECT_UPVOTES:
                 {
                     ADVWORD();
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
     
                     int upVotes = parseInteger();
                     comment.upvotes = upVotes;
@@ -533,6 +597,9 @@ void loadComment(const char *folder) {
             case COMMENT_EXPECT_DOWNVOTES:
                 {
                     ADVWORD();
+                    if (encryptionEnabled) {
+                        currentWord = decryptWord(currentWord);
+                    }
     
                     int downVotes = parseInteger();
                     comment.downvotes = downVotes;
@@ -540,6 +607,9 @@ void loadComment(const char *folder) {
                     // debug
                     printf("Downvotes: %d\n\n", comment.downvotes);
                     Post* postPtr = LinkedListPost_findPointerById(globalListPost, comment.post_id);
+                    for (LinkedListPostNode* node = globalListPost.front; node != NULL; node = node->next) {
+                        printf("POST: [%s]\n", node->value.post_id);
+                    }
 
                     if (postPtr == NULL) {
                         printf("[WARN] Post %s tidak ditemukan untuk comment %d\n",
@@ -591,6 +661,8 @@ void loadSubgroddit(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "subgroddit.csv");
     STARTWORD(path);
+    if (EOP) return;
+    encryptionEnabled = isSecurityEncryption();
     while (currentChar != NEWLINE) ADV();
     ADV();
 
@@ -599,6 +671,9 @@ void loadSubgroddit(const char *folder) {
 
     while (!EOP) {
         ADVWORD();
+        if (encryptionEnabled) {
+            currentWord = decryptWord(currentWord);
+        }
         switch (state) 
         {
             case SUBGRODDIT_EXPECT_SUBGRODDIT_ID:
@@ -644,6 +719,8 @@ void loadSocial(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "social.csv");
     STARTWORD(path);
+    if (EOP) return;
+    encryptionEnabled = isSecurityEncryption();
     while (currentChar != NEWLINE) ADV();
     ADV();
 
@@ -652,6 +729,9 @@ void loadSocial(const char *folder) {
 
     while (!EndWord) {
         ADVWORD();
+        if (encryptionEnabled) {
+            currentWord = decryptWord(currentWord);
+        }
         switch (state)
         {
             case SOCIAL_EXPECT_FOLLOWER_ID:
@@ -691,6 +771,42 @@ void loadSocial(const char *folder) {
     }
 }
 
+void loadSecurity(const char *folder) {
+    Security_CSV_State state = SECURITY_EXPECT_NAME;
+    char path[256];
+    buildDataPath(path, folder, "security.csv");
+    STARTWORD(path);
+    if (EOP) return;
+    encryptionEnabled = isSecurityEncryption();
+    while (currentChar != NEWLINE) ADV();
+    ADV();
+
+    hashingEnabled = false;
+
+    while (!EndWord) {
+        ADVWORD();
+        if (encryptionEnabled) {
+            currentWord = decryptWord(currentWord);
+        }
+        switch (state)
+        {
+            case SECURITY_EXPECT_NAME:
+                {
+                    if (isSecurityHashing()) 
+                    {
+                        state = SECURITY_EXPECT_HASHING_ENABLED;
+                    }
+                    break;
+                }
+            case SECURITY_EXPECT_HASHING_ENABLED:
+                {
+                    hashingEnabled = parseInteger();
+                    break;
+                }
+        }
+    }
+}
+
 void initLoad()
 {   
     printf("Masukkan nama folder yang hendak dimuat: ");
@@ -720,6 +836,7 @@ void initLoad()
 
     printf("Loading data dari folder '%s'...\n\n", folderName);
 
+    loadSecurity(folderName);
     loadUser(folderName);
     loadSubgroddit(folderName);
     loadPost(folderName);

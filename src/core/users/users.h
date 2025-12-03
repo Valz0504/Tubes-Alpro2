@@ -6,6 +6,7 @@
 #include "adt/mesin-abstrak/mesinkata.h"
 #include "adt/mesin-abstrak/config.h"
 #include "utils/string/string.h"
+#include "utils/hash/sha256.h"
 #include "adt/boolean.h"
 #include <time.h>
 

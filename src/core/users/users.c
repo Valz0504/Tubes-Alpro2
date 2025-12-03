@@ -44,7 +44,12 @@ void registerUser(LinkedListUser* listUser) {
                 RESETWORD();
             } else {
                 char *tempPassword = wordToString(currentWord);
-                strNCopy(passwordStr, tempPassword, MAX_PASSWORD);
+                if (hashingEnabled) {
+                    strNCopy(passwordStr, calculateHash(tempPassword).hex, MAX_PASSWORD);
+                }
+                else {
+                    strNCopy(passwordStr, tempPassword, MAX_PASSWORD);
+                }
                 break;
             }
         } else {
@@ -103,8 +108,14 @@ void loginUser(LinkedListUser listUser) {
     
     if (currentChar == MARK) {
         char *tempPassword = wordToString(currentWord);
-        
-        if (strCompare(tempPassword, user->password) == 0) {
+        boolean passwordCorrect;
+        if (hashingEnabled) {
+            passwordCorrect = strCompare(calculateHash(tempPassword).hex, user->password) == 0;
+        }
+        else {
+           passwordCorrect = strCompare(tempPassword, user->password) == 0;
+        }
+        if (passwordCorrect) {
             printf("Login berhasil!\n");
             strNCopy(activeUserId, user->user_id, MAX_ID);
             printf("Selamat datang, %s!\n", user->username);
