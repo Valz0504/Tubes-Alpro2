@@ -100,6 +100,7 @@ boolean isWordEqual(Word w, char *str) {
 
 boolean isStringInteger(Word w) {
     for (int i = 0; i < w.Length; i++) {
+        if (i == 0 && w.TabWord[i] == '-' && w.Length > 1) continue;
         if (w.TabWord[i] - '0' < 0 || w.TabWord[i] - '0' > 9) return false;
     }
     return true;
