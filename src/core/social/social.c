@@ -12,7 +12,6 @@ void follow(const char *username)
         return;
     }
 
-    User *followerUser = LinkedListUser_findPointerById(globalListUser, activeUserId);
     User *followedUser = LinkedListUser_findPointerByUsername(globalListUser, username);
     if (followedUser == NULL) {
         printf("Tidak ada pengguna dengan username %s\n\n", username);
@@ -43,7 +42,6 @@ void unfollow(const char *username)
         return;
     }
 
-    User *followerUser = LinkedListUser_findPointerById(globalListUser, activeUserId);
     User *followedUser = LinkedListUser_findPointerByUsername(globalListUser, username);
     if (followedUser == NULL) {
         printf("Tidak ada pengguna dengan username %s\n\n", username);
@@ -147,19 +145,16 @@ void friendRecommendation()
     LinkedListStr_pushBack(&queue, activeUserId);
     LinkedListInt_pushBack(&depthQueue, 0);
     while (!LinkedListStr_isEmpty(queue)) {
-        char *friendID = LinkedListStr_front(queue);
+        const char *friendID = LinkedListStr_front(queue);
         int depth = LinkedListInt_front(depthQueue);
 
-        if (depth > MAX_FRIEND_DEPTH) { // Sudah terlalu jauh
+        if (depth > MAX_FRIEND_DEPTH || Trie_isPresent(&checked, friendID)) {
             LinkedListStr_popFront(&queue);
             LinkedListInt_popFront(&depthQueue);
             continue;
         }
-        if (Trie_isPresent(&checked, friendID)) {
-            LinkedListStr_popFront(&queue);
-            LinkedListInt_popFront(&depthQueue);
-            continue;
-        }
+
+        Trie_insert(&checked, friendID);
 
         int index = LinkedListStr_findIndex(recomendedFriends, friendID);
         if (depth > 1) { // Tambahkan sebagai rekomendasi
@@ -175,14 +170,15 @@ void friendRecommendation()
                 }
             }
         }
-
         if (depth < MAX_FRIEND_DEPTH) {
-            LinkedListStr userFollowers = *GraphSocial_getFollowers(globalGraphSocial, activeUserId);
-            LinkedListStr userFollowings = *GraphSocial_getFollowings(globalGraphSocial, activeUserId);
-            for (LinkedListStrNode *nextUserID = userFollowers.front; nextUserID != NULL; nextUserID = nextUserID->next) {
-                if (!Trie_isPresent(&checked, nextUserID->value) && LinkedListStr_findIndex(userFollowings, nextUserID->value) != -1) { // Sudah saling follow
-                    LinkedListStr_pushBack(&queue, nextUserID->value);
-                    LinkedListInt_pushBack(&depthQueue, depth + 1);
+            LinkedListStr *userFollowers = GraphSocial_getFollowers(globalGraphSocial, friendID);
+            LinkedListStr *userFollowings = GraphSocial_getFollowings(globalGraphSocial, friendID);
+            if (userFollowers != NULL && userFollowings != NULL) {
+                for (LinkedListStrNode *nextUserID = userFollowers->front; nextUserID != NULL; nextUserID = nextUserID->next) {
+                    if (!Trie_isPresent(&checked, nextUserID->value) && LinkedListStr_findIndex(*userFollowings, nextUserID->value) != -1) { // Sudah saling follow
+                        LinkedListStr_pushBack(&queue, nextUserID->value);
+                        LinkedListInt_pushBack(&depthQueue, depth + 1);
+                    }
                 }
             }
         }
@@ -211,4 +207,9 @@ void friendRecommendation()
         printf("Belum ada rekomendasi teman.\n");
     }
     printf("\n");
+
+    LinkedListStr_free(&recomendedFriends);
+    LinkedListInt_free(&mutualConnections);
+    Trie_free(&checked);
+
 }

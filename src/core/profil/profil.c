@@ -60,13 +60,13 @@ void showList(LinkedListStr list){
 }
 
 void validasiProfil(LinkedListUser listUser, Word username){
-    if (activeUserId == NULL){
-        printf("anda harus login terlebih dahulu untuk mengakses profil\n");
+    if (strIsEmpty(activeUserId)){
+        printf("Anda harus login terlebih dahulu untuk mengakses profil\n");
         return;
     }
     char* usernameStr = wordToString(username);
     if (LinkedListUser_findIndexByUsername(listUser, usernameStr) == -1){
-        printf("pengguna dengan username %s tidak ditemukan\n", usernameStr);
+        printf("Pengguna dengan username %s tidak ditemukan\n", usernameStr);
     }else{
         int idx = LinkedListUser_findIndexByUsername(listUser, usernameStr);
         User user = LinkedListUser_getElement(listUser, idx);

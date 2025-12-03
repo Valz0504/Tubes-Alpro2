@@ -2,18 +2,6 @@
 #include "adt/mesin-abstrak/config.h"
 #include "core/feed/feed.h"
 
-// TEST:
-/*
-LOAD; config1; LOGIN; kebinganteng; pass_kb_123; 
-FOLLOW bob; 
-FOLLOW drnefario;
-FOLLOW minion_dave;
-FOLLOW minion_veda;
-FOLLOW minion_aved;
-FOLLOW alice;
-SHOW_FEED LATEST 5;
-*/
-
 void showFeed(const char *orderBy, int limit)
 {
     if (strIsEmpty(activeUserId)) {

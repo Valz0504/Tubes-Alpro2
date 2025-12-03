@@ -18,9 +18,11 @@ void Trie_free(Trie *trie)
 {
     trie->value[0] = '\0';
     for (int i = 0; i < TRIE_CHAR; i++) {
-        Trie_free(trie->next[i]);
-        free(trie->next[i]);
-        trie->next[i] = NULL;
+        if (trie->next[i] != NULL) {
+            Trie_free(trie->next[i]);
+            free(trie->next[i]);
+            trie->next[i] = NULL;
+        }
     }
 }
 

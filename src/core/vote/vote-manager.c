@@ -239,7 +239,7 @@ void undovoteComment(LinkedListVoting *votes, int user_id, int comment_id, const
     }
 }
 
-char* changeIntUserToString(int userIntId){ char userIdStr[10]; sprintf(userIdStr, "USER%03d", userIntId); return userIdStr; }
+char* changeIntUserToString(int userIntId){ char userIdStr[MAX_ID+1]; sprintf(userIdStr, "USER%03d", userIntId); return strDuplicate(userIdStr); }
 
 void changeIntegerUserToString(int userIntId, char *buffer) {
     sprintf(buffer, "USER%03d", userIntId);
