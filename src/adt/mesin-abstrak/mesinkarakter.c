@@ -35,7 +35,10 @@ void ADV()
 
     if (retval == EOF) {
        EOP = true;
-       if (isFileMode) fclose(pita);
+       if (isFileMode) {
+         fclose(pita);
+         pita = NULL;
+       }
        return;
     }
     if (!isFileMode) {
