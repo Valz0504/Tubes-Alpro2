@@ -99,6 +99,10 @@ Hash calculateHash(char *str)
      * Konstanta entah apa ini
      * Katanya sih bikin jadi secure
      * Mbuh sih
+     * 
+     * I'm quoting:
+     * These words represent the first thirty-two bits of the fractional parts of
+     * the cube roots of the first sixty-four prime numbers
      */
     unsigned int K[] =
         {
