@@ -17,7 +17,7 @@
 #define DASH '-'
 #define COLON ':'
 
-typedef struct
+typedef struct Word
 {
    char TabWord[MAX_WORD]; /* container penyimpan kata, indeks yang dipakai [0..MAX_WORD-1] */
    int Length; 

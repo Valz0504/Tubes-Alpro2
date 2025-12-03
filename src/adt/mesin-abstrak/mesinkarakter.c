@@ -26,6 +26,11 @@ void START(char *filename)
 
 void ADV()
 {
+    if (pita == NULL) {
+       EOP = true;
+       return;
+    };
+
     retval = fscanf(pita, "%c", &currentChar);
 
     if (retval == EOF) {
