@@ -1,41 +1,116 @@
 #include "core/profil/profil.h"
 
+// Helper function untuk menghitung jumlah comment dari user (rekursif untuk tree)
+int countCommentsInTree(TreeComment *tree, const char *userId) {
+    if (tree == NULL) return 0;
+    
+    int count = 0;
+    Comment comment = TreeComment_getValue(*tree);
+    
+    // Cek apakah comment ini milik userId
+    if (strCompare(comment.author_id, userId)) {
+        count++;
+    }
+    
+    // Iterasi children
+    if (tree->children != NULL) {
+        int childrenCount = LinkedListTreeComment_length(*(tree->children));
+        for (int i = 0; i < childrenCount; i++) {
+            TreeComment childTree = LinkedListTreeComment_getElement(*(tree->children), i);
+            count += countCommentsInTree(&childTree, userId);
+        }
+    }
+    
+    return count;
+}
+
+// Menghitung total comments dari user di semua post
+int countUserComments(const char *userId) {
+    int totalComments = 0;
+    int treeCount = LinkedListTreeComment_length(globalListTreeComment);
+    
+    for (int i = 0; i < treeCount; i++) {
+        TreeComment tree = LinkedListTreeComment_getElement(globalListTreeComment, i);
+        totalComments += countCommentsInTree(&tree, userId);
+    }
+    
+    return totalComments;
+}
+
+// Menghitung jumlah post dari user
+int countUserPosts(const char *userId) {
+    int postCount = 0;
+    int totalPosts = LinkedListPost_length(globalListPost);
+    
+    for (int i = 0; i < totalPosts; i++) {
+        Post post = LinkedListPost_getElement(globalListPost, i);
+        if (strCompare(post.author_id, userId)) {
+            postCount++;
+        }
+    }
+    
+    return postCount;
+}
+
+// Mendapatkan 3 post terbaru dari user
+void getRecentPosts(const char *userId, Post recentPosts[], int *count) {
+    *count = 0;
+    int totalPosts = LinkedListPost_length(globalListPost);
+    
+    // Iterasi dari belakang untuk mendapat post terbaru
+    for (int i = totalPosts - 1; i >= 0 && *count < 3; i--) {
+        Post post = LinkedListPost_getElement(globalListPost, i);
+        if (strCompare(post.author_id, userId)) {
+            recentPosts[*count] = post;
+            (*count)++;
+        }
+    }
+}
+
 void showProfil(User user){
+    // Hitung statistik
+    int postCount = countUserPosts(user.user_id);
+    int commentCount = countUserComments(user.user_id);
+    
+    // Dapatkan followers dan following
+    LinkedListStr *followers = GraphSocial_getFollowers(globalGraphSocial, user.user_id);
+    LinkedListStr *followings = GraphSocial_getFollowings(globalGraphSocial, user.user_id);
+    
+    int followerCount = (followers != NULL) ? LinkedListStr_length(*followers) : 0;
+    int followingCount = (followings != NULL) ? LinkedListStr_length(*followings) : 0;
+    
     printf("\nUSER PROFILE : %s\n", user.username);
     printf("----------------------------\n");
     printf("ID              : %s\n", user.user_id);
     printf("Karma           : %d\n", user.karma);
     printf("account Created : %s\n", dateTimeToString(user.created_at));
-    printf("Post            : %d\n", 0);
-    printf("Comments        : %d\n", 0);
-    printf("Followers       : %d\n", 0);
-    printf("Following       : %d\n\n", 0);
-    // if(GraphSocial_hasEdge(globalGraphSocial, createSocial(activeUserId, user.user_id))){
-    //     printf("Anda mengikuti pengguna ini\n");
-    // }
-    // printf("\nPost Terbaru:\n");
-    // if (LinkedListStr_length(user.post) > 0)
-    // {
-    //     int max = 3;
-    //     if (LinkedListStr_length(user.post) < 3)
-    //     {
-    //         max = LinkedListStr_length(user.post);
-    //     }
-
-    //     for (int i = 0; i < max; i++)
-    //     {
-    //         char* postIDStr = LinkedListStr_getElement(user.post, LinkedListStr_length(user.post) - 1 - i);
-    //         int postIdx = LinkedListPost_findIndexById(globalListPost, postIDStr);
-    //         if (postIdx != -1)
-    //         {
-    //             Post p = LinkedListPost_getElement(globalListPost, postIdx);
-    //             printf("%d.\n ", i + 1);
-    //             showPost(p);
-    //             printf("----------------------------\n");
-    //         }
-    //     }
-    // }
-
+    printf("Post            : %d\n", postCount);
+    printf("Comments        : %d\n", commentCount);
+    printf("Followers       : %d\n", followerCount);
+    printf("Following       : %d\n\n", followingCount);
+    
+    // Cek apakah user aktif mengikuti user yang sedang dilihat
+    if (!strIsEmpty(activeUserId) && !strCompare(activeUserId, user.user_id)) {
+        if (GraphSocial_hasEdge(globalGraphSocial, createSocial(activeUserId, user.user_id))) {
+            printf("Anda mengikuti pengguna ini\n");
+        }
+    }
+    
+    // Tampilkan 3 post terbaru
+    printf("\nPost Terbaru:\n");
+    Post recentPosts[3];
+    int recentCount = 0;
+    getRecentPosts(user.user_id, recentPosts, &recentCount);
+    
+    if (recentCount > 0) {
+        for (int i = 0; i < recentCount; i++) {
+            printf("%d.\n ", i + 1);
+            showPost(recentPosts[i]);
+            printf("----------------------------\n");
+        }
+    } else {
+        printf("Belum ada post.\n");
+    }
 }
 
 void showPost(Post post){
