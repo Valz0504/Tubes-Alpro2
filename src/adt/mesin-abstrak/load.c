@@ -14,10 +14,10 @@ Trie globalUsernameDictionary;
 Trie globalPostTitleDictionary;
 Trie globalSubgrodditNameDictionary;
 
-int increasingUserID = -1;
-int increasingPostID = -1;
-int increasingSubgrodditID = -1;
-int increasingCommentID = -1;
+int increasingUserID = 0;
+int increasingPostID = 0;
+int increasingSubgrodditID = 0;
+int increasingCommentID = 0;
 char activeUserId[MAX_ID];
 
 boolean hashingEnabled = false;
