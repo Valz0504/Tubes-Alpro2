@@ -141,42 +141,53 @@ void friendRecommendation()
     LinkedListStr *directFollowing = GraphSocial_getFollowings(globalGraphSocial, activeUserId);
 
     LinkedListStr queue = LinkedListStr_create();
+    LinkedListStr prevQueue = LinkedListStr_create();
     LinkedListInt depthQueue = LinkedListInt_create();
     LinkedListStr_pushBack(&queue, activeUserId);
+    LinkedListStr_pushBack(&prevQueue, activeUserId);
     LinkedListInt_pushBack(&depthQueue, 0);
     while (!LinkedListStr_isEmpty(queue)) {
         const char *friendID = LinkedListStr_front(queue);
+        const char *prevID = LinkedListStr_front(prevQueue);
         int depth = LinkedListInt_front(depthQueue);
 
-        if (depth > MAX_FRIEND_DEPTH || Trie_isPresent(&checked, friendID)) {
+        if (depth > MAX_FRIEND_DEPTH) {
             LinkedListStr_popFront(&queue);
+            LinkedListStr_popFront(&prevQueue);
+            LinkedListInt_popFront(&depthQueue);
+            continue;
+        }
+
+        int index = LinkedListStr_findIndex(recomendedFriends, friendID);
+        if (strCompare(activeUserId, friendID) != 0 && LinkedListStr_findIndex(*directFollowing, friendID) == -1) {
+            if (index == -1) {
+                // Tambahkan rekomendasi baru
+                LinkedListStr_pushBack(&recomendedFriends, friendID);
+                LinkedListInt_pushBack(&mutualConnections, 1);
+            }
+            else {
+                // Tambahkan mutual connectionnya
+                LinkedListInt_setElement(mutualConnections, index, LinkedListInt_getElement(mutualConnections, index) + 1);
+            }
+        }
+
+        if (Trie_isPresent(&checked, friendID)) {
+            LinkedListStr_popFront(&queue);
+            LinkedListStr_popFront(&prevQueue);
             LinkedListInt_popFront(&depthQueue);
             continue;
         }
 
         Trie_insert(&checked, friendID);
 
-        int index = LinkedListStr_findIndex(recomendedFriends, friendID);
-        if (depth > 1) { // Tambahkan sebagai rekomendasi
-            if (LinkedListStr_findIndex(*directFollowing, friendID) == -1) {
-                if (index == -1) {
-                    // Tambahkan rekomendasi baru
-                    LinkedListStr_pushBack(&recomendedFriends, friendID);
-                    LinkedListInt_pushBack(&mutualConnections, 1);
-                }
-                else {
-                    // Tambahkan mutual connectionnya
-                    LinkedListInt_setElement(mutualConnections, index, LinkedListInt_getElement(mutualConnections, index) + 1);
-                }
-            }
-        }
         if (depth < MAX_FRIEND_DEPTH) {
             LinkedListStr *userFollowers = GraphSocial_getFollowers(globalGraphSocial, friendID);
             LinkedListStr *userFollowings = GraphSocial_getFollowings(globalGraphSocial, friendID);
             if (userFollowers != NULL && userFollowings != NULL) {
                 for (LinkedListStrNode *nextUserID = userFollowers->front; nextUserID != NULL; nextUserID = nextUserID->next) {
-                    if (!Trie_isPresent(&checked, nextUserID->value) && LinkedListStr_findIndex(*userFollowings, nextUserID->value) != -1) { // Sudah saling follow
+                    if (strCompare(nextUserID->value, prevID) != 0 && LinkedListStr_findIndex(*userFollowings, nextUserID->value) != -1) { // Sudah saling follow
                         LinkedListStr_pushBack(&queue, nextUserID->value);
+                        LinkedListStr_pushBack(&prevQueue, friendID);
                         LinkedListInt_pushBack(&depthQueue, depth + 1);
                     }
                 }
@@ -184,6 +195,7 @@ void friendRecommendation()
         }
 
         LinkedListStr_popFront(&queue);
+        LinkedListStr_popFront(&prevQueue);
         LinkedListInt_popFront(&depthQueue);
     }
 
@@ -211,5 +223,4 @@ void friendRecommendation()
     LinkedListStr_free(&recomendedFriends);
     LinkedListInt_free(&mutualConnections);
     Trie_free(&checked);
-
 }
