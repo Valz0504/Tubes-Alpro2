@@ -90,6 +90,22 @@ void loadSocial(const char *folder);
 
 void initLoad();
 
+void saveCommentRecursive(FILE *file, TreeComment *tree);
+
+void savePost(const char *folder);
+
+void saveUser(const char *folder);
+
+void saveVoting(const char *folder);
+
+void saveComment(const char *folder);
+
+void saveSubgroddit(const char *folder);
+
+void saveSocial(const char *folder);
+
+void initSave();
+
 void buildDataPath(char *dest, const char *folder, const char *filename);
 
 boolean isFolderExists(const char *folder);
