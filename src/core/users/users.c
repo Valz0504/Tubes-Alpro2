@@ -21,6 +21,7 @@ void registerUser(LinkedListUser* listUser) {
     
     if (currentChar == MARK) {
         char *tempUsername = wordToString(currentWord);
+        removeTrailingBlanks(tempUsername);
         
         if (LinkedListUser_findIndexByUsername(*listUser, tempUsername) != -1) {
             printf("Username sudah digunakan\n");
@@ -44,6 +45,7 @@ void registerUser(LinkedListUser* listUser) {
                 RESETWORD();
             } else {
                 char *tempPassword = wordToString(currentWord);
+                removeTrailingBlanks(tempPassword);
                 if (hashingEnabled) {
                     strNCopy(passwordStr, calculateHash(tempPassword).hex, MAX_PASSWORD);
                 }

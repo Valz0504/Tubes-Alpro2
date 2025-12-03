@@ -45,4 +45,9 @@ boolean strIsAlphaOnly(const char *str);
  */
 boolean strIsNumberOnly(const char *str);
 
+/**
+ * Remove trailing space, tab, and new line in a string
+ */
+void removeTrailingBlanks(char *str);
+
 #endif
