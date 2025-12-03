@@ -27,6 +27,20 @@ typedef struct
 #define UpvotesComment(c) (c).upvotes
 #define DownvotesComment(c) (c).downvotes
 
+/***************** CONSTRUCTOR *****************/
+
+/**
+ * Create a Comment object with specified values.
+ * Initializes a Comment structure with the provided information.
+ * Sets upvotes and downvotes to 0 by default.
+ *
+ * @param comment_id unique identifier for the comment
+ * @param post_id the ID of the post this comment belongs to
+ * @param author_id the ID of the user who wrote the comment
+ * @param parent_comment_id the ID of the parent comment (0 if root comment)
+ * @param content the text content of the comment
+ * @return a Comment object with the specified values
+ */
 Comment createComment(int comment_id, const char *post_id, const char *author_id, int parent_comment_id, const char *content);
 
 #endif
