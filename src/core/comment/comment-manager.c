@@ -25,9 +25,68 @@ static void printError(const char *msg)
     printf("%s", msg);
     Style_resetStyle();
 }
+#include "utils/string/string.h"
+
+// Fungsi helper untuk mengecek apakah substring ada di dalam string (case insensitive)
+static boolean containsBadword(const char* content, const char* badword) {
+    int contentLen = strLength(content);
+    int badwordLen = strLength(badword);
+    
+    if (badwordLen == 0 || contentLen < badwordLen) return false;
+    
+    for (int i = 0; i <= contentLen - badwordLen; i++) {
+        // Cek apakah karakter sebelumnya adalah huruf (bukan awal kata)
+        if (i > 0) {
+            char prev = content[i - 1];
+            if ((prev >= 'a' && prev <= 'z') || (prev >= 'A' && prev <= 'Z')) {
+                continue; // Skip jika bukan awal kata
+            }
+        }
+        
+        boolean match = true;
+        for (int j = 0; j < badwordLen && match; j++) {
+            char c1 = content[i + j];
+            char c2 = badword[j];
+            // Convert ke lowercase
+            if (c1 >= 'A' && c1 <= 'Z') c1 = c1 + ('a' - 'A');
+            if (c2 >= 'A' && c2 <= 'Z') c2 = c2 + ('a' - 'A');
+            if (c1 != c2) match = false;
+        }
+        
+        if (match) {
+            // Cek apakah karakter setelahnya adalah huruf (bukan akhir kata)
+            int endIdx = i + badwordLen;
+            if (endIdx < contentLen) {
+                char next = content[endIdx];
+                if ((next >= 'a' && next <= 'z') || (next >= 'A' && next <= 'Z')) {
+                    continue; // Skip jika bukan akhir kata
+                }
+            }
+            return true;
+        }
+    }
+    return false;
+}
+
+// Fungsi untuk mengecek badword dan mengembalikan badword yang terdeteksi (NULL jika tidak ada)
+static const char* detectBadword(const char* content) {
+    for (int i = 0; i < badwordCount; i++) {
+        if (containsBadword(content, badwordDictionary[i])) {
+            return badwordDictionary[i];
+        }
+    }
+    return NULL;
+}
 
 void commentOnPost(const char* author_id, const char* post_id, const char* content, int parent_comment_id, LinkedListPost* posts){
     printCommentBanner();
+    // Cek apakah ada badword dalam komentar
+    const char* detectedBadword = detectBadword(content);
+    if (detectedBadword != NULL) {
+        printf("Komentar tidak dapat ditambahkan karena mengandung kata kasar: \"%s\"\n", detectedBadword);
+        return;
+    }
+
     // Cek apakah postingan ada
     Post* p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL){
