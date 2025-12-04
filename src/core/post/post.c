@@ -2,8 +2,40 @@
 #include "adt/mesin-abstrak/config.h" 
 #include "core/comment/comment-manager.h"
 #include "utils/string/string.h"
+#include "utils/style/style.h"
 #include <stdio.h>
 #include <stdlib.h>
+
+static void printPostBanner()
+{
+    Style_setTextColorRGB(255, 199, 95);
+    Style_setBold(true);
+    printf("   _ (`-.                .-')    .-') _    \n");
+    printf("  ( (OO  )              ( OO ). (  OO) )   \n");
+    printf(" _.`     \\ .-'),-----. (_)---\\_)/     '._  \n");
+    printf("(__...--''( OO'  .-.  '/    _ | |'--...__) \n");
+    printf(" |  /  | |/   |  | |  |\\  :` `. '--.  .--' \n");
+    printf(" |  |_.' |\\_) |  |\\|  | '..`''.)   |  |    \n");
+    printf(" |  .___.'  \\ |  | |  |.-._)   \\   |  |    \n");
+    printf(" |  |        `'  '-'  '\\       /   |  |    \n");
+    printf(" `--'          `-----'  `-----'    `--'    \n");
+    Style_resetStyle();
+    printf("\n");
+}
+
+static void printError(const char *msg)
+{
+    Style_setTextColor(RedBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printWarn(const char *msg)
+{
+    Style_setTextColor(YellowBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
 
 int getSubgrodditIndex(Word wName) {
     int len = LinkedListSubgrodit_length(globalListSubgroddit);
@@ -77,11 +109,15 @@ Post createPost(const char *post_id, const char *subgrodit_id,
 
 void runPost() {
     if (strIsEmpty(activeUserId)) {
-        printf("Anda harus login terlebih dahulu untuk membuat postingan!\n");
+        printError("Anda harus login terlebih dahulu untuk membuat postingan!\n");
         return;
     }
 
+    printPostBanner();
+
+    Style_setTextColor(YellowBright);
     printf("Masukkan nama Subgroddit: \n>> ");
+    Style_resetStyle();
     STARTWORD(NULL);
 
     if (currentChar == MARK && currentWord.Length == 0) return;
@@ -90,8 +126,13 @@ void runPost() {
     
     int subIdx = getSubgrodditIndex(currentWord);
     if (subIdx == -1) {
-        printf("Subgroddit %s belum ditemukan!\n", subNameStr);
-        printf("Gunakan perintah CREATE_SUBGRODDIT terlebih dahulu untuk membuatnya.\n");
+        printError("Subgroddit ");
+        Style_setTextColor(CyanBright);
+        printf("%s", subNameStr);
+        Style_setTextColor(RedBright);
+        printf(" belum ditemukan!\n");
+        Style_resetStyle();
+        printWarn("Gunakan perintah CREATE_SUBGRODDIT terlebih dahulu untuk membuatnya.\n");
         free(subNameStr);
         return;
     }
@@ -99,11 +140,15 @@ void runPost() {
     Subgrodit targetSub = LinkedListSubgrodit_getElement(globalListSubgroddit, subIdx);
     free(subNameStr);
 
+    Style_setTextColor(YellowBright);
     printf("Masukkan judul post:\n>> ");
+    Style_resetStyle();
     char title[MAX_LENGTH + 1];
     readInputToBuffer(title, MAX_LENGTH);
 
+    Style_setTextColor(YellowBright);
     printf("Masukkan konten post:\n>> ");
+    Style_resetStyle();
     char content[MAX_CONTENT_LENGTH + 1];
     readInputToBuffer(content, MAX_CONTENT_LENGTH);
 
@@ -118,7 +163,17 @@ void runPost() {
     LinkedListPost_pushBack(&globalListPost, newPost);
     Trie_insert(&globalPostTitleDictionary, newPost.title);
 
-    printf("\nPost berhasil dibuat dengan ID: %s di Subgroddit %s!\n", idString, NamaSubgrodit(targetSub));
+    Style_setTextColor(GreenBright);
+    printf("\nPost berhasil dibuat dengan ID: ");
+    Style_setTextColor(CyanBright);
+    printf("%s", idString);
+    Style_setTextColor(GreenBright);
+    printf(" di Subgroddit ");
+    Style_setTextColor(MagentaBright);
+    printf("%s", NamaSubgrodit(targetSub));
+    Style_setTextColor(GreenBright);
+    printf("!\n");
+    Style_resetStyle();
 }
 
 void runViewPost(Word wPostID) {
@@ -127,7 +182,12 @@ void runViewPost(Word wPostID) {
     Post *p = LinkedListPost_findPointerById(globalListPost, postIDStr);
     
     if (p == NULL) {
-        printf("Post dengan ID %s tidak ditemukan!\n", postIDStr);
+        printError("Post dengan ID ");
+        Style_setTextColor(CyanBright);
+        printf("%s", postIDStr);
+        Style_setTextColor(RedBright);
+        printf(" tidak ditemukan!\n");
+        Style_resetStyle();
         free(postIDStr);
         return;
     }
@@ -150,20 +210,37 @@ void runViewPost(Word wPostID) {
     User *author = LinkedListUser_findPointerById(globalListUser, p->author_id);
     char *authorName = (author != NULL) ? author->username : p->author_id;
 
-    printf("[%s] %s\n", subName, p->title);
-    printf("oleh: %s (%04d-%02d-%02d %02d:%02d:%02d)\n\n", 
-        authorName, 
+    printPostBanner();
+
+    Style_setTextColor(MagentaBright);
+    printf("[%s] ", subName);
+    Style_setTextColor(CyanBright);
+    printf("%s\n", p->title);
+    Style_resetStyle();
+
+    Style_setTextColor(YellowBright);
+    printf("oleh: ");
+    Style_setTextColor(MagentaBright);
+    printf("%s ", authorName);
+    Style_setTextColor(YellowBright);
+    printf("(%04d-%02d-%02d %02d:%02d:%02d)\n\n", 
         p->created_at.year, p->created_at.month, p->created_at.day,
         p->created_at.hour, p->created_at.minute, p->created_at.second
     );
+    Style_resetStyle();
     
     printf("%s\n\n", p->content);
+    Style_setTextColor(GreenBright);
     printf("Upvotes: %d\n", p->upvotes);
+    Style_setTextColor(RedBright);
     printf("Downvotes: %d\n\n", p->downvotes);
+    Style_resetStyle();
 
+    Style_setTextColor(YellowBright);
     printf("Komentar:\n");
+    Style_resetStyle();
     if (p->comments.children == NULL || LinkedListTreeComment_isEmpty(*p->comments.children)) {
-        printf("Belum ada komentar.\n");
+        printWarn("Belum ada komentar.\n");
     } else {
         printPostComments(p, globalListUser);
     }
@@ -181,8 +258,13 @@ void runDeletePost(Word wPostID) {
     int idx = LinkedListPost_findIndexById(globalListPost, postIDStr);
     
     if (idx == -1) {
-        printf("Post dengan ID %s tidak ditemukan!\n", postIDStr);
-        printf("Anda tidak bisa menghapus fakta bahwa dia tidak dengan mu </3!!\n");
+        printError("Post dengan ID ");
+        Style_setTextColor(CyanBright);
+        printf("%s", postIDStr);
+        Style_setTextColor(RedBright);
+        printf(" tidak ditemukan!\n");
+        Style_resetStyle();
+        printWarn("Anda tidak bisa menghapus fakta bahwa dia tidak dengan mu </3!!\n");
         free(postIDStr);
         return;
     }
@@ -190,13 +272,23 @@ void runDeletePost(Word wPostID) {
     Post p = LinkedListPost_getElement(globalListPost, idx);
 
     if (strCompare(activeUserId, p.author_id) != 0) {
-        printf("Anda bukan pembuat post [%s]!\n", postIDStr);
+        printError("Anda bukan pembuat post ");
+        Style_setTextColor(CyanBright);
+        printf("[%s]!\n", postIDStr);
+        Style_setTextColor(RedBright);
         printf("Hanya pembuat post yang dapat menghapus postingan ini.\n");
+        Style_resetStyle();
         free(postIDStr);
         return;
     }
 
-    printf("Apakah Anda yakin ingin menghapus post [%s] \"%s\"? (Y/N)\n>> ", postIDStr, p.title);
+    Style_setTextColor(YellowBright);
+    printf("Apakah Anda yakin ingin menghapus post ");
+    Style_setTextColor(CyanBright);
+    printf("[%s] \"%s\"", postIDStr, p.title);
+    Style_setTextColor(YellowBright);
+    printf("? (Y/N)\n>> ");
+    Style_resetStyle();
     
     STARTWORD(NULL);
     
@@ -210,9 +302,11 @@ void runDeletePost(Word wPostID) {
         Trie_remove(&globalPostTitleDictionary, p.title);
         LinkedListPost_remove(&globalListPost, idx);
         
+        Style_setTextColor(GreenBright);
         printf("\nPost [%s] dan seluruh komentar terkait berhasil dihapus.\n", postIDStr);
+        Style_resetStyle();
     } else {
-        printf("\nPenghapusan postingan dibatalkan.\n");
+        printWarn("\nPenghapusan postingan dibatalkan.\n");
     }
 
     free(answer);

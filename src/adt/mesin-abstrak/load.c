@@ -2,6 +2,7 @@
 #include "adt/mesin-abstrak/config.h"
 #include "utils/string/string.h"
 #include "utils/encrypt/encrypt616.h"
+#include "utils/style/style.h"
 
 LinkedListUser globalListUser;
 LinkedListTreeComment globalListTreeComment;
@@ -22,6 +23,44 @@ char activeUserId[MAX_ID];
 
 boolean hashingEnabled = false;
 boolean encryptionEnabled = false;
+
+static void printLoadBanner()
+{
+    Style_setTextColorRGB(255, 199, 95);
+    Style_setBold(true);
+    printf("                          ('-.     _ .-') _   \n");
+    printf("                         ( OO ).-.( (  OO) )  \n");
+    printf(" ,--.      .-'),-----.   / . --. / \\     .'_  \n");
+    printf(" |  |.-') ( OO'  .-.  '  | \\\\-.  \\\\  ,`'--..._) \n");
+    printf(" |  | OO )/   |  | |  |.-'-'  |  | |  |  \\  ' \n");
+    printf(" |  |`-' |\\_) |  |\\|  | \\| |_.'  | |  |   ' | \n");
+    printf("(|  '---.'  \\ |  | |  |  |  .-.  | |  |   / : \n");
+    printf(" |      |    `'  '-'  '  |  | |  | |  '--'  / \n");
+    printf(" `------'      `-----'   `--' `--' `-------'  \n");
+    Style_resetStyle();
+    printf("\n");
+}
+
+static void printError(const char *msg)
+{
+    Style_setTextColor(RedBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printWarn(const char *msg)
+{
+    Style_setTextColor(YellowBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printSuccess(const char *msg)
+{
+    Style_setTextColor(GreenBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
 
 void loadPost(const char *folder) {
     Post_CSV_State state = POST_EXPECT_POST_ID;
@@ -53,10 +92,6 @@ void loadPost(const char *folder) {
                         increasingPostID = (increasingPostID > postID ? increasingPostID : postID);
                         sprintf(post.post_id, "%s", wordToString(currentWord));
                     }
-                    
-                    // debug
-                    printf("Post ID: %s\n", post.post_id);
-    
                     state = POST_EXPECT_SUBGRODDIT_ID;
                     break;
                 }
@@ -73,10 +108,6 @@ void loadPost(const char *folder) {
                         increasingSubgrodditID = (increasingSubgrodditID > subgrodditID ? increasingSubgrodditID : subgrodditID);
                         sprintf(post.subgrodit_id, "%s", wordToString(currentWord));
                     }
-    
-                    // debug
-                    printf("Subgroddit ID: %s\n", post.subgrodit_id);
-    
                     state = POST_EXPECT_AUTHOR_ID;
                     break;
                 }
@@ -94,10 +125,6 @@ void loadPost(const char *folder) {
                         increasingUserID = (increasingUserID > authorID ? increasingUserID : authorID);
                         sprintf(post.author_id, "%s", wordToString(currentWord));
                     }
-    
-                    // debug
-                    printf("Author ID: %s\n", post.author_id);
-    
                     state = POST_EXPECT_TITLE;
                     break;
                 }
@@ -142,9 +169,6 @@ void loadPost(const char *folder) {
                         title.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(post.title, "%s", wordToString(title));
-
-                    // debug
-                    printf("Title: %s\n", post.title);
     
                     state = POST_EXPECT_CONTENT;
                     break;
@@ -190,9 +214,6 @@ void loadPost(const char *folder) {
                     }
                     sprintf(post.content, "%s", wordToString(content));
     
-                    // debug
-                    printf("Post content: %s\n", post.content);
-    
                     state = POST_EXPECT_CREATED_AT;
                     break;
                 }
@@ -205,10 +226,6 @@ void loadPost(const char *folder) {
     
                     DateTime createdAt = parseCreatedAt();
                     post.created_at = createdAt;
-    
-                    // debug
-                    printf("Date: %d/%d/%d\n", post.created_at.day, post.created_at.month, post.created_at.year);
-                    printf("Time: %d:%d:%d\n", post.created_at.hour, post.created_at.minute, post.created_at.second);
     
                     state = POST_EXPECT_UPVOTES;
                     break;
@@ -223,9 +240,6 @@ void loadPost(const char *folder) {
                     int upVotes = parseInteger();
                     post.upvotes = upVotes;
     
-                    // debug
-                    printf("Upvotes: %d\n", post.upvotes);
-    
                     state = POST_EXPECT_DOWNVOTES;
                     break;
                 }
@@ -239,13 +253,9 @@ void loadPost(const char *folder) {
                     int downVotes = parseInteger();
                     post.downvotes = downVotes;
 
-                    // debug
-                    printf("Downvotes: %d\n\n", post.downvotes);
-
                     post.comments = TreeComment_create(createComment(-1, post.post_id, post.author_id, -1, "ROOT"));
 
                     LinkedListPost_pushBack(&globalListPost, post);
-                    printf("POST: [%s]\n", post.post_id);
                     Trie_insert(&globalPostTitleDictionary, post.title);
     
                     state = POST_EXPECT_POST_ID;
@@ -286,9 +296,6 @@ void loadUser(const char *folder) {
                         sprintf(user.user_id, "%s", wordToString(currentWord));
                     }
                     
-                    // debug
-                    printf("User ID: %s\n", user.user_id);
-
                     state = USER_EXPECT_USERNAME;
                     break;
                 }
@@ -301,9 +308,6 @@ void loadUser(const char *folder) {
                     }
                     sprintf(user.username, "%s", wordToString(username));
 
-                    // debug
-                    printf("Username: %s\n", user.username);
-    
                     state = USER_EXPECT_PASSWORD;
                     break;
                 }
@@ -316,9 +320,6 @@ void loadUser(const char *folder) {
                     // }
                     sprintf(user.password, "%s", wordToString(currentWord));
 
-                    // debug
-                    printf("Password: %s\n", user.password);
-    
                     state = USER_EXPECT_KARMA;
                     break;
                 }
@@ -327,27 +328,13 @@ void loadUser(const char *folder) {
                     int karma = parseInteger();
                     user.karma = karma;
 
-                    // debug
-                    printf("Karma: %d\n", user.karma);
-    
                     state = USER_EXPECT_CREATED_AT;
                     break;
                 }
             case USER_EXPECT_CREATED_AT:
                 {
-                    printf("DATETIME: ");
-                    for (int i = 0; i < currentWord.Length; i++)
-                    {
-                        printf("%c", currentWord.TabWord[i]);
-                    }
-                    printf("\n");
-                    
                     DateTime createdAt = parseCreatedAt();
                     user.created_at = createdAt;
-                    
-                    // debug
-                    printf("Date: %d/%d/%d\n", user.created_at.day, user.created_at.month, user.created_at.year);
-                    printf("Time: %d:%d:%d\n\n", user.created_at.hour, user.created_at.minute, user.created_at.second);
 
                     LinkedListUser_pushBack(&globalListUser, user);
                     Trie_insert(&globalUsernameDictionary, user.username);
@@ -392,9 +379,6 @@ void loadVoting(const char *folder) {
                         sprintf(vote.user_id, "%s", wordToString(currentWord));
                     }
 
-                    // debug
-                    printf("User ID: %s\n", vote.user_id);
-    
                     state = VOTING_EXPECT_TARGET_TYPE;
                     break;
                 }
@@ -411,9 +395,6 @@ void loadVoting(const char *folder) {
                         type = false;
                     }
 
-                    // debug
-                    printf("Target Type: %s\n", vote.target_type);
-    
                     state = VOTING_EXPECT_TARGET_ID;
                     break;
                 }
@@ -424,16 +405,11 @@ void loadVoting(const char *folder) {
                         increasingPostID = (increasingPostID > targetID ? increasingPostID : targetID);
                         sprintf(vote.target_id.post_id, "%s", wordToString(currentWord));
 
-                        // debug 
-                        printf("Target Post ID: %s\n", vote.target_id.post_id);
-    
                     } else {
                         int targetID = parseInteger();
                         increasingCommentID = (increasingCommentID > targetID ? increasingCommentID : targetID);
                         vote.target_id.comment_id = targetID;
 
-                        // debug
-                        printf("Target Comment ID: %d\n", vote.target_id.comment_id);
                     }
     
                     state = VOTING_EXPECT_VOTE_TYPE;
@@ -449,9 +425,6 @@ void loadVoting(const char *folder) {
                     {
                         sprintf(vote.vote_type, "DOWNVOTE");
                     }
-
-                    // debug
-                    printf("Vote Type: %s\n\n", vote.vote_type);
 
                     LinkedListVoting_pushBack(&globalListVoting, vote);
     
@@ -491,9 +464,6 @@ void loadComment(const char *folder) {
                     if (commentID >= increasingCommentID) increasingCommentID = commentID + 1;
                     comment.comment_id = commentID;
                     
-                    // debug
-                    printf("Comment ID: %d\n", comment.comment_id);
-
                     state = COMMENT_EXPECT_POST_ID;
                     break;
                 }
@@ -512,9 +482,6 @@ void loadComment(const char *folder) {
                         sprintf(comment.post_id, "%s", wordToString(currentWord));
                     }
 
-                    // debug
-                    printf("Post ID: %s\n", comment.post_id);
-    
                     state = COMMENT_EXPECT_AUTHOR_ID;
                     break;
                 }
@@ -532,9 +499,6 @@ void loadComment(const char *folder) {
                         increasingUserID = (increasingUserID > authorID ? increasingUserID : authorID);
                         sprintf(comment.author_id, "%s", wordToString(currentWord));
                     }
-
-                    // debug
-                    printf("Author ID: %s\n", comment.author_id);
     
                     state = COMMENT_EXPECT_PARENT_COMMENT_ID;
                     break;
@@ -549,9 +513,6 @@ void loadComment(const char *folder) {
                     int parentCommentID = parseInteger();
                     comment.parent_comment_id = parentCommentID;
                     increasingCommentID = (increasingCommentID > parentCommentID ? increasingCommentID : parentCommentID);
-
-                    // debug
-                    printf("Parent comment ID: %d\n", comment.parent_comment_id);
     
                     state = COMMENT_EXPECT_CONTENT;
                     break;
@@ -580,9 +541,6 @@ void loadComment(const char *folder) {
                         content.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(comment.content, "%s", wordToString(content));
-
-                    // debug
-                    printf("Content: %s\n", comment.content);
     
                     state = COMMENT_EXPECT_UPVOTES;
                     break;
@@ -596,9 +554,6 @@ void loadComment(const char *folder) {
     
                     int upVotes = parseInteger();
                     comment.upvotes = upVotes;
-
-                    // debug
-                    printf("Upvotes: %d\n", comment.upvotes);
     
                     state = COMMENT_EXPECT_DOWNVOTES;
                     break;
@@ -612,13 +567,7 @@ void loadComment(const char *folder) {
     
                     int downVotes = parseInteger();
                     comment.downvotes = downVotes;
-
-                    // debug
-                    printf("Downvotes: %d\n\n", comment.downvotes);
                     Post* postPtr = LinkedListPost_findPointerById(globalListPost, comment.post_id);
-                    for (LinkedListPostNode* node = globalListPost.front; node != NULL; node = node->next) {
-                        printf("POST: [%s]\n", node->value.post_id);
-                    }
 
                     if (postPtr == NULL) {
                         printf("[WARN] Post %s tidak ditemukan untuk comment %d\n",
@@ -647,10 +596,11 @@ void loadComment(const char *folder) {
 
                         if (parent == NULL)
                         {
+                            Style_setTextColor(YellowBright);
                             printf("[WARN] Parent comment %d untuk post %s tidak ditemukan. Comment di-skip.\n",
                                 comment.parent_comment_id,
                                 comment.post_id);
-
+                            Style_resetStyle();
                             free(treeComment);
                             continue;
                         }
@@ -696,9 +646,6 @@ void loadSubgroddit(const char *folder) {
                         increasingSubgrodditID = (increasingSubgrodditID > subgrodditID ? increasingSubgrodditID : subgrodditID);
                         sprintf(subgroddit.subgrodit_id, "%s", wordToString(currentWord));
                     }
-                    
-                    // debug
-                    printf("Subgroddit ID: %s\n", subgroddit.subgrodit_id);
 
                     state = SUBGRODDIT_EXPECT_NAME;
                     break;
@@ -711,9 +658,6 @@ void loadSubgroddit(const char *folder) {
                         name.TabWord[i] = currentWord.TabWord[i];
                     }
                     sprintf(subgroddit.nama, "%s", wordToString(name));
-
-                    // debug
-                    printf("Name: %s\n\n", subgroddit.nama);
 
                     LinkedListSubgrodit_pushBack(&globalListSubgroddit, subgroddit);
                     Trie_insert(&globalSubgrodditNameDictionary, subgroddit.nama);
@@ -756,9 +700,6 @@ void loadSocial(const char *folder) {
                         increasingUserID = (increasingUserID > followerID ? increasingUserID : followerID);
                         sprintf(social.follower_id, "%s", wordToString(currentWord));
                     }
-                    
-                    // debug
-                    printf("Follower ID: %s\n", social.follower_id);
 
                     state = SOCIAL_EXPECT_FOLLOWING_ID;
                     break;
@@ -773,9 +714,6 @@ void loadSocial(const char *folder) {
                         sprintf(social.following_id, "%s", wordToString(currentWord));
                         GraphSocial_addEdge(&globalGraphSocial, social);
                     }
-
-                    // debug
-                    printf("Following ID: %s\n", social.following_id);
 
                     state = SOCIAL_EXPECT_FOLLOWER_ID;
                     break;
@@ -824,12 +762,15 @@ void loadSecurity(const char *folder) {
 
 void initLoad()
 {   
+    printLoadBanner();
+    Style_setTextColor(YellowBright);
     printf("Masukkan nama folder yang hendak dimuat: ");
+    Style_resetStyle();
 
     STARTWORD(NULL);
 
     if (currentChar != MARK) {
-        printf("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
+        printError("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
         return;
     }
 
@@ -842,14 +783,26 @@ void initLoad()
 
         folderName[idx++] = currentWord.TabWord[i++];
     }
+    folderName[idx] = '\0';
 
     if (!isFolderExists(folderName)) {
-        printf("Folder '%s' tidak ditemukan di direktori data/\n", folderName);
-        printf("Pastikan folder tersebut ada dan berisi file CSV yang diperlukan.\n\n");
+        printError("Folder '");
+        Style_setTextColor(CyanBright);
+        printf("%s", folderName);
+        Style_setTextColor(RedBright);
+        printf("' tidak ditemukan di direktori data/\n");
+        Style_resetStyle();
+        printWarn("Pastikan folder tersebut ada dan berisi file CSV yang diperlukan.\n\n");
         return;
     }
 
-    printf("Loading data dari folder '%s'...\n\n", folderName);
+    Style_setTextColor(YellowBright);
+    printf("Loading data dari folder '");
+    Style_setTextColor(CyanBright);
+    printf("%s", folderName);
+    Style_setTextColor(YellowBright);
+    printf("'...\n\n");
+    Style_resetStyle();
 
     loadSecurity(folderName);
     loadUser(folderName);
@@ -859,5 +812,10 @@ void initLoad()
     loadVoting(folderName);
     loadSocial(folderName);
 
-    printf("\nData berhasil dimuat dari folder '%s'!\n\n", folderName);
+    printSuccess("\nData berhasil dimuat dari folder '");
+    Style_setTextColor(CyanBright);
+    printf("%s", folderName);
+    Style_setTextColor(GreenBright);
+    printf("'!\n\n");
+    Style_resetStyle();
 }

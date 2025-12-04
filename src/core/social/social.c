@@ -4,79 +4,147 @@
 #include "adt/linked-list/linked-list-user.h"
 #include "adt/mesin-abstrak/config.h"
 #include "adt/trie/trie.h"
+#include "utils/style/style.h"
+
+static void printSocialBanner()
+{
+    Style_setTextColorRGB(255, 199, 95);
+    Style_setBold(true);
+    printf("  .-')                                      ('-.               \n");
+    printf(" ( OO ).                                   ( OO ).-.           \n");
+    printf("(_)---\\_) .-'),-----.    .-----.  ,-.-')   / . --. / ,--.      \n");
+    printf("/    _ | ( OO'  .-.  '  '  .--./  |  |OO)  | \\\\-.  \\  |  |.-')  \n");
+    printf("\\  :` `. /   |  | |  |  |  |('-.  |  |  \\.-'-'  |  | |  | OO ) \n");
+    printf(" '..`''.)\\_) |  |\\|  | /_) |OO  ) |  |(_/ \\| |_.'  | |  |`-' | \n");
+    printf(".-._)   \\  \\ |  | |  | ||  |`-'| ,|  |_.'  |  .-.  |(|  '---.' \n");
+    printf("\\       /   `'  '-'  '(_'  '--'\\(_|  |     |  | |  | |      |  \n");
+    printf(" `-----'      `-----'    `-----'  `--'     `--' `--' `------'  \n");
+    Style_resetStyle();
+    printf("\n");
+}
+
+static void printError(const char *msg)
+{
+    Style_setTextColor(RedBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printInfo(const char *msg)
+{
+    Style_setTextColor(CyanBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printSuccess(const char *msg)
+{
+    Style_setTextColor(GreenBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
 
 void follow(const char *username)
 {
+    printSocialBanner();
     if (strIsEmpty(activeUserId)) {
-        printf("Anda belum login. Silakan login terlebih dahulu.\n\n");
+        printError("Anda belum login. Silakan login terlebih dahulu.\n\n");
         return;
     }
 
     User *followedUser = LinkedListUser_findPointerByUsername(globalListUser, username);
     if (followedUser == NULL) {
-        printf("Tidak ada pengguna dengan username %s\n\n", username);
+        printError("Tidak ada pengguna dengan username ");
+        Style_setTextColor(CyanBright);
+        printf("%s\n\n", username);
+        Style_resetStyle();
         return;
     }
 
     const char *followerId = activeUserId;
     const char *followedId = followedUser->user_id;
     if (strCompare(followerId, followedId) == 0) {
-        printf("Tidak bisa follow ke diri sendiri.\n\n");
+        printError("Tidak bisa follow ke diri sendiri.\n\n");
         return;
     }
 
     Social social = createSocial(followerId, followedId);
     if (GraphSocial_hasEdge(globalGraphSocial, social)) {
-        printf("Anda sudah mengikuti %s.\n\n", username);
+        printInfo("Anda sudah mengikuti ");
+        Style_setTextColor(CyanBright);
+        printf("%s.\n\n", username);
+        Style_resetStyle();
     }
     else {
         GraphSocial_addEdge(&globalGraphSocial, social);
-        printf("Anda berhasil mengikuti %s.\n\n", username);
+        printSuccess("Anda berhasil mengikuti ");
+        Style_setTextColor(CyanBright);
+        printf("%s.\n\n", username);
+        Style_resetStyle();
     }
 }
 
 void unfollow(const char *username)
 {
+    printSocialBanner();
     if (strIsEmpty(activeUserId)) {
-        printf("Anda belum login. Silakan login terlebih dahulu.\n\n");
+        printError("Anda belum login. Silakan login terlebih dahulu.\n\n");
         return;
     }
 
     User *followedUser = LinkedListUser_findPointerByUsername(globalListUser, username);
     if (followedUser == NULL) {
-        printf("Tidak ada pengguna dengan username %s\n\n", username);
+        printError("Tidak ada pengguna dengan username ");
+        Style_setTextColor(CyanBright);
+        printf("%s\n\n", username);
+        Style_resetStyle();
         return;
     }
 
     const char *followerId = activeUserId;
     const char *followedId = followedUser->user_id;
     if (strCompare(followerId, followedId) == 0) {
-        printf("Tidak bisa unfollow ke diri sendiri.\n\n");
+        printError("Tidak bisa unfollow ke diri sendiri.\n\n");
         return;
     }
 
     Social social = createSocial(followerId, followedId);
     if (!GraphSocial_hasEdge(globalGraphSocial, social)) {
-        printf("Anda belum mengikuti %s.\n\n", username);
+        printInfo("Anda belum mengikuti ");
+        Style_setTextColor(CyanBright);
+        printf("%s.\n\n", username);
+        Style_resetStyle();
     }
     else {
         GraphSocial_removeEdge(&globalGraphSocial, social);
-        printf("Anda berhasil berhenti mengikuti %s.\n\n", username);
+        printSuccess("Anda berhasil berhenti mengikuti ");
+        Style_setTextColor(CyanBright);
+        printf("%s.\n\n", username);
+        Style_resetStyle();
     }
 }
 
 void followers(const char *username)
 {
+    printSocialBanner();
     User *user = LinkedListUser_findPointerByUsername(globalListUser, username);
     if (user == NULL) {
-        printf("Tidak ada pengguna dengan username %s\n\n", username);
+        printError("Tidak ada pengguna dengan username ");
+        Style_setTextColor(CyanBright);
+        printf("%s\n\n", username);
+        Style_resetStyle();
         return;
     }
 
     const char *userId = user->user_id;
     LinkedListStr *followerList = GraphSocial_getFollowers(globalGraphSocial, userId);
     if (followerList == NULL || LinkedListStr_isEmpty(*followerList)) {
-        printf("%s tidak memiliki pengikut.\n\n", username);
+        printInfo("");
+        Style_setTextColor(CyanBright);
+        printf("%s", username);
+        Style_setTextColor(YellowBright);
+        printf(" tidak memiliki pengikut.\n\n");
+        Style_resetStyle();
         return;
     }
 
@@ -86,11 +154,19 @@ void followers(const char *username)
         return;
     }
 
-    printf("Pengikut %s:\n", username);
+    Style_setTextColor(YellowBright);
+    printf("Pengikut ");
+    Style_setTextColor(CyanBright);
+    printf("%s:\n", username);
+    Style_resetStyle();
     int i = 1;
     while (node != NULL) {
         const char *followerName = LinkedListUser_findPointerById(globalListUser, node->value)->username;
-        printf("%d. %s\n", i++, followerName);
+        Style_setTextColor(GreenBright);
+        printf("%d. ", i++);
+        Style_setTextColor(CyanBright);
+        printf("%s\n", followerName);
+        Style_resetStyle();
         node = node->next;
     }
     printf("\n");
@@ -98,30 +174,50 @@ void followers(const char *username)
 
 void following(const char *username)
 {
+    printSocialBanner();
     User *user = LinkedListUser_findPointerByUsername(globalListUser, username);
     if (user == NULL) {
-        printf("Tidak ada pengguna dengan username %s\n\n", username);
+        printError("Tidak ada pengguna dengan username ");
+        Style_setTextColor(CyanBright);
+        printf("%s\n\n", username);
+        Style_resetStyle();
         return;
     }
 
     const char *userId = user->user_id;
     LinkedListStr *followingList = GraphSocial_getFollowings(globalGraphSocial, userId);
     if (followingList == NULL && LinkedListStr_isEmpty(*followingList)) {
-        printf("%s tidak mengikuti siapa pun.\n\n", username);
+        Style_setTextColor(CyanBright);
+        printf("%s", username);
+        Style_setTextColor(YellowBright);
+        printf(" tidak mengikuti siapa pun.\n\n");
+        Style_resetStyle();
         return;
     }
 
     LinkedListStrNode *node = followingList->front;
     if (node == NULL) {
-        printf("%s tidak mengikuti siapa pun.\n\n", username);
+        Style_setTextColor(CyanBright);
+        printf("%s", username);
+        Style_setTextColor(YellowBright);
+        printf(" tidak mengikuti siapa pun.\n\n");
+        Style_resetStyle();
         return;
     }
 
-    printf("%s mengikuti:\n", username);
+    Style_setTextColor(CyanBright);
+    printf("%s", username);
+    Style_setTextColor(YellowBright);
+    printf(" mengikuti:\n");
+    Style_resetStyle();
     int i = 1;
     while (node != NULL) {
         const char *followingName = LinkedListUser_findPointerById(globalListUser, node->value)->username;
-        printf("%d. %s\n", i++, followingName);
+        Style_setTextColor(GreenBright);
+        printf("%d. ", i++);
+        Style_setTextColor(CyanBright);
+        printf("%s\n", followingName);
+        Style_resetStyle();
         node = node->next;
     }
     printf("\n");
@@ -129,8 +225,9 @@ void following(const char *username)
 
 void friendRecommendation()
 {
+    printSocialBanner();
     if (strIsEmpty(activeUserId)) {
-        printf("Anda belum login. Silakan login terlebih dahulu.\n\n");
+        printError("Anda belum login. Silakan login terlebih dahulu.\n\n");
         return;
     }
 
@@ -199,24 +296,40 @@ void friendRecommendation()
         LinkedListInt_popFront(&depthQueue);
     }
 
+    Style_setTextColor(YellowBright);
     printf("Menampilkan rekomendasi teman untuk pengguna:\n");
+    Style_resetStyle();
     int i = 1;
     LinkedListStrNode *nodeUserID = recomendedFriends.front;
     LinkedListIntNode *nodeMutual = mutualConnections.front;
     while (nodeUserID != NULL && nodeMutual != NULL) {
         const char *nextUsername = LinkedListUser_findPointerById(globalListUser, nodeUserID->value)->username;
         if (nodeMutual->value == 1) {
-            printf("%d. %s (%d mutual connection)\n", i, nextUsername, nodeMutual->value);
+            Style_setTextColor(GreenBright);
+            printf("%d. ", i);
+            Style_setTextColor(CyanBright);
+            printf("%s ", nextUsername);
+            Style_setTextColor(MagentaBright);
+            printf("(%d mutual connection)\n", nodeMutual->value);
+            Style_resetStyle();
         }
         else {
-            printf("%d. %s (%d mutual connections)\n", i, nextUsername, nodeMutual->value);
+            Style_setTextColor(GreenBright);
+            printf("%d. ", i);
+            Style_setTextColor(CyanBright);
+            printf("%s ", nextUsername);
+            Style_setTextColor(MagentaBright);
+            printf("(%d mutual connections)\n", nodeMutual->value);
+            Style_resetStyle();
         }
         nodeUserID = nodeUserID->next;
         nodeMutual = nodeMutual->next;
         i++;
     }
     if (i == 1) {
+        Style_setTextColor(YellowBright);
         printf("Belum ada rekomendasi teman.\n");
+        Style_resetStyle();
     }
     printf("\n");
 

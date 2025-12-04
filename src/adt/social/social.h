@@ -13,6 +13,17 @@ typedef struct
 #define FollowerId(s) (s).follower_id
 #define FollowingId(s) (s).following_id
 
+/***************** CONSTRUCTOR *****************/
+
+/**
+ * Create a Social (follow relationship) object.
+ * Represents a directed edge in the social graph where
+ * follower_id follows following_id.
+ *
+ * @param follower_id the ID of the user who is following
+ * @param following_id the ID of the user being followed
+ * @return a Social object representing the follow relationship
+ */
 Social createSocial(const char *follower_id, const char *following_id);
 
 #endif

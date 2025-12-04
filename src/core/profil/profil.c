@@ -1,4 +1,5 @@
 #include "core/profil/profil.h"
+#include "utils/style/style.h"
 
 // Helper function untuk menghitung jumlah comment dari user (rekursif untuk tree)
 int countCommentsInTree(TreeComment *tree, const char *userId) {
@@ -78,16 +79,57 @@ void showProfil(User user){
     
     int followerCount = (followers != NULL) ? LinkedListStr_length(*followers) : 0;
     int followingCount = (followings != NULL) ? LinkedListStr_length(*followings) : 0;
-    
-    printf("\nUSER PROFILE : %s\n", user.username);
+
+    Style_setTextColorRGB(255, 199, 95);
+    Style_setBold(true);
+    printf("   _ (`-.  _  .-')                                              ('-.   \n");
+    printf("  ( (OO  )( \\( -O )                                           _(  OO)  \n");
+    printf(" _.`     \\ ,------.  .-'),-----.    ,------.,-.-')  ,--.     (,------. \n");
+    printf("(__...--'' |   /`. '( OO'  .-.  '('-| _.---'|  |OO) |  |.-')  |  .---' \n");
+    printf(" |  /  | | |  /  | |/   |  | |  |(OO|(_\\    |  |  \\ |  | OO ) |  |     \n");
+    printf(" |  |_.' | |  |_.' |\\_) |  |\\|  |/  |  '--. |  |(_/ |  |`-' |(|  '--.  \n");
+    printf(" |  .___.' |  .  '.'  \\ |  | |  |\\_)|  .--',|  |_.'(|  '---.' |  .--'  \n");
+    printf(" |  |      |  |\\  \\    `'  '-'  '  \\|  |_)(_|  |    |      |  |  `---. \n");
+    printf(" `--'      `--' '--'     `-----'    `--'    `--'    `------'  `------' \n");
+    Style_resetStyle();
+
+    Style_setTextColor(YellowBright);
+    printf("\nUSER PROFILE : ");
+    Style_setTextColor(CyanBright);
+    printf("%s\n", user.username);
+    Style_setTextColor(YellowBright);
     printf("----------------------------\n");
-    printf("ID              : %s\n", user.user_id);
-    printf("Karma           : %d\n", user.karma);
-    printf("account Created : %s\n", dateTimeToString(user.created_at));
-    printf("Post            : %d\n", postCount);
-    printf("Comments        : %d\n", commentCount);
-    printf("Followers       : %d\n", followerCount);
-    printf("Following       : %d\n\n", followingCount);
+    Style_resetStyle();
+
+    Style_setTextColor(MagentaBright);
+    printf("ID              : ");
+    Style_setTextColor(CyanBright);
+    printf("%s\n", user.user_id);
+    Style_setTextColor(MagentaBright);
+    printf("Karma           : ");
+    Style_setTextColor(GreenBright);
+    printf("%d\n", user.karma);
+    Style_setTextColor(MagentaBright);
+    printf("account Created : ");
+    Style_setTextColor(CyanBright);
+    printf("%s\n", dateTimeToString(user.created_at));
+    Style_setTextColor(MagentaBright);
+    printf("Post            : ");
+    Style_setTextColor(GreenBright);
+    printf("%d\n", postCount);
+    Style_setTextColor(MagentaBright);
+    printf("Comments        : ");
+    Style_setTextColor(GreenBright);
+    printf("%d\n", commentCount);
+    Style_setTextColor(MagentaBright);
+    printf("Followers       : ");
+    Style_setTextColor(GreenBright);
+    printf("%d\n", followerCount);
+    Style_setTextColor(MagentaBright);
+    printf("Following       : ");
+    Style_setTextColor(GreenBright);
+    printf("%d\n\n", followingCount);
+    Style_resetStyle();
     
     // Cek apakah user aktif mengikuti user yang sedang dilihat
     if (!strIsEmpty(activeUserId) && !strCompare(activeUserId, user.user_id)) {
@@ -97,29 +139,57 @@ void showProfil(User user){
     }
     
     // Tampilkan 3 post terbaru
+    Style_setTextColor(YellowBright);
     printf("\nPost Terbaru:\n");
+    Style_resetStyle();
     Post recentPosts[3];
     int recentCount = 0;
     getRecentPosts(user.user_id, recentPosts, &recentCount);
     
     if (recentCount > 0) {
         for (int i = 0; i < recentCount; i++) {
+            Style_setTextColor(GreenBright);
             printf("%d.\n ", i + 1);
+            Style_resetStyle();
             showPost(recentPosts[i]);
+            Style_setTextColor(YellowBright);
             printf("----------------------------\n");
+            Style_resetStyle();
         }
     } else {
+        Style_setTextColor(YellowBright);
         printf("Belum ada post.\n");
+        Style_resetStyle();
     }
 }
 
 void showPost(Post post){
     int idSub = LinkedListSubgrodit_findIndexById(globalListSubgroddit, post.subgrodit_id);
     Subgrodit subgroddit = LinkedListSubgrodit_getElement(globalListSubgroddit, idSub);
-    printf("----- %s(%d↑) -----\n", post.title, post.upvotes);
-    printf("Subgroddit : %s\n", subgroddit.nama);
-    printf("Author : %s\n", post.author_id);
-    printf("Created at : %s\n", dateTimeToString(post.created_at));
+    Style_setTextColor(YellowBright);
+    printf("----- ");
+    Style_setTextColor(CyanBright);
+    printf("%s", post.title);
+    Style_setTextColor(GreenBright);
+    printf(" (%d↑)", post.upvotes);
+    Style_setTextColor(YellowBright);
+    printf(" -----\n");
+
+    Style_setTextColor(MagentaBright);
+    printf("Subgroddit : ");
+    Style_setTextColor(CyanBright);
+    printf("%s\n", subgroddit.nama);
+
+    Style_setTextColor(MagentaBright);
+    printf("Author : ");
+    Style_setTextColor(CyanBright);
+    printf("%s\n", post.author_id);
+
+    Style_setTextColor(MagentaBright);
+    printf("Created at : ");
+    Style_setTextColor(CyanBright);
+    printf("%s\n", dateTimeToString(post.created_at));
+    Style_resetStyle();
 }
 
 void showList(LinkedListStr list){
@@ -129,19 +199,33 @@ void showList(LinkedListStr list){
         int idx = LinkedListUser_findIndexById(globalListUser, id);
         if (idx != -1){
             User user = LinkedListUser_getElement(globalListUser, idx);
-            printf("%d. %s (ID: %s)\n", i+1, user.username, user.user_id);
+            Style_setTextColor(GreenBright);
+            printf("%d. ", i+1);
+            Style_setTextColor(CyanBright);
+            printf("%s ", user.username);
+            Style_setTextColor(MagentaBright);
+            printf("(ID: %s)\n", user.user_id);
+            Style_resetStyle();
         }
     }
 }
 
 void validasiProfil(LinkedListUser listUser, Word username){
     if (strIsEmpty(activeUserId)){
+        Style_setTextColor(RedBright);
         printf("Anda harus login terlebih dahulu untuk mengakses profil\n");
+        Style_resetStyle();
         return;
     }
     char* usernameStr = wordToString(username);
     if (LinkedListUser_findIndexByUsername(listUser, usernameStr) == -1){
-        printf("Pengguna dengan username %s tidak ditemukan\n", usernameStr);
+        Style_setTextColor(RedBright);
+        printf("Pengguna dengan username ");
+        Style_setTextColor(CyanBright);
+        printf("%s", usernameStr);
+        Style_setTextColor(RedBright);
+        printf(" tidak ditemukan\n");
+        Style_resetStyle();
     }else{
         int idx = LinkedListUser_findIndexByUsername(listUser, usernameStr);
         User user = LinkedListUser_getElement(listUser, idx);
