@@ -177,12 +177,8 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
                 // masuk ke prosedur view post
                 runViewPost(currentWord);
-
-                // debug
-                // printf("Masuk ke view post!\n\n");
                 break;
             }
         case COMMAND_DELETE_POST:
@@ -203,12 +199,7 @@ void inputCommand() {
                     break;
                 }
 
-                // int postID = parsePostID();
-                // masuk ke prosedur delete post
                 runDeletePost(currentWord);
-
-                // debug
-                printInfo("Masuk ke delete post!\n\n");
                 break;
             }
         case COMMAND_CREATE_SUBGRODDIT:
@@ -236,9 +227,6 @@ void inputCommand() {
 
                 // masuk ke prosedur create subgroddit
                 runCreateSubgrodit(subgrodditName);
-
-                // debug
-                // printf("Masuk ke create subgroddit!\n\n");
                 break;
             }
         case COMMAND_VIEW_SUBGRODDIT:
@@ -317,35 +305,8 @@ void inputCommand() {
                 
                 int commentID = parseInteger();
 
-                int c;
-                while ((c = getchar()) != '\n' && c != EOF) {}
-
-                char commentContent[MAX_CONTENT_LENGTH];
-                Style_setTextColor(YellowBright);
-                printf("Masukkan komentar: ");
-                Style_resetStyle();
-                if (fgets(commentContent, MAX_CONTENT_LENGTH, stdin) == NULL) {
-                    printError("Komentar gagal dibaca!\n\n");
-                    break;
-                }
-
-                int len = strLength(commentContent);
-
-                if (len > 0 && commentContent[len - 1] == '\n') {
-                    commentContent[len - 1] = '\0';
-                    len--;
-                }
-
-                while (len > 0 && commentContent[len - 1] == ';') {
-                    commentContent[len - 1] = '\0';
-                    len--;
-                }
-
                 commentOnPost(activeUserId, wordToString(postID),
-                            commentContent, commentID, &globalListPost);
-
-                printInfo("Masuk ke comment!\n\n");
-                currentChar = ';';
+                            "", commentID, &globalListPost);
                 break;
             }
 
@@ -383,8 +344,6 @@ void inputCommand() {
                 int commentID = parseInteger();
                 // masuk ke prosedur delete comment
                 deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost);
-                // debug
-                printInfo("Masuk ke delete comment!\n\n");
                 break;
             }
         case COMMAND_UPVOTE_POST:
@@ -407,9 +366,6 @@ void inputCommand() {
 
                 // masuk ke prosedur upvote post
                 upvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);                
-
-                // debug
-                printInfo("Masuk ke upvote post!\n\n");
                 break;
             }
         case COMMAND_DOWNVOTE_POST:
@@ -432,9 +388,6 @@ void inputCommand() {
 
                 // masuk ke prosedur downvote post
                 downvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);
-
-                // debug
-                printInfo("Masuk ke downvote post!\n\n");
                 break;
             }
         case COMMAND_UNDOVOTE_POST:
@@ -457,9 +410,6 @@ void inputCommand() {
 
                 // masuk ke prosedur undovote post
                 undovotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);
-
-                // debug
-                printInfo("Masuk ke undovote post!\n\n");
                 break;
             }
         case COMMAND_UPVOTE_COMMENT:
@@ -497,9 +447,6 @@ void inputCommand() {
 
                 // masuk ke prosedur upvote comment
                 upvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
-
-                // debug
-                printInfo("Masuk ke upvote comment!\n\n");
                 break;
             }
         case COMMAND_DOWNVOTE_COMMENT:
@@ -537,9 +484,6 @@ void inputCommand() {
 
                 // masuk ke prosedur downvote comment
                 downvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
-
-                // debug
-                printInfo("Masuk ke downvote comment!\n\n");
                 break;
             }
         case COMMAND_UNDOVOTE_COMMENT:
@@ -577,9 +521,6 @@ void inputCommand() {
 
                 // masuk ke prosedur undovote comment
                 undovoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
-
-                // debug
-                printInfo("Masuk ke undovote comment!\n\n");
                 break;
             }
         case COMMAND_FOLLOW:

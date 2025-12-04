@@ -28,6 +28,8 @@ extern int increasingPostID;
 extern int increasingSubgrodditID;
 extern int increasingCommentID;
 extern char activeUserId[MAX_ID];
+extern char badwordDictionary[MAX_LENGTH][MAX_LENGTH];
+extern int badwordCount;
 
 extern boolean hashingEnabled;
 extern boolean encryptionEnabled;
@@ -98,6 +100,8 @@ void loadSubgroddit(const char *folder);
 void loadSocial(const char *folder);
 
 void loadSecurity(const char *folder);
+
+void loadBadwords();
 
 void initLoad();
 

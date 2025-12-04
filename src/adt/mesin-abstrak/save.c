@@ -574,7 +574,7 @@ void initSave()
     }
 
     if (hashingEnabled) {
-        printInfo("Hashing sudah diaktifkan.");
+        printInfo("Hashing sudah diaktifkan.\n");
     }
     else {
         Style_setTextColor(YellowBright);
