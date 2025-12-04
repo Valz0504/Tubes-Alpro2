@@ -19,6 +19,8 @@ int increasingPostID = 0;
 int increasingSubgrodditID = 0;
 int increasingCommentID = 0;
 char activeUserId[MAX_ID];
+char badwordDictionary[MAX_LENGTH][MAX_LENGTH];
+int badwordCount = 0;
 
 boolean hashingEnabled = false;
 boolean encryptionEnabled = false;
@@ -807,6 +809,45 @@ void loadSecurity(const char *folder) {
     }
 }
 
+void loadBadwords() {
+    char path[] = "data/abusive.csv";
+    STARTWORD(path);
+
+    badwordCount = 0;
+    for (int i = 0; i < 100; i++) {
+        badwordDictionary[i][0] = '\0';
+    }
+
+    if (EOP || EndWord) {
+        return;
+    }
+
+    ADVWORD();
+
+    while (!EndWord && !EOP) {
+        if (currentWord.Length == 0) {
+            ADVWORD();
+            continue;
+        }
+
+        if (badwordCount >= MAX_LENGTH) {
+            printf("adword dictionary capacity reached, remaining entries skipped.\n");
+            break;
+        }
+
+        int limit = currentWord.Length;
+        if (limit > MAX_LENGTH - 1) {
+            limit = MAX_LENGTH - 1;
+        }
+
+        strNCopy(badwordDictionary[badwordCount], wordToString(currentWord), limit);
+        badwordDictionary[badwordCount][limit] = '\0';
+        badwordCount++;
+
+        ADVWORD();
+    }
+}
+
 void initLoad()
 {   
     printf("Masukkan nama folder yang hendak dimuat: ");
@@ -836,6 +877,7 @@ void initLoad()
 
     printf("Loading data dari folder '%s'...\n\n", folderName);
 
+    loadBadwords();
     loadSecurity(folderName);
     loadUser(folderName);
     loadSubgroddit(folderName);
