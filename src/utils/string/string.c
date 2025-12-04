@@ -89,7 +89,7 @@ boolean strIsNumberOnly(const char *str)
 void removeTrailingBlanks(char *str) {
     int n = strLength(str);
     int i = n - 1;
-    while (i >= 0 && str[i] == ' ' || str[i] == '\t' || str[i] == '\r' || str[i] == '\n') {
+    while (i >= 0 && (str[i] == ' ' || str[i] == '\t' || str[i] == '\r' || str[i] == '\n')) {
         str[i--] = '\0';
     }
 }

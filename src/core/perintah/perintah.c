@@ -7,6 +7,45 @@
 #include "core/social/social.h"
 #include "core/search/search.h"
 #include "core/feed/feed.h"
+#include "utils/style/style.h"
+
+static void printError(const char *msg)
+{
+    Style_setTextColor(RedBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printInfo(const char *msg)
+{
+    Style_setTextColor(CyanBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printUsageHint(const char *usage)
+{
+    Style_setTextColor(YellowBright);
+    printf("Perintah tidak lengkap! Gunakan: %s;\n\n", usage);
+    Style_resetStyle();
+}
+
+static void printInvalidFormat(const char *usage)
+{
+    Style_setTextColor(RedBright);
+    printf("Perintah tidak valid! Gunakan: %s;\n", usage);
+    Style_resetStyle();
+    Style_setTextColor(CyanBright);
+    printf("Ketik HELP; untuk lihat daftar perintah yang valid.\n\n");
+    Style_resetStyle();
+}
+
+static void printUnknownCommand()
+{
+    Style_setTextColor(RedBright);
+    printf("Perintah tidak valid! Ketik HELP; untuk lihat daftar perintah yang valid.\n\n");
+    Style_resetStyle();
+}
 
 Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "REGISTER")) return COMMAND_REGISTER;
@@ -38,6 +77,7 @@ Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "SEARCH_SUBGRODDIT")) return COMMAND_SEARCH_SUBGRODDIT;
     if (isWordEqual(perintah, "SAVE")) return COMMAND_SAVE;
     if (isWordEqual(perintah, "LOAD")) return COMMAND_LOAD;
+    if (isWordEqual(perintah, "HELP")) return COMMAND_HELP;
 
     return COMMAND_INVALID;
 }
@@ -54,7 +94,7 @@ void inputCommand() {
                 if (currentChar == MARK) {
                     registerUser(&globalListUser);
                 } else {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("REGISTER");
                 } 
                 break;
             }
@@ -63,7 +103,7 @@ void inputCommand() {
                 if (currentChar == MARK) {
                     loginUser(globalListUser);
                 } else {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("LOGIN");
                 } 
                 break;
             }
@@ -72,7 +112,7 @@ void inputCommand() {
                 if (currentChar == MARK) {
                     logoutUser();
                 } else {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("LOGOUT");
                 } 
                 break;
             }
@@ -80,23 +120,25 @@ void inputCommand() {
             {
                 if (currentChar == MARK) {
                     system("clear");
+                    Style_setTextColor(GreenBright);
                     printf("\nTerima kasih telah menggunakan aplikasi kami!\n\n");
+                    Style_resetStyle();
                     quit();
                 } else {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("QUIT");
                 } 
                 break;
             }
         case COMMAND_PROFILE:
             {   
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("PROFILE <nama>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("PROFILE <nama>");
                     break;
                 }
 
@@ -111,27 +153,27 @@ void inputCommand() {
                     // masuk ke prosedur post
                     runPost();
                     // debug
-                    printf("Masuk ke dalam post!\n\n");
+                    printInfo("Masuk ke dalam post!\n\n");
                 } else {
-                    printf("Perintah tidak valid!\n\n");
+                    printError("Perintah tidak valid!\n\n");
                 } 
                 break;
             }
         case COMMAND_VIEWPOST:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("VIEW_POST <post_id>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("VIEW_POST <post_id>");
                     break;
                 }
 
                 if (!isPostID()) {
-                    printf("Masukan post id tidak valid!\n\n");
+                    printError("Masukan post id tidak valid!\n\n");
                     break;
                 }
 
@@ -146,18 +188,18 @@ void inputCommand() {
         case COMMAND_DELETE_POST:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("DELETE_POST <post_id>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("DELETE_POST <post_id>");
                     break;
                 }
 
                 if (!isPostID()) {
-                    printf("Masukan post id tidak valid!\n\n");
+                    printError("Masukan post id tidak valid!\n\n");
                     break;
                 }
 
@@ -166,29 +208,29 @@ void inputCommand() {
                 runDeletePost(currentWord);
 
                 // debug
-                printf("Masuk ke delete post!\n\n");
+                printInfo("Masuk ke delete post!\n\n");
                 break;
             }
         case COMMAND_CREATE_SUBGRODDIT:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("CREATE_SUBGRODDIT <r/nama_subgroddit>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("CREATE_SUBGRODDIT <r/nama_subgroddit>");
                     break;
                 }
 
                 Word subgrodditName = currentWord;
                 if (subgrodditName.Length < 2) {
-                    printf("Nama subgroddit tidak valid!\n\n");
+                    printError("Nama subgroddit tidak valid!\n\n");
                     break;
                 } 
                 if (subgrodditName.TabWord[0] != 'r' || subgrodditName.TabWord[1] != '/') {
-                    printf("Nama subgroddit harus diawali dengan 'r/'!\n\n");
+                    printError("Nama subgroddit harus diawali dengan 'r/'!\n\n");
                     break;
                 }
 
@@ -202,31 +244,31 @@ void inputCommand() {
         case COMMAND_VIEW_SUBGRODDIT:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("VIEW_SUBGRODDIT <r/nama_subgroddit> <HOT|NEW> <INCR|DECR>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n"); 
+                    printUsageHint("VIEW_SUBGRODDIT <r/nama_subgroddit> <HOT|NEW> <INCR|DECR>"); 
                     break; 
                 }
                 Word subName = currentWord;
                 
                 if (subName.Length < 2 || subName.TabWord[0] != 'r' || subName.TabWord[1] != '/') {
-                    printf("Nama subgroddit harus diawali dengan 'r/'!\n\n");
+                    printError("Nama subgroddit harus diawali dengan 'r/'!\n\n");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n"); 
+                    printUsageHint("VIEW_SUBGRODDIT <r/nama_subgroddit> <HOT|NEW> <INCR|DECR>"); 
                     break; 
                 }
                 Word mode = currentWord;
                 
                 if (!isWordEqual(mode, "NEW") && !isWordEqual(mode, "HOT")) {
-                    printf("Masukan mode tidak valid! (Gunakan HOT atau NEW)\n\n");
+                    printError("Masukan mode tidak valid! (Gunakan HOT atau NEW)\n\n");
                     break;
                 }
 
@@ -234,7 +276,7 @@ void inputCommand() {
                 Word order = currentWord;                
 
                 if (!isWordEqual(order, "INCR") && !isWordEqual(order, "DECR")) {
-                    printf("Masukan order tidak valid! (Gunakan INCR atau DECR)\n\n");
+                    printError("Masukan order tidak valid! (Gunakan INCR atau DECR)\n\n");
                     break;
                 }
 
@@ -245,18 +287,18 @@ void inputCommand() {
         case COMMAND_COMMENT:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("COMMENT <post_id> <parent_comment_id/-1>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("COMMENT <post_id> <parent_comment_id/-1>");
                     break;
                 }
 
                 if (!isPostID()) {
-                    printf("Masukan post id tidak valid!\n\n");
+                    printError("Masukan post id tidak valid!\n\n");
                     break;
                 }
 
@@ -264,12 +306,12 @@ void inputCommand() {
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("COMMENT <post_id> <parent_comment_id/-1>");
                     break;
                 }
 
                 if (!isStringInteger(currentWord)) {
-                    printf("Masukan comment id bukan sebuah integer!\n\n");
+                    printError("Masukan comment id bukan sebuah integer!\n\n");
                     break;
                 }
                 
@@ -279,13 +321,15 @@ void inputCommand() {
                 while ((c = getchar()) != '\n' && c != EOF) {}
 
                 char commentContent[MAX_CONTENT_LENGTH];
+                Style_setTextColor(YellowBright);
                 printf("Masukkan komentar: ");
+                Style_resetStyle();
                 if (fgets(commentContent, MAX_CONTENT_LENGTH, stdin) == NULL) {
-                    printf("Komentar gagal dibaca!\n\n");
+                    printError("Komentar gagal dibaca!\n\n");
                     break;
                 }
 
-                size_t len = strLength(commentContent);
+                int len = strLength(commentContent);
 
                 if (len > 0 && commentContent[len - 1] == '\n') {
                     commentContent[len - 1] = '\0';
@@ -300,7 +344,7 @@ void inputCommand() {
                 commentOnPost(activeUserId, wordToString(postID),
                             commentContent, commentID, &globalListPost);
 
-                printf("Masuk ke comment!\n\n");
+                printInfo("Masuk ke comment!\n\n");
                 currentChar = ';';
                 break;
             }
@@ -308,18 +352,18 @@ void inputCommand() {
         case COMMAND_DELETE_COMMENT:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("DELETE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("DELETE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 if (!isPostID()) {
-                    printf("Masukan post id tidak valid!\n\n");
+                    printError("Masukan post id tidak valid!\n\n");
                     break;
                 }
 
@@ -327,12 +371,12 @@ void inputCommand() {
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("DELETE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 if (!isStringInteger(currentWord)) {
-                    printf("Masukan comment id bukan sebuah integer!\n\n");
+                    printError("Masukan comment id bukan sebuah integer!\n\n");
                     break;
                 }
 
@@ -340,24 +384,24 @@ void inputCommand() {
                 // masuk ke prosedur delete comment
                 deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost);
                 // debug
-                printf("Masuk ke delete comment!\n\n");
+                printInfo("Masuk ke delete comment!\n\n");
                 break;
             }
         case COMMAND_UPVOTE_POST:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("UPVOTE_POST <post_id>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("UPVOTE_POST <post_id>");
                     break;
                 }
 
                 if (!isPostID()) {
-                    printf("Masukan post id tidak valid!\n\n");
+                    printError("Masukan post id tidak valid!\n\n");
                     break;
                 }
 
@@ -365,24 +409,24 @@ void inputCommand() {
                 upvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);                
 
                 // debug
-                printf("Masuk ke upvote post!\n\n");
+                printInfo("Masuk ke upvote post!\n\n");
                 break;
             }
         case COMMAND_DOWNVOTE_POST:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("DOWNVOTE_POST <post_id>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("DOWNVOTE_POST <post_id>");
                     break;
                 }
 
                 if (!isPostID()) {
-                    printf("Masukan post id tidak valid!\n\n");
+                    printError("Masukan post id tidak valid!\n\n");
                     break;
                 }
 
@@ -390,24 +434,24 @@ void inputCommand() {
                 downvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);
 
                 // debug
-                printf("Masuk ke downvote post!\n\n");
+                printInfo("Masuk ke downvote post!\n\n");
                 break;
             }
         case COMMAND_UNDOVOTE_POST:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("UNDO_VOTE_POST <post_id>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("UNDO_VOTE_POST <post_id>");
                     break;
                 }
 
                 if (!isPostID()) {
-                    printf("Masukan post id tidak valid!\n\n");
+                    printError("Masukan post id tidak valid!\n\n");
                     break;
                 }
 
@@ -415,24 +459,24 @@ void inputCommand() {
                 undovotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);
 
                 // debug
-                printf("Masuk ke undovote post!\n\n");
+                printInfo("Masuk ke undovote post!\n\n");
                 break;
             }
         case COMMAND_UPVOTE_COMMENT:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("UPVOTE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("UPVOTE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 if (!isPostID()) {
-                    printf("Masukan id bukan sebuah integer!\n\n");
+                    printError("Masukan id bukan sebuah integer!\n\n");
                     break;
                 }
 
@@ -440,12 +484,12 @@ void inputCommand() {
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("UPVOTE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 if (!isStringInteger(currentWord)) {
-                    printf("Masukan comment id bukan sebuah integer!\n\n");
+                    printError("Masukan comment id bukan sebuah integer!\n\n");
                     break;
                 }
 
@@ -455,24 +499,24 @@ void inputCommand() {
                 upvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
 
                 // debug
-                printf("Masuk ke upvote comment!\n\n");
+                printInfo("Masuk ke upvote comment!\n\n");
                 break;
             }
         case COMMAND_DOWNVOTE_COMMENT:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("DOWNVOTE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("DOWNVOTE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 if (!isPostID()) {
-                    printf("Masukan post id tidak valid!\n\n");
+                    printError("Masukan post id tidak valid!\n\n");
                     break;
                 }
 
@@ -480,12 +524,12 @@ void inputCommand() {
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("DOWNVOTE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 if (!isStringInteger(currentWord)) {
-                    printf("Masukan comment id bukan sebuah integer!\n\n");
+                    printError("Masukan comment id bukan sebuah integer!\n\n");
                     break;
                 }
 
@@ -495,24 +539,24 @@ void inputCommand() {
                 downvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
 
                 // debug
-                printf("Masuk ke downvote comment!\n\n");
+                printInfo("Masuk ke downvote comment!\n\n");
                 break;
             }
         case COMMAND_UNDOVOTE_COMMENT:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("UNDO_VOTE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("UNDO_VOTE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 if (!isPostID()) {
-                    printf("Masukan post id tidak valid!\n\n");
+                    printError("Masukan post id tidak valid!\n\n");
                     break;
                 }
 
@@ -520,12 +564,12 @@ void inputCommand() {
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("UNDO_VOTE_COMMENT <post_id> <comment_id>");
                     break;
                 }
 
                 if (!isStringInteger(currentWord)) {
-                    printf("Masukan comment id bukan sebuah integer!\n\n");
+                    printError("Masukan comment id bukan sebuah integer!\n\n");
                     break;
                 }
 
@@ -535,19 +579,19 @@ void inputCommand() {
                 undovoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
 
                 // debug
-                printf("Masuk ke undovote comment!\n\n");
+                printInfo("Masuk ke undovote comment!\n\n");
                 break;
             }
         case COMMAND_FOLLOW:
             {   
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("FOLLOW <nama>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("FOLLOW <nama>");
                     break;
                 }
 
@@ -559,13 +603,13 @@ void inputCommand() {
         case COMMAND_UNFOLLOW:
             {   
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("UNFOLLOW <nama>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("UNFOLLOW <nama>");
                     break;
                 }
                 
@@ -576,13 +620,13 @@ void inputCommand() {
         case COMMAND_FOLLOWERS:
             {   
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("FOLLOWERS <nama>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("FOLLOWERS <nama>");
                     break;
                 }
 
@@ -599,13 +643,13 @@ void inputCommand() {
         case COMMAND_FOLLOWING:
             {   
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("FOLLOWING <nama>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("FOLLOWING <nama>");
                     break;
                 }
 
@@ -618,14 +662,14 @@ void inputCommand() {
                 if (currentChar == MARK) {
                     friendRecommendation();
                 } else {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("FRIEND_RECOMMENDATION");
                 }
                 break;
             }
         case COMMAND_SHOW_FEED:
             {   
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("SHOW_FEED <LATEST|NEWEST> <limit>");
                     break;
                 }
 
@@ -633,13 +677,13 @@ void inputCommand() {
 
                 Word order = currentWord;
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("SHOW_FEED <LATEST|NEWEST> <limit>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("SHOW_FEED <LATEST|NEWEST> <limit>");
                     break;
                 }
 
@@ -651,13 +695,13 @@ void inputCommand() {
         case COMMAND_SEARCH_USER:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("SEARCH_USER <keyword>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("SEARCH_USER <keyword>");
                     break;
                 }
 
@@ -669,13 +713,13 @@ void inputCommand() {
         case COMMAND_SEARCH_POST:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("SEARCH_POST <keyword>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("SEARCH_POST <keyword>");
                     break;
                 }
 
@@ -687,13 +731,13 @@ void inputCommand() {
         case COMMAND_SEARCH_SUBGRODDIT:
             {
                 if (currentChar == MARK) {
-                    printf("Perintah tidak lengkap!\n\n");
+                    printUsageHint("SEARCH_SUBGRODDIT <keyword>");
                     break;
                 }
 
                 ADVWORD();
                 if (currentChar != MARK) {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("SEARCH_SUBGRODDIT <keyword>");
                     break;
                 }
 
@@ -708,7 +752,7 @@ void inputCommand() {
                     initSave();
 
                 } else {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("SAVE");
                 } 
                 break;
             }
@@ -719,13 +763,22 @@ void inputCommand() {
                     initLoad();
 
                 } else {
-                    printf("Perintah tidak valid!\n\n");
+                    printInvalidFormat("LOAD");
                 } 
+                break;
+            }
+        case COMMAND_HELP:
+            {
+                if (currentChar == MARK) {
+                    help();
+                } else {
+                    printInvalidFormat("HELP");
+                }
                 break;
             }
         case COMMAND_INVALID:
             {
-                printf("Perintah tidak valid sama sekali!\n\n");
+                printUnknownCommand();
                 break;
             }
     }

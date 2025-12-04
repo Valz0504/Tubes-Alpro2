@@ -1,8 +1,54 @@
 #include "core/subgrodit/subgrodit.h"
 #include "adt/mesin-abstrak/config.h"
 #include "utils/string/string.h"
+#include "utils/style/style.h"
 #include <stdio.h>
 #include <stdlib.h>
+
+static void printSubgrodditBanner()
+{
+    Style_setTextColorRGB(255, 199, 95);
+    Style_setBold(true);
+    printf("  .-')               .-. .-')              _  .-')               _ .-') _  _ .-') _            .-') _    \n");
+    printf(" ( OO ).             \\  ( OO )            ( \\( -O )             ( (  OO) )( (  OO) )          (  OO) )   \n");
+    printf("(_)---\\_) ,--. ,--.   ;-----.\\   ,----.    ,------.  .-'),-----. \\     .'_ \\     .'_   ,-.-') /     '._  \n");
+    printf("/    _ |  |  | |  |   | .-.  |  '  .-./-') |   /`. '( OO'  .-.  ',`'--..._),`'--..._)  |  |OO)|'--...__) \n");
+    printf("\\  :` `.  |  | | .-') | '-' /_) |  |_( O- )|  /  | |/   |  | |  ||  |  \\  '|  |  \\  '  |  |  \\'--.  .--' \n");
+    printf(" '..`''.) |  |_|( OO )| .-. `.  |  | .--, \\|  |_.' |\\_) |  |\\|  ||  |   ' ||  |   ' |  |  |(_/   |  |    \n");
+    printf(".-._)   \\ |  | | `-' /| |  \\  |(|  | '. (_/|  .  '.'  \\ |  | |  ||  |   / :|  |   / : ,|  |_.'   |  |    \n");
+    printf("\\       /('  '-'(_.-' | '--'  / |  '--'  | |  |\\  \\    `'  '-'  '|  '--'  /|  '--'  /(_|  |      |  |    \n");
+    printf(" `-----'   `-----'    `------'   `------'  `--' '--'     `-----' `-------' `-------'   `--'      `--'    \n");
+    Style_resetStyle();
+    printf("\n");
+}
+
+static void printError(const char *msg)
+{
+    Style_setTextColor(RedBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printWarn(const char *msg)
+{
+    Style_setTextColor(YellowBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printInfo(const char *msg)
+{
+    Style_setTextColor(CyanBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printSuccess(const char *msg)
+{
+    Style_setTextColor(GreenBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
 
 Subgrodit createSubgrodit(const char *subgrodit_id, const char *nama) {
     Subgrodit sg;
@@ -36,10 +82,16 @@ long long dateTimeToLong(DateTime dt) {
 }
 
 void runCreateSubgrodit(Word wName) {
+    printSubgrodditBanner();
     char *nameString = wordToString(wName);
 
     if (findSubgrodditIndex(wName) != -1) {
-        printf("Subgroddit %s sudah ada! Gunakan nama lain.\n", nameString);
+        printError("Subgroddit ");
+        Style_setTextColor(CyanBright);
+        printf("%s", nameString);
+        Style_setTextColor(RedBright);
+        printf(" sudah ada! Gunakan nama lain.\n");
+        Style_resetStyle();
         free(nameString);
         return;
     }
@@ -52,19 +104,30 @@ void runCreateSubgrodit(Word wName) {
     LinkedListSubgrodit_pushBack(&globalListSubgroddit, newSg);
     Trie_insert(&globalSubgrodditNameDictionary, newSg.nama);
 
-    printf("Subgroddit %s berhasil dibuat!\n", nameString);
+    printSuccess("Subgroddit ");
+    Style_setTextColor(CyanBright);
+    printf("%s", nameString);
+    Style_setTextColor(GreenBright);
+    printf(" berhasil dibuat!\n");
+    Style_resetStyle();
     free(nameString);
 }
 
 void runViewSubgrodit(Word wName, Word wMode, Word wOrder) {
+    printSubgrodditBanner();
     char *subName = wordToString(wName);
     char *mode = wordToString(wMode);
     char *order = wordToString(wOrder);
 
     int idx = findSubgrodditIndex(wName);
     if (idx == -1) {
-        printf("Subgroddit %s belum ditemukan!\n", subName);
-        printf("Gunakan perintah CREATE_SUBGRODDIT terlebih dahulu untuk membuatnya.\n");
+        printError("Subgroddit ");
+        Style_setTextColor(CyanBright);
+        printf("%s", subName);
+        Style_setTextColor(RedBright);
+        printf(" belum ditemukan!\n");
+        Style_resetStyle();
+        printWarn("Gunakan perintah CREATE_SUBGRODDIT terlebih dahulu untuk membuatnya.\n");
         free(subName); free(mode); free(order);
         return;
     }
@@ -113,24 +176,37 @@ void runViewSubgrodit(Word wName, Word wMode, Word wOrder) {
     }
 
     if (LinkedListPost_isEmpty(tempList)) {
-        printf("Subgroddit %s masih kosong. Jadilah yang pertama memposting!\n", subName);
+        printWarn("Subgroddit ");
+        Style_setTextColor(CyanBright);
+        printf("%s", subName);
+        Style_setTextColor(YellowBright);
+        printf(" masih kosong. Jadilah yang pertama memposting!\n");
+        Style_resetStyle();
     } else {
-        printf("Subgroddit: %s (sorted by %s %s)\n\n", subName, mode, order);
+        Style_setTextColor(YellowBright);
+        printf("Subgroddit: ");
+        Style_setTextColor(CyanBright);
+        printf("%s ", subName);
+        Style_setTextColor(MagentaBright);
+        printf("(sorted by %s %s)\n\n", mode, order);
+        Style_resetStyle();
         
         int count = LinkedListPost_length(tempList);
         for (int j = 0; j < count; j++) {
             Post p = LinkedListPost_getElement(tempList, j);
             
-            printf("%d. [%s] %s (%d/%d) - oleh %s\n", 
-                j+1, 
-                p.post_id, 
-                p.title, 
-                p.upvotes, 
-                p.downvotes, 
-                p.author_id
-            );
+            Style_setTextColor(GreenBright);
+            printf("%d. ", j+1);
+            Style_setTextColor(CyanBright);
+            printf("[%s] %s ", p.post_id, p.title);
+            Style_setTextColor(YellowBright);
+            printf("(%d/%d) ", p.upvotes, p.downvotes);
+            Style_setTextColor(MagentaBright);
+            printf("- oleh %s\n", p.author_id);
+            Style_resetStyle();
         }
-        printf("\nGunakan VIEW_POST <ID> untuk melihat detail postingan.\n");
+        printf("\n");
+        printInfo("Gunakan VIEW_POST <ID> untuk melihat detail postingan.\n");
     }
 
     LinkedListPost_free(&tempList);

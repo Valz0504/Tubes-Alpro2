@@ -4,6 +4,31 @@
 #include "adt/linked-list/linked-list-user.h"
 #include "adt/trie/trie.h"
 #include "adt/mesin-abstrak/config.h"
+#include "utils/style/style.h"
+
+static void printSearchBanner()
+{
+    Style_setTextColorRGB(255, 199, 95);
+    Style_setBold(true);
+    printf("  .-')      ('-.   ('-.     _  .-')             ('-. .-. \n");
+    printf(" ( OO ).  _(  OO) ( OO ).-.( \\( -O )           ( OO )  / \n");
+    printf("(_)---\\_)(,------./ . --. / ,------.   .-----. ,--. ,--. \n");
+    printf("/    _ |  |  .---'| \\\\-.  \\  |   /`. ' '  .--./ |  | |  | \n");
+    printf("\\  :` `.  |  |  .-'-'  |  | |  /  | | |  |('-. |   .|  | \n");
+    printf(" '..`''.)|  '--.\\| |_.'  | |  |_.' |/_) |OO  )|       | \n");
+    printf(".-._)   \\ |  .--' |  .-.  | |  .  '.'||  |`-'| |  .-.  | \n");
+    printf("\\       / |  `---.|  | |  | |  |\\  \\(_'  '--'\\ |  | |  | \n");
+    printf(" `-----'  `------'`--' `--' `--' '--'  `-----' `--' `--' \n");
+    Style_resetStyle();
+    printf("\n");
+}
+
+static void printError(const char *msg)
+{
+    Style_setTextColor(RedBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
 
 void initializeDictionary(LinkedListUser listUser, LinkedListPost listPost, LinkedListSubgroddit listSubgroddit)
 {
@@ -46,7 +71,11 @@ int outputAllEntry(Trie *dictionary, int number)
 {
     if (dictionary == NULL) return number;
     if (!strIsEmpty(dictionary->value)) {
-        printf("%d. %s\n", number++, dictionary->value);
+        Style_setTextColor(GreenBright);
+        printf("%d. ", number++);
+        Style_setTextColor(CyanBright);
+        printf("%s\n", dictionary->value);
+        Style_resetStyle();
     }
     for (int i = 0; i < TRIE_CHAR; i++) {
         if (dictionary->next[i] != NULL) {
@@ -63,7 +92,17 @@ int outputAllPost(Trie *dictionary, int number)
         Post* post = LinkedListPost_findPointerByTitle(globalListPost, dictionary->value);
         if (post != NULL) {
             Subgrodit* subgrodit = LinkedListSubgrodit_findPointerById(globalListSubgroddit, post->subgrodit_id);
-            printf("%d. [%s] %s - oleh %s\n", number++, subgrodit->nama, dictionary->value, post->author_id);
+            Style_setTextColor(GreenBright);
+            printf("%d. ", number++);
+            Style_setTextColor(MagentaBright);
+            printf("[%s] ", subgrodit->nama);
+            Style_setTextColor(CyanBright);
+            printf("%s", dictionary->value);
+            Style_setTextColor(YellowBright);
+            printf(" - oleh ");
+            Style_setTextColor(MagentaBright);
+            printf("%s\n", post->author_id);
+            Style_resetStyle();
         }
     }
     for (int i = 0; i < TRIE_CHAR; i++) {
@@ -76,10 +115,22 @@ int outputAllPost(Trie *dictionary, int number)
 
 void searchUser(const char *username)
 {
-    printf("Menampilkan hasil pencarian user dengan prefix \"%s\"...\n", username);
+    printSearchBanner();
+    Style_setTextColor(YellowBright);
+    printf("Menampilkan hasil pencarian user dengan prefix \"");
+    Style_setTextColor(CyanBright);
+    printf("%s", username);
+    Style_setTextColor(YellowBright);
+    printf("\"...\n");
+    Style_resetStyle();
     Trie *prefixDictionary = Trie_findTrie(&globalUsernameDictionary, username);
     if (prefixDictionary == NULL) {
-        printf("Tidak ada user dengan prefix \"%s\"\n", username);
+        printError("Tidak ada user dengan prefix \"");
+        Style_setTextColor(CyanBright);
+        printf("%s", username);
+        Style_setTextColor(RedBright);
+        printf("\"\n");
+        Style_resetStyle();
     }
     else {
         outputAllEntry(prefixDictionary, 1);
@@ -89,10 +140,22 @@ void searchUser(const char *username)
 
 void searchPost(const char *postTitle)
 {
-    printf("Menampilkan hasil pencarian post dengan prefix \"%s\"...\n", postTitle);
+    printSearchBanner();
+    Style_setTextColor(YellowBright);
+    printf("Menampilkan hasil pencarian post dengan prefix \"");
+    Style_setTextColor(CyanBright);
+    printf("%s", postTitle);
+    Style_setTextColor(YellowBright);
+    printf("\"...\n");
+    Style_resetStyle();
     Trie *prefixDictionary = Trie_findTrie(&globalPostTitleDictionary, postTitle);
     if (prefixDictionary == NULL) {
-        printf("Tidak ada post dengan prefix \"%s\"\n", postTitle);
+        printError("Tidak ada post dengan prefix \"");
+        Style_setTextColor(CyanBright);
+        printf("%s", postTitle);
+        Style_setTextColor(RedBright);
+        printf("\"\n");
+        Style_resetStyle();
     }
     else {
         outputAllPost(prefixDictionary, 1);
@@ -102,10 +165,22 @@ void searchPost(const char *postTitle)
 
 void searchSubgroddit(const char *subgrodditName)
 {
-    printf("Menampilkan hasil pencarian subgroddit dengan prefix \"%s\"...\n", subgrodditName);
+    printSearchBanner();
+    Style_setTextColor(YellowBright);
+    printf("Menampilkan hasil pencarian subgroddit dengan prefix \"");
+    Style_setTextColor(CyanBright);
+    printf("%s", subgrodditName);
+    Style_setTextColor(YellowBright);
+    printf("\"...\n");
+    Style_resetStyle();
     Trie *prefixDictionary = Trie_findTrie(&globalSubgrodditNameDictionary, subgrodditName);
     if (prefixDictionary == NULL) {
-        printf("Tidak ada subgroddit dengan prefix \"%s\"\n", subgrodditName);
+        printError("Tidak ada subgroddit dengan prefix \"");
+        Style_setTextColor(CyanBright);
+        printf("%s", subgrodditName);
+        Style_setTextColor(RedBright);
+        printf("\"\n");
+        Style_resetStyle();
     }
     else {
         outputAllEntry(prefixDictionary, 1);

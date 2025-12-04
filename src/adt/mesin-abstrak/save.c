@@ -7,6 +7,45 @@
 #include "utils/string/string.h"
 #include "utils/hash/sha256.h"
 #include "utils/encrypt/encrypt616.h"
+#include "utils/style/style.h"
+
+static void printSaveBanner()
+{
+    Style_setTextColorRGB(255, 199, 95);
+    Style_setBold(true);
+    printf("  .-')     ('-.          (`-.      ('-.   \n");
+    printf(" ( OO ).  ( OO ).-.    _(OO  )_  _(  OO)  \n");
+    printf("(_)---\\_) / . --. /,--(_/   ,. \\(,------. \n");
+    printf("/    _ |  | \\-.  \\ \\   \\   /(__/ |  .---' \n");
+    printf("\\  :` `..-'-'  |  | \\   \\ /   /  |  |     \n");
+    printf(" '..`''.)\\| |_.'  |  \\   '   /, (|  '--.  \n");
+    printf(".-._)   \\ |  .-.  |   \\     /__) |  .--'  \n");
+    printf("\\       / |  | |  |    \\   /     |  `---. \n");
+    printf(" `-----'  `--' `--'     `-'      `------' \n");
+    Style_resetStyle();
+    printf("\n");
+}
+
+static void printError(const char *msg)
+{
+    Style_setTextColor(RedBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printInfo(const char *msg)
+{
+    Style_setTextColor(CyanBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
+
+static void printSuccess(const char *msg)
+{
+    Style_setTextColor(GreenBright);
+    printf("%s", msg);
+    Style_resetStyle();
+}
 
 void saveCommentRecursive(FILE *file, TreeComment *tree) {
     if (tree == NULL) return;
@@ -474,12 +513,15 @@ void hashAllPassword() {
 
 void initSave() 
 {
+    printSaveBanner();
+    Style_setTextColor(YellowBright);
     printf("Masukkan nama folder penyimpanan: ");
+    Style_resetStyle();
     
     STARTWORD(NULL);
 
     if (currentChar != MARK) {
-        printf("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
+        printError("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
         return;
     }
 
@@ -495,9 +537,15 @@ void initSave()
     folderName[idx] = '\0';
 
     if (!isFolderExists(folderName)) {
-        printf("Belum terdapat %s. Akan dilakukan pembuatan %s terlebih dahulu.\n\n", folderName, folderName);
-        printf("Mohon tunggu...\n");
-        printf("1...\n2...\n3...\n\n");
+        Style_setTextColor(YellowBright);
+        printf("Belum terdapat ");
+        Style_setTextColor(CyanBright);
+        printf("%s", folderName);
+        Style_setTextColor(YellowBright);
+        printf(". Akan dilakukan pembuatan %s terlebih dahulu.\n\n", folderName);
+        Style_resetStyle();
+        printInfo("Mohon tunggu...\n");
+        printInfo("1...\n2...\n3...\n\n");
 
         char folderPath[256];
         buildDataPath(folderPath, folderName, "");
@@ -510,55 +558,71 @@ void initSave()
         int check = mkdir(folderPath, 0777);
 
         if (check == 0) {
-            printf("%s sudah berhasil dibuat!\n\n", folderName);
+            printSuccess("");
+            Style_setTextColor(CyanBright);
+            printf("%s", folderName);
+            Style_setTextColor(GreenBright);
+            printf(" sudah berhasil dibuat!\n\n");
+            Style_resetStyle();
         } else {
-            printf("Gagal membuat folder %s.\n\n", folderName);
+            printError("Gagal membuat folder ");
+            Style_setTextColor(CyanBright);
+            printf("%s.\n\n", folderName);
+            Style_resetStyle();
             return;
         }
     }
 
     if (hashingEnabled) {
-        printf("Hashing sudah diaktifkan.");
+        printInfo("Hashing sudah diaktifkan.");
     }
     else {
+        Style_setTextColor(YellowBright);
         printf("Aktifkan hashing password? (Y/N): ");
+        Style_resetStyle();
 
         STARTWORD(NULL);
 
         if (currentChar != MARK) {
-            printf("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
+            printError("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
             return;
         }
 
         if (strICompare(wordToString(currentWord), "Y") == 0) {
-            printf("Hashing password diaktifkan.\n");
+            printSuccess("Hashing password diaktifkan.\n");
             hashAllPassword();
             hashingEnabled = true;
         }
         else {
-            printf("Hashing password tidak diaktifkan.\n");
+            printInfo("Hashing password tidak diaktifkan.\n");
         }
     }
 
+    Style_setTextColor(YellowBright);
     printf("Apakah Anda ingin mengaktifkan enkripsi file? (Y/N): ");
+    Style_resetStyle();
     STARTWORD(NULL);
     if (currentChar != MARK) {
-        printf("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
+        printError("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
         return;
     }
 
     if (strICompare(wordToString(currentWord), "Y") == 0) {
-        printf("Enkripsi file diaktifkan.\n");
+        printSuccess("Enkripsi file diaktifkan.\n");
         encryptionEnabled = true;
     }
     else {
-        printf("Enkripsi file tidak diaktifkan.\n");
+        printInfo("Enkripsi file tidak diaktifkan.\n");
         encryptionEnabled = false;
     }
     
-    printf("Anda akan melakukan penyimpanan di %s.\n\n", folderName);
-    printf("Mohon tunggu...\n");
-    printf("1...\n2...\n3...\n\n");
+    Style_setTextColor(YellowBright);
+    printf("Anda akan melakukan penyimpanan di ");
+    Style_setTextColor(CyanBright);
+    printf("%s.\n\n", folderName);
+    Style_resetStyle();
+    printInfo("Mohon tunggu...\n");
+    printInfo("1...\n2...\n3...\n\n");
 
     saveSecurity(folderName);
     saveUser(folderName);
@@ -568,5 +632,10 @@ void initSave()
     saveVoting(folderName);
     saveSocial(folderName);
 
-    printf("Data berhasil disimpan ke folder '%s'!\n\n", folderName);
+    printSuccess("Data berhasil disimpan ke folder '");
+    Style_setTextColor(CyanBright);
+    printf("%s", folderName);
+    Style_setTextColor(GreenBright);
+    printf("'!\n\n");
+    Style_resetStyle();
 }

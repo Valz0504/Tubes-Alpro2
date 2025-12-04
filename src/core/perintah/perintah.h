@@ -6,6 +6,7 @@
 #include "adt/mesin-abstrak/config.h"
 #include "core/profil/profil.h"
 #include "core/users/users.h"
+#include "core/help/help.h"
 
 typedef enum {
     COMMAND_REGISTER,
@@ -37,6 +38,7 @@ typedef enum {
     COMMAND_SEARCH_SUBGRODDIT,
     COMMAND_SAVE,
     COMMAND_LOAD,
+    COMMAND_HELP,
     COMMAND_INVALID
 } Command_State;
 
