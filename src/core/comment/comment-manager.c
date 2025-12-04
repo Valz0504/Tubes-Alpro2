@@ -1,6 +1,7 @@
 #include "comment-manager.h"
 #include "adt/linked-list/linked-list-tree-comment.h"
 #include "utils/style/style.h"
+#include "utils/string/string.h"
 
 static void printCommentBanner()
 {
@@ -25,7 +26,6 @@ static void printError(const char *msg)
     printf("%s", msg);
     Style_resetStyle();
 }
-#include "utils/string/string.h"
 
 // Fungsi helper untuk mengecek apakah substring ada di dalam string (case insensitive)
 static boolean containsBadword(const char* content, const char* badword) {
@@ -80,10 +80,51 @@ static const char* detectBadword(const char* content) {
 
 void commentOnPost(const char* author_id, const char* post_id, const char* content, int parent_comment_id, LinkedListPost* posts){
     printCommentBanner();
+    const char *finalContent = content;
+
+    char localBuffer[MAX_CONTENT_LENGTH];
+    if (finalContent == NULL || finalContent[0] == '\0') {
+        Style_setTextColor(YellowBright);
+        printf("Masukkan komentar: ");
+        Style_resetStyle();
+
+        STARTWORD(NULL);
+        int len = 0;
+        localBuffer[0] = '\0';
+        while (1) {
+            if (len > 0 && currentWord.Length > 0 && len < MAX_CONTENT_LENGTH - 1) {
+                localBuffer[len++] = ' ';
+            }
+            for (int i = 0; i < currentWord.Length && len < MAX_CONTENT_LENGTH - 1; i++) {
+                localBuffer[len++] = currentWord.TabWord[i];
+            }
+            localBuffer[len] = '\0';
+
+            if (currentChar == MARK) break;
+            ADVWORD();
+        }
+
+        while (len > 0 && localBuffer[len - 1] == ';') {
+            localBuffer[--len] = '\0';
+        }
+
+        if (len == 0) {
+            printError("Komentar gagal dibaca!\n\n");
+            return;
+        }
+
+        finalContent = localBuffer;
+    }
+
     // Cek apakah ada badword dalam komentar
-    const char* detectedBadword = detectBadword(content);
+    const char* detectedBadword = detectBadword(finalContent);
     if (detectedBadword != NULL) {
-        printf("Komentar tidak dapat ditambahkan karena mengandung kata kasar: \"%s\"\n", detectedBadword);
+        printError("Komentar tidak dapat ditambahkan karena mengandung kata kasar: \"");
+        Style_setTextColor(MagentaBright);
+        printf("%s", detectedBadword);
+        Style_setTextColor(RedBright);
+        printf("\"\n");
+        Style_resetStyle();
         return;
     }
 
@@ -104,7 +145,7 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
         // Tambah komentar langsung pada post
         int new_comment_id = increasingCommentID++;
         
-        Comment new_comment = createComment(new_comment_id, post_id, author_id, -1, content);
+        Comment new_comment = createComment(new_comment_id, post_id, author_id, -1, finalContent);
         TreeComment_addChildValue(&Comments(*p), new_comment);
         
         Style_setTextColor(GreenBright);
@@ -133,7 +174,7 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
         }
         // Tambah komentar pada parent_tree
         int new_comment_id = increasingCommentID++;
-        Comment new_comment = createComment(new_comment_id, post_id, author_id, parent_comment_id, content);
+        Comment new_comment = createComment(new_comment_id, post_id, author_id, parent_comment_id, finalContent);
         TreeComment_addChildValue(parent_tree, new_comment);
         Style_setTextColor(GreenBright);
         printf("Komentar berhasil ditambahkan ke komentar ");
