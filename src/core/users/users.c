@@ -55,7 +55,7 @@ void registerUser(LinkedListUser* listUser) {
     printRegisterBanner();
 
     Style_setTextColor(YellowBright);
-    printf("Masukan username: ");
+    printf("Masukkan username: ");
     Style_resetStyle();
     STARTWORD(NULL);
     
@@ -79,7 +79,7 @@ void registerUser(LinkedListUser* listUser) {
     }
     
     Style_setTextColor(YellowBright);
-    printf("Masukan password: ");
+    printf("Masukkan password: ");
     Style_resetStyle();
     RESETWORD();
     
@@ -142,7 +142,7 @@ void loginUser(LinkedListUser listUser) {
     printLoginBanner();
 
     Style_setTextColor(YellowBright);
-    printf("Masukan username: ");
+    printf("Masukkan username: ");
     Style_resetStyle();
     STARTWORD(NULL);
     
@@ -168,7 +168,7 @@ void loginUser(LinkedListUser listUser) {
     }
 
     Style_setTextColor(YellowBright);
-    printf("Masukan password: ");
+    printf("Masukkan password: ");
     Style_resetStyle();
     RESETWORD();
     STARTWORD(NULL);
