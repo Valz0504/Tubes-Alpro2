@@ -14,14 +14,13 @@ GraphSocial globalGraphSocial;
 Trie globalUsernameDictionary;
 Trie globalPostTitleDictionary;
 Trie globalSubgrodditNameDictionary;
+TrieAhoCorasick badwordDictionary;
 
 int increasingUserID = 0;
 int increasingPostID = 0;
 int increasingSubgrodditID = 0;
 int increasingCommentID = 0;
 char activeUserId[MAX_ID];
-char badwordDictionary[MAX_LENGTH][MAX_LENGTH];
-int badwordCount = 0;
 
 boolean hashingEnabled = false;
 boolean encryptionEnabled = false;
@@ -69,7 +68,7 @@ void loadPost(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "post.csv");
     STARTWORD(path);
-    if (EOP) return;
+    if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
     if (encryptionEnabled || currentChar == COMMA) {
         while (currentChar != NEWLINE) ADV();
@@ -79,7 +78,7 @@ void loadPost(const char *folder) {
     globalListPost = LinkedListPost_create();
     Post post;
 
-    while (!EOP) {
+    while (!EndWord) {
         switch (state) {
             case POST_EXPECT_POST_ID:
                 {
@@ -272,7 +271,7 @@ void loadUser(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "user.csv");
     STARTWORD(path);
-    if (EOP) return;
+    if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
     if (encryptionEnabled || currentChar == COMMA) {
         while (currentChar != NEWLINE) ADV();
@@ -282,7 +281,7 @@ void loadUser(const char *folder) {
     globalListUser = LinkedListUser_create();
     User user;
 
-    while (!EOP) {
+    while (!EndWord) {
         ADVWORD();
         if (encryptionEnabled) {
             currentWord = decryptWord(currentWord);
@@ -353,7 +352,7 @@ void loadVoting(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "voting.csv");
     STARTWORD(path);
-    if (EOP) return;
+    if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
     if (encryptionEnabled || currentChar == COMMA) {
         while (currentChar != NEWLINE) ADV();
@@ -364,7 +363,7 @@ void loadVoting(const char *folder) {
     Voting vote;
 
     boolean type = true;
-    while (!EOP) {
+    while (!EndWord) {
         ADVWORD();
         if (encryptionEnabled) {
             currentWord = decryptWord(currentWord);
@@ -443,7 +442,7 @@ void loadComment(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "comment.csv");
     STARTWORD(path);
-    if (EOP) return;    
+    if (EndWord) return;    
     encryptionEnabled = isSecurityEncryption();
     if (encryptionEnabled || currentChar == COMMA) {
         while (currentChar != NEWLINE) ADV();
@@ -453,7 +452,7 @@ void loadComment(const char *folder) {
     globalListTreeComment = LinkedListTreeComment_create();
     Comment comment;
 
-    while (!EOP) {
+    while (!EndWord) {
         switch (state) {
             case COMMENT_EXPECT_COMMENT_ID:
                 {
@@ -622,7 +621,7 @@ void loadSubgroddit(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "subgroddit.csv");
     STARTWORD(path);
-    if (EOP) return;
+    if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
     if (encryptionEnabled || currentChar == COMMA) {
         while (currentChar != NEWLINE) ADV();
@@ -632,7 +631,7 @@ void loadSubgroddit(const char *folder) {
     globalListSubgroddit = LinkedListSubgrodit_create();
     Subgrodit subgroddit;
 
-    while (!EOP) {
+    while (!EndWord) {
         ADVWORD();
         if (encryptionEnabled) {
             currentWord = decryptWord(currentWord);
@@ -676,7 +675,7 @@ void loadSocial(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "social.csv");
     STARTWORD(path);
-    if (EOP) return;
+    if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
     if (encryptionEnabled || currentChar == COMMA) {
         while (currentChar != NEWLINE) ADV();
@@ -729,7 +728,7 @@ void loadSecurity(const char *folder) {
     char path[256];
     buildDataPath(path, folder, "security.csv");
     STARTWORD(path);
-    if (EOP) return;
+    if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
     if (encryptionEnabled || currentChar == COMMA) {
         while (currentChar != NEWLINE) ADV();
@@ -762,42 +761,31 @@ void loadSecurity(const char *folder) {
     }
 }
 
-void loadBadwords() {
-    char path[] = "data/abusive.csv";
+void loadBadwords(const char *folder) {
+    char path[256];
+    buildDataPath(path, folder, "abusive.csv");
     STARTWORD(path);
-
-    badwordCount = 0;
-    for (int i = 0; i < 100; i++) {
-        badwordDictionary[i][0] = '\0';
+    if (EndWord) return;
+    encryptionEnabled = isSecurityEncryption();
+    if (encryptionEnabled || currentChar == COMMA) {
+        while (currentChar != NEWLINE) ADV();
+        ADV();
     }
 
-    if (EOP || EndWord) {
-        return;
-    }
+    badwordDictionary = TrieAhoCorasick_create();
 
-    ADVWORD();
-
-    while (!EndWord && !EOP) {
+    while (!EndWord) {
+        ADVWORD();
         if (currentWord.Length == 0) {
-            ADVWORD();
             continue;
         }
-
-        if (badwordCount >= MAX_LENGTH) {
-            printf("adword dictionary capacity reached, remaining entries skipped.\n");
-            break;
+        if (encryptionEnabled) {
+            currentWord = decryptWord(currentWord);
         }
-
-        int limit = currentWord.Length;
-        if (limit > MAX_LENGTH - 1) {
-            limit = MAX_LENGTH - 1;
+        if (currentWord.Length > MAX_LENGTH) {
+            currentWord.Length = MAX_LENGTH;
         }
-
-        strNCopy(badwordDictionary[badwordCount], wordToString(currentWord), limit);
-        badwordDictionary[badwordCount][limit] = '\0';
-        badwordCount++;
-
-        ADVWORD();
+        TrieAhoCorasick_insert(&badwordDictionary, wordToString(currentWord));
     }
 }
 
@@ -845,7 +833,6 @@ void initLoad()
     printf("'...\n\n");
     Style_resetStyle();
 
-    loadBadwords();
     loadSecurity(folderName);
     loadUser(folderName);
     loadSubgroddit(folderName);
@@ -853,6 +840,7 @@ void initLoad()
     loadComment(folderName);
     loadVoting(folderName);
     loadSocial(folderName);
+    loadBadwords(folderName);
 
     printSuccess("\nData berhasil dimuat dari folder '");
     Style_setTextColor(CyanBright);

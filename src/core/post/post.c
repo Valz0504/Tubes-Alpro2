@@ -3,6 +3,7 @@
 #include "core/comment/comment-manager.h"
 #include "utils/string/string.h"
 #include "utils/style/style.h"
+#include "core/badword/badword.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -146,11 +147,63 @@ void runPost() {
     char title[MAX_LENGTH + 1];
     readInputToBuffer(title, MAX_LENGTH);
 
+    // Cek apakah ada badword dalam judul
+    LinkedListStr detectedBadwordInTitle = detectBadword(title);
+    if (!LinkedListStr_isEmpty(detectedBadwordInTitle)) {
+        printError("Post tidak dapat ditambahkan karena judul mengandung kata kasar: ");
+        while (!LinkedListStr_isEmpty(detectedBadwordInTitle)) {
+            const char* badword = LinkedListStr_front(detectedBadwordInTitle);
+            Style_setTextColor(RedBright);
+            printf("\"");
+            Style_setTextColor(MagentaBright);
+            printf("%s", badword);
+            Style_setTextColor(RedBright);
+            printf("\"");
+            LinkedListStr_popFront(&detectedBadwordInTitle);
+            if (!LinkedListStr_isEmpty(detectedBadwordInTitle)) {
+                printf(", ");
+            }
+        }
+        printf("\n");
+        Style_resetStyle();
+        LinkedListStr_free(&detectedBadwordInTitle);
+        return;
+    }
+    else {
+        LinkedListStr_free(&detectedBadwordInTitle);
+    }
+
     Style_setTextColor(YellowBright);
     printf("Masukkan konten post:\n>> ");
     Style_resetStyle();
     char content[MAX_CONTENT_LENGTH + 1];
     readInputToBuffer(content, MAX_CONTENT_LENGTH);
+
+    // Cek apakah ada badword dalam konten
+    LinkedListStr detectedBadwordInContent = detectBadword(content);
+    if (!LinkedListStr_isEmpty(detectedBadwordInContent)) {
+        printError("Post tidak dapat ditambahkan karena konten mengandung kata kasar: ");
+        while (!LinkedListStr_isEmpty(detectedBadwordInContent)) {
+            const char* badword = LinkedListStr_front(detectedBadwordInContent);
+            Style_setTextColor(RedBright);
+            printf("\"");
+            Style_setTextColor(MagentaBright);
+            printf("%s", badword);
+            Style_setTextColor(RedBright);
+            printf("\"");
+            LinkedListStr_popFront(&detectedBadwordInContent);
+            if (!LinkedListStr_isEmpty(detectedBadwordInContent)) {
+                printf(", ");
+            }
+        }
+        printf("\n");
+        Style_resetStyle();
+        LinkedListStr_free(&detectedBadwordInContent);
+        return;
+    }
+    else {
+        LinkedListStr_free(&detectedBadwordInContent);
+    }
 
     increasingPostID++;
     char idString[MAX_ID];

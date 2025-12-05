@@ -26,65 +26,94 @@ static void printError(const char *msg)
     Style_resetStyle();
 }
 #include "utils/string/string.h"
+#include "core/badword/badword.h"
 
-// Fungsi helper untuk mengecek apakah substring ada di dalam string (case insensitive)
-static boolean containsBadword(const char* content, const char* badword) {
-    int contentLen = strLength(content);
-    int badwordLen = strLength(badword);
-    
-    if (badwordLen == 0 || contentLen < badwordLen) return false;
-    
-    for (int i = 0; i <= contentLen - badwordLen; i++) {
-        // Cek apakah karakter sebelumnya adalah huruf (bukan awal kata)
-        if (i > 0) {
-            char prev = content[i - 1];
-            if ((prev >= 'a' && prev <= 'z') || (prev >= 'A' && prev <= 'Z')) {
-                continue; // Skip jika bukan awal kata
-            }
-        }
-        
-        boolean match = true;
-        for (int j = 0; j < badwordLen && match; j++) {
-            char c1 = content[i + j];
-            char c2 = badword[j];
-            // Convert ke lowercase
-            if (c1 >= 'A' && c1 <= 'Z') c1 = c1 + ('a' - 'A');
-            if (c2 >= 'A' && c2 <= 'Z') c2 = c2 + ('a' - 'A');
-            if (c1 != c2) match = false;
-        }
-        
-        if (match) {
-            // Cek apakah karakter setelahnya adalah huruf (bukan akhir kata)
-            int endIdx = i + badwordLen;
-            if (endIdx < contentLen) {
-                char next = content[endIdx];
-                if ((next >= 'a' && next <= 'z') || (next >= 'A' && next <= 'Z')) {
-                    continue; // Skip jika bukan akhir kata
-                }
-            }
-            return true;
-        }
-    }
-    return false;
+static void printCommentBanner()
+{
+    Style_setTextColorRGB(255, 199, 95);
+    Style_setBold(true);
+    printf("                        _   .-')    _   .-')       ('-.       .-') _  .-') _    \n");
+    printf("                       ( '.( OO )_ ( '.( OO )_   _(  OO)     ( OO ) )(  OO) )   \n");
+    printf("   .-----.  .-'),-----. ,--.   ,--.),--.   ,--.)(,------.,--./ ,--,' /     '._  \n");
+    printf("  '  .--./ ( OO'  .-.  '|   `.'   | |   `.'   |  |  .---'|   \\ |  |\\ |'--...__) \n");
+    printf("  |  |('-. /   |  | |  ||         | |         |  |  |    |    \\|  | )'--.  .--' \n");
+    printf(" /_) |OO  )\\_) |  |\\|  ||  |'.'|  | |  |'.'|  | (|  '--. |  .     |/    |  |    \n");
+    printf(" ||  |`-'|   \\ |  | |  ||  |   |  | |  |   |  |  |  .--' |  |\\    |     |  |    \n");
+    printf("(_'  '--'\\    `'  '-'  '|  |   |  | |  |   |  |  |  `---.|  | \\   |     |  |    \n");
+    printf("   `-----'      `-----' `--'   `--' `--'   `--'  `------'`--'  `--'     `--'    \n");
+    Style_resetStyle();
+    printf("\n");
 }
 
-// Fungsi untuk mengecek badword dan mengembalikan badword yang terdeteksi (NULL jika tidak ada)
-static const char* detectBadword(const char* content) {
-    for (int i = 0; i < badwordCount; i++) {
-        if (containsBadword(content, badwordDictionary[i])) {
-            return badwordDictionary[i];
-        }
-    }
-    return NULL;
+static void printError(const char *msg)
+{
+    Style_setTextColor(RedBright);
+    printf("%s", msg);
+    Style_resetStyle();
 }
 
 void commentOnPost(const char* author_id, const char* post_id, const char* content, int parent_comment_id, LinkedListPost* posts){
     printCommentBanner();
+    const char *finalContent = content;
+
+    char localBuffer[MAX_CONTENT_LENGTH];
+    if (finalContent == NULL || finalContent[0] == '\0') {
+        Style_setTextColor(YellowBright);
+        printf("Masukkan komentar: ");
+        Style_resetStyle();
+
+        STARTWORD(NULL);
+        int len = 0;
+        localBuffer[0] = '\0';
+        while (1) {
+            if (len > 0 && currentWord.Length > 0 && len < MAX_CONTENT_LENGTH - 1) {
+                localBuffer[len++] = ' ';
+            }
+            for (int i = 0; i < currentWord.Length && len < MAX_CONTENT_LENGTH - 1; i++) {
+                localBuffer[len++] = currentWord.TabWord[i];
+            }
+            localBuffer[len] = '\0';
+
+            if (currentChar == MARK) break;
+            ADVWORD();
+        }
+
+        while (len > 0 && localBuffer[len - 1] == ';') {
+            localBuffer[--len] = '\0';
+        }
+
+        if (len == 0) {
+            printError("Komentar gagal dibaca!\n\n");
+            return;
+        }
+
+        finalContent = localBuffer;
+    }
+
     // Cek apakah ada badword dalam komentar
-    const char* detectedBadword = detectBadword(content);
-    if (detectedBadword != NULL) {
-        printf("Komentar tidak dapat ditambahkan karena mengandung kata kasar: \"%s\"\n", detectedBadword);
+    LinkedListStr detectedBadword = detectBadword(finalContent);
+    if (!LinkedListStr_isEmpty(detectedBadword)) {
+        printError("Komentar tidak dapat ditambahkan karena mengandung kata kasar: ");
+        while (!LinkedListStr_isEmpty(detectedBadword)) {
+            const char* badword = LinkedListStr_front(detectedBadword);
+            Style_setTextColor(RedBright);
+            printf("\"");
+            Style_setTextColor(MagentaBright);
+            printf("%s", badword);
+            Style_setTextColor(RedBright);
+            printf("\"");
+            LinkedListStr_popFront(&detectedBadword);
+            if (!LinkedListStr_isEmpty(detectedBadword)) {
+                printf(", ");
+            }
+        }
+        printf("\n");
+        Style_resetStyle();
+        LinkedListStr_free(&detectedBadword);
         return;
+    }
+    else {
+        LinkedListStr_free(&detectedBadword);
     }
 
     // Cek apakah postingan ada
@@ -104,7 +133,7 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
         // Tambah komentar langsung pada post
         int new_comment_id = increasingCommentID++;
         
-        Comment new_comment = createComment(new_comment_id, post_id, author_id, -1, content);
+        Comment new_comment = createComment(new_comment_id, post_id, author_id, -1, finalContent);
         TreeComment_addChildValue(&Comments(*p), new_comment);
         
         Style_setTextColor(GreenBright);
@@ -133,7 +162,7 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
         }
         // Tambah komentar pada parent_tree
         int new_comment_id = increasingCommentID++;
-        Comment new_comment = createComment(new_comment_id, post_id, author_id, parent_comment_id, content);
+        Comment new_comment = createComment(new_comment_id, post_id, author_id, parent_comment_id, finalContent);
         TreeComment_addChildValue(parent_tree, new_comment);
         Style_setTextColor(GreenBright);
         printf("Komentar berhasil ditambahkan ke komentar ");
