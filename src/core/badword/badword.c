@@ -13,8 +13,11 @@ LinkedListStr detectBadword(const char* content) {
                 LinkedListStr_pushBack(&badwordList, now->kata);
                 Trie_insert(&badwordSet, now->kata);
             }
+            now = TrieAhoCorasick_next(now, ' ');
         }
-        now = TrieAhoCorasick_next(now, content[i]);
+        else {
+            now = TrieAhoCorasick_next(now, content[i]);
+        }
     }
     if (!strIsEmpty(now->kata) && !Trie_isPresent(&badwordSet, now->kata)) {
         LinkedListStr_pushBack(&badwordList, now->kata);
