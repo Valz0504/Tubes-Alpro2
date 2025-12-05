@@ -11,6 +11,7 @@
 #include "adt/linked-list/linked-list-str.h"
 #include "adt/graph/graph-social.h"
 #include "adt/trie/trie.h"
+#include "adt/trie/trie-aho-corasick.h"
 
 /* Extern global variable supaya bisa dipake di tempat lain */
 extern LinkedListUser globalListUser;
@@ -22,14 +23,13 @@ extern GraphSocial globalGraphSocial;
 extern Trie globalUsernameDictionary;
 extern Trie globalPostTitleDictionary;
 extern Trie globalSubgrodditNameDictionary;
+extern TrieAhoCorasick badwordDictionary;
 
 extern int increasingUserID;
 extern int increasingPostID;
 extern int increasingSubgrodditID;
 extern int increasingCommentID;
 extern char activeUserId[MAX_ID];
-extern char badwordDictionary[MAX_LENGTH][MAX_LENGTH];
-extern int badwordCount;
 
 extern boolean hashingEnabled;
 extern boolean encryptionEnabled;
@@ -101,7 +101,7 @@ void loadSocial(const char *folder);
 
 void loadSecurity(const char *folder);
 
-void loadBadwords();
+void loadBadwords(const char *folder);
 
 void initLoad();
 

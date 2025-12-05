@@ -2,6 +2,7 @@
 #include "adt/mesin-abstrak/config.h"
 #include "utils/string/string.h"
 #include "utils/style/style.h"
+#include "core/badword/badword.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -94,6 +95,32 @@ void runCreateSubgrodit(Word wName) {
         Style_resetStyle();
         free(nameString);
         return;
+    }
+
+    // Cek apakah ada badword dalam judul
+    LinkedListStr detectedBadword = detectBadword(nameString + 2);
+    if (!LinkedListStr_isEmpty(detectedBadword)) {
+        printError("Subgroddit tidak dapat ditambahkan karena nama mengandung kata kasar: ");
+        while (!LinkedListStr_isEmpty(detectedBadword)) {
+            const char* badword = LinkedListStr_front(detectedBadword);
+            Style_setTextColor(RedBright);
+            printf("\"");
+            Style_setTextColor(MagentaBright);
+            printf("%s", badword);
+            Style_setTextColor(RedBright);
+            printf("\"");
+            LinkedListStr_popFront(&detectedBadword);
+            if (!LinkedListStr_isEmpty(detectedBadword)) {
+                printf(", ");
+            }
+        }
+        printf("\n");
+        Style_resetStyle();
+        LinkedListStr_free(&detectedBadword);
+        return;
+    }
+    else {
+        LinkedListStr_free(&detectedBadword);
     }
 
     increasingSubgrodditID++; 

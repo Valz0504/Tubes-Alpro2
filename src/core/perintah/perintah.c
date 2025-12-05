@@ -153,9 +153,9 @@ void inputCommand() {
                     // masuk ke prosedur post
                     runPost();
                     // debug
-                    printInfo("Masuk ke dalam post!\n\n");
+                    // printInfo("Masuk ke dalam post!\n\n");
                 } else {
-                    printError("Perintah tidak valid!\n\n");
+                    printInvalidFormat("POST");
                 } 
                 break;
             }
