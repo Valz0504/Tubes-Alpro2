@@ -774,17 +774,19 @@ void loadBadwords(const char *folder) {
 
     badwordDictionary = TrieAhoCorasick_create();
 
-    while (!EndWord) {
-        ADVWORD();
-        if (currentWord.Length == 0) {
-            continue;
+    while (!EOP) {
+        currentWord.Length = 0;
+        while (!EOP && currentChar != NEWLINE && currentChar != '\r')
+        {
+            if (currentWord.Length < MAX_WORD)
+            {
+                currentWord.TabWord[currentWord.Length++] = currentChar;
+                ADV();
+            } else 
+                break;
         }
-        if (encryptionEnabled) {
-            currentWord = decryptWord(currentWord);
-        }
-        if (currentWord.Length > MAX_LENGTH) {
-            currentWord.Length = MAX_LENGTH;
-        }
+        while (!EOP && (currentChar == NEWLINE || currentChar == '\r')) ADV();
+        
         TrieAhoCorasick_insert(&badwordDictionary, wordToString(currentWord));
     }
 }
