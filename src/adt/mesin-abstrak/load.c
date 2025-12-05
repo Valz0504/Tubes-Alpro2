@@ -70,10 +70,8 @@ void loadPost(const char *folder) {
     STARTWORD(path);
     if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
-    if (encryptionEnabled || currentChar == COMMA) {
-        while (currentChar != NEWLINE) ADV();
-        ADV();
-    }
+    while (currentChar != NEWLINE) ADV();
+    ADV();
 
     globalListPost = LinkedListPost_create();
     Post post;
@@ -273,10 +271,8 @@ void loadUser(const char *folder) {
     STARTWORD(path);
     if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
-    if (encryptionEnabled || currentChar == COMMA) {
-        while (currentChar != NEWLINE) ADV();
-        ADV();
-    }
+    while (currentChar != NEWLINE) ADV();
+    ADV();
 
     globalListUser = LinkedListUser_create();
     User user;
@@ -354,10 +350,8 @@ void loadVoting(const char *folder) {
     STARTWORD(path);
     if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
-    if (encryptionEnabled || currentChar == COMMA) {
-        while (currentChar != NEWLINE) ADV();
-        ADV();
-    }
+    while (currentChar != NEWLINE) ADV();
+    ADV();
 
     globalListVoting = LinkedListVoting_create();
     Voting vote;
@@ -444,10 +438,8 @@ void loadComment(const char *folder) {
     STARTWORD(path);
     if (EndWord) return;    
     encryptionEnabled = isSecurityEncryption();
-    if (encryptionEnabled || currentChar == COMMA) {
-        while (currentChar != NEWLINE) ADV();
-        ADV();
-    }
+    while (currentChar != NEWLINE) ADV();
+    ADV();
 
     globalListTreeComment = LinkedListTreeComment_create();
     Comment comment;
@@ -623,10 +615,8 @@ void loadSubgroddit(const char *folder) {
     STARTWORD(path);
     if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
-    if (encryptionEnabled || currentChar == COMMA) {
-        while (currentChar != NEWLINE) ADV();
-        ADV();
-    }
+    while (currentChar != NEWLINE) ADV();
+    ADV();
 
     globalListSubgroddit = LinkedListSubgrodit_create();
     Subgrodit subgroddit;
@@ -677,10 +667,8 @@ void loadSocial(const char *folder) {
     STARTWORD(path);
     if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
-    if (encryptionEnabled || currentChar == COMMA) {
-        while (currentChar != NEWLINE) ADV();
-        ADV();
-    }
+    while (currentChar != NEWLINE) ADV();
+    ADV();
 
     globalGraphSocial = GraphSocial_create();
     Social social;
@@ -730,10 +718,8 @@ void loadSecurity(const char *folder) {
     STARTWORD(path);
     if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
-    if (encryptionEnabled || currentChar == COMMA) {
-        while (currentChar != NEWLINE) ADV();
-        ADV();
-    }
+    while (currentChar != NEWLINE) ADV();
+    ADV();
 
     hashingEnabled = false;
 
@@ -767,7 +753,7 @@ void loadBadwords(const char *folder) {
     STARTWORD(path);
     if (EndWord) return;
     encryptionEnabled = isSecurityEncryption();
-    if (encryptionEnabled || currentChar == COMMA) {
+    if (encryptionEnabled) {
         while (currentChar != NEWLINE) ADV();
         ADV();
     }
