@@ -337,8 +337,8 @@ void downvoteComment(LinkedListVoting *votes, int user_id, int comment_id, const
         printf(" di post [%s].\n", post_id);
         Style_resetStyle();
     } else {
-        UpvotesComment(*c)++;
-        if (DownvotesComment(*c) > 0) DownvotesComment(*c)--;
+        DownvotesComment(*c)++;
+        if (UpvotesComment(*c) > 0) UpvotesComment(*c)--;
         LinkedListVoting_update(votes, idx, "DOWNVOTE");
         decreaseUserKarma(users, AuthorIdComment(*c), 2); 
         printSuccess("Vote Anda pada komentar #");
