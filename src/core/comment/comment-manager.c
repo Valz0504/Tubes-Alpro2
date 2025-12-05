@@ -1,30 +1,6 @@
 #include "comment-manager.h"
 #include "adt/linked-list/linked-list-tree-comment.h"
 #include "utils/style/style.h"
-
-static void printCommentBanner()
-{
-    Style_setTextColorRGB(255, 199, 95);
-    Style_setBold(true);
-    printf("                        _   .-')    _   .-')       ('-.       .-') _  .-') _    \n");
-    printf("                       ( '.( OO )_ ( '.( OO )_   _(  OO)     ( OO ) )(  OO) )   \n");
-    printf("   .-----.  .-'),-----. ,--.   ,--.),--.   ,--.)(,------.,--./ ,--,' /     '._  \n");
-    printf("  '  .--./ ( OO'  .-.  '|   `.'   | |   `.'   |  |  .---'|   \\ |  |\\ |'--...__) \n");
-    printf("  |  |('-. /   |  | |  ||         | |         |  |  |    |    \\|  | )'--.  .--' \n");
-    printf(" /_) |OO  )\\_) |  |\\|  ||  |'.'|  | |  |'.'|  | (|  '--. |  .     |/    |  |    \n");
-    printf(" ||  |`-'|   \\ |  | |  ||  |   |  | |  |   |  |  |  .--' |  |\\    |     |  |    \n");
-    printf("(_'  '--'\\    `'  '-'  '|  |   |  | |  |   |  |  |  `---.|  | \\   |     |  |    \n");
-    printf("   `-----'      `-----' `--'   `--' `--'   `--'  `------'`--'  `--'     `--'    \n");
-    Style_resetStyle();
-    printf("\n");
-}
-
-static void printError(const char *msg)
-{
-    Style_setTextColor(RedBright);
-    printf("%s", msg);
-    Style_resetStyle();
-}
 #include "utils/string/string.h"
 #include "core/badword/badword.h"
 
@@ -230,8 +206,8 @@ void TreeComment_print(TreeComment *node, int depth, int isLast, LinkedListUser 
     // Print indentasi
     for (int i = 0; i < depth; i++) {
         printf("%s", (i == depth - 1)
-                     ? (isLast ? "|__ " : "|-- ")
-                     : "|   ");
+                     ? (isLast ? "└── " : "├── ")
+                     : "│  ");
     }
 
     User *author = LinkedListUser_findPointerById(users, node->comment.author_id);
@@ -248,12 +224,12 @@ void TreeComment_print(TreeComment *node, int depth, int isLast, LinkedListUser 
     for (int i = 0; i < depth; i++) {
         printf("%s", (i == depth - 1) ? "    " : "│   ");
     }
-    Style_setTextColor(YellowBright);
-    printf("   upvotes: ");
-    Style_setTextColor(GreenBright);
+    Style_setTextColor(BlueBright);
+    printf("   ↑ ");
+    Style_setTextColor(BlueBright);
     printf("%d", node->comment.upvotes);
-    Style_setTextColor(YellowBright);
-    printf(", downvotes: ");
+    Style_setTextColor(RedBright);
+    printf(" ↓ ");
     Style_setTextColor(RedBright);
     printf("%d\n", node->comment.downvotes);
     Style_resetStyle();

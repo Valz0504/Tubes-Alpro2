@@ -268,6 +268,19 @@ void LinkedListVoting_remove(LinkedListVoting *list, int i)
     list->length--;
 }
 
+static int parse_user(const char *s, int *out)
+{
+    if (!s || !out) return 0;
+
+    if (s[0] != 'U' || s[1] != 'S' || s[2] != 'E' || s[3] != 'R') return 0;
+    if (s[4] < '0' || s[4] > '9') return 0;
+    if (s[5] < '0' || s[5] > '9') return 0;
+    if (s[6] < '0' || s[6] > '9') return 0;
+    if (s[7] != '\0') return 0;
+    *out = (s[4] - '0') * 100 + (s[5] - '0') * 10 + (s[6] - '0');
+    return 1;
+}
+
 int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id, const char *targetType, const char *target_id)
 {
     char uid[20];
@@ -276,7 +289,8 @@ int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id, const ch
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
         if (strCompare(curr->value.target_type, targetType) == 0) {
-            if (atoi(curr->value.user_id) == user_id && strCompare(curr->value.target_id.post_id, target_id) == 0) {
+            int uid;
+            if (parse_user(curr->value.user_id, &uid)&& uid == user_id && strCompare(curr->value.target_id.post_id, target_id) == 0) {
                 return i;
             }
         }
@@ -292,7 +306,8 @@ int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id, const
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
         if (strCompare(curr->value.target_type, "COMMENT") == 0) {
-            if (atoi(curr->value.user_id) == user_id && curr->value.target_id.comment_id == target_id) {
+            int uid;
+            if (parse_user(curr->value.user_id, &uid)&& uid == user_id && curr->value.target_id.comment_id == target_id) {
                 return i;
             }
         }
@@ -313,3 +328,4 @@ void LinkedListVoting_update(LinkedListVoting *list, int i, const char *new_vote
 
     strNCopy(curr->value.vote_type, new_vote_type, MAX_LENGTH);
 }
+
