@@ -1,0 +1,4 @@
+post_id,subgroddit_id,author_id,title,content,created_at,upvotes,downvotes
+P001,S001,USER001,BFS vs DFS,Diskusi perbedaan BFS dan DFS. Sertakan contoh kasus.,2025-12-04 01:00:00,1,1
+P002,S001,USER002,Dijkstra itu kapan dipakai?,Kapan pakai Dijkstra vs Bellman-Ford? Mohon penjelasan singkat.,2025-12-04 01:01:00,0,0
+P003,S002,USER003,Pointer dasar di C,Saya bingung bedanya *p dan &x. Ada analogi yang gampang?,2025-12-04 01:02:00,0,0

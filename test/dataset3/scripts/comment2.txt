@@ -1,0 +1,7 @@
+LOGIN;
+diana;
+DianaPwd99;
+COMMENT P001 9999;
+(isi komentar) Ini harus gagal karena parent tidak ada;
+VIEW_POST P001;
+LOGOUT;

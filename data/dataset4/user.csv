@@ -1,0 +1,5 @@
+user_id,username,password,karma,created_at
+USER001,alice,AlicePass1!,3,2025-12-04 00:55:00
+USER002,bob,BobPass123!,0,2025-12-04 00:55:10
+USER003,charlie,CharliePwd9,-1,2025-12-04 00:55:20
+USER004,diana,DianaPwd99,0,2025-12-04 00:55:30
