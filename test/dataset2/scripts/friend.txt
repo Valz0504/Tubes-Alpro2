@@ -1,0 +1,11 @@
+LOAD;
+dataset2;
+LOGIN;
+user1;
+password616;
+FRIEND_RECOMMENDATION;
+LOGOUT;
+LOGIN;
+user6;
+password616;
+FRIEND_RECOMMENDATION;
