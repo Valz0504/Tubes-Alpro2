@@ -206,8 +206,8 @@ void TreeComment_print(TreeComment *node, int depth, int isLast, LinkedListUser 
     // Print indentasi
     for (int i = 0; i < depth; i++) {
         printf("%s", (i == depth - 1)
-                     ? (isLast ? "|__ " : "|-- ")
-                     : "|   ");
+                     ? (isLast ? "└── " : "├── ")
+                     : "│  ");
     }
 
     User *author = LinkedListUser_findPointerById(users, node->comment.author_id);
@@ -224,12 +224,12 @@ void TreeComment_print(TreeComment *node, int depth, int isLast, LinkedListUser 
     for (int i = 0; i < depth; i++) {
         printf("%s", (i == depth - 1) ? "    " : "│   ");
     }
-    Style_setTextColor(YellowBright);
-    printf("   upvotes: ");
-    Style_setTextColor(GreenBright);
+    Style_setTextColor(BlueBright);
+    printf("   ↑ ");
+    Style_setTextColor(BlueBright);
     printf("%d", node->comment.upvotes);
-    Style_setTextColor(YellowBright);
-    printf(", downvotes: ");
+    Style_setTextColor(RedBright);
+    printf(" ↓ ");
     Style_setTextColor(RedBright);
     printf("%d\n", node->comment.downvotes);
     Style_resetStyle();
