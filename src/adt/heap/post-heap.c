@@ -124,7 +124,6 @@ void PostHeap_push(PostHeap *heap, Post *post)
         else {
             node = node->right;
         }
-        printf("%p\n", node);
     }
     node->size++;
     if (node->left == NULL) {
