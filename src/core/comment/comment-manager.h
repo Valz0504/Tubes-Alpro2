@@ -15,6 +15,10 @@ void TreeComment_print(TreeComment *node, int depth, int isLast, LinkedListUser 
 void printPostComments(Post *post, LinkedListUser users);
 void refundKarmaCommentSubtree(TreeComment *node, LinkedListUser *users, LinkedListVoting *votes);
 void Voting_removeAllForCommentId(LinkedListVoting *votes, int comment_id);
+void Voting_removeAllForPost(LinkedListVoting *votes, const char *post_id);
+void refundKarmaAndRemoveVotesCommentSubtree(TreeComment *node, LinkedListUser *users, LinkedListVoting *votes);
+void refundKarmaForPost(Post *p, LinkedListUser *users);
+
 
 
 #endif

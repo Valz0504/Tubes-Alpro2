@@ -348,7 +348,15 @@ void runDeletePost(Word wPostID) {
     char *answer = wordToString(currentWord);
     
     if (strICompare(answer, "Y") == 0) {
+        refundKarmaForPost(&p, &globalListUser);
+        Voting_removeAllForPost(&globalListVoting, postIDStr);
         if (p.comments.children != NULL) {
+            LinkedListTreeCommentNode *cur = p.comments.children->front;
+            while (cur != NULL) {
+                refundKarmaAndRemoveVotesCommentSubtree(&cur->value, &globalListUser, &globalListVoting);
+                cur = cur->next;
+            }
+
             TreeComment_freeChildren(&p.comments); 
             free(p.comments.children); 
         }
