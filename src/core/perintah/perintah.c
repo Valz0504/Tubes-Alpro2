@@ -658,10 +658,34 @@ void inputCommand() {
                     break;
                 }
 
-                ADVWORD();
-                if (currentChar != MARK) {
-                    printInvalidFormat("SEARCH_POST <keyword>");
-                    break;
+                if (currentChar == QUOTATION) 
+                {
+                    ADV();
+                    currentWord.Length = 0;
+                    while (!EOP && currentChar != QUOTATION)
+                    {
+                        if (currentWord.Length < MAX_WORD)
+                        { 
+                            currentWord.TabWord[currentWord.Length++] = currentChar;
+                            ADV();
+                    }
+                        else
+                            break;
+                    }
+                    IgnoreBlanks();
+                    ADV();
+                } 
+                else {
+                    currentWord.Length = 0;
+                    while (!EOP && currentChar != COMMA)
+                    {
+                        if (currentWord.Length < MAX_WORD)
+                        {
+                            currentWord.TabWord[currentWord.Length++] = currentChar;
+                            ADV();
+                        } else 
+                            break;
+                    }
                 }
 
                 Word name = currentWord;
