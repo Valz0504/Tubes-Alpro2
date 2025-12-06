@@ -69,6 +69,55 @@ static void printSuccess(const char *msg)
     Style_resetStyle();
 }
 
+static void freeExistingData()
+{
+    LinkedListUser_free(&globalListUser);
+
+    LinkedListPostNode *postNode = globalListPost.front;
+    while (postNode != NULL) {
+        TreeComment_freeChildren(&postNode->value.comments);
+        postNode = postNode->next;
+    }
+    LinkedListPost_free(&globalListPost);
+    LinkedListSubgrodit_free(&globalListSubgroddit);
+    LinkedListVoting_free(&globalListVoting);
+    LinkedListTreeComment_free(&globalListTreeComment);
+    LinkedListSocial_free(&globalListSocial);
+    GraphSocial_free(&globalGraphSocial);
+
+    Trie_free(&globalUsernameDictionary);
+    Trie_free(&globalPostTitleDictionary);
+    Trie_free(&globalSubgrodditNameDictionary);
+    TrieAhoCorasick_free(&badwordDictionary);
+}
+
+static void resetGlobalState()
+{
+    globalListUser = LinkedListUser_create();
+    globalListTreeComment = LinkedListTreeComment_create();
+    globalListPost = LinkedListPost_create();
+    globalListSubgroddit = LinkedListSubgrodit_create();
+    globalListVoting = LinkedListVoting_create();
+    globalListSocial = LinkedListSocial_create();
+    globalGraphSocial = GraphSocial_create();
+
+    globalUsernameDictionary = Trie_create();
+    globalUsernameDictionary.caseSensitive = false;
+    globalPostTitleDictionary = Trie_create();
+    globalPostTitleDictionary.caseSensitive = false;
+    globalSubgrodditNameDictionary = Trie_create();
+    globalSubgrodditNameDictionary.caseSensitive = false;
+    badwordDictionary = TrieAhoCorasick_create();
+
+    increasingUserID = 0;
+    increasingPostID = 0;
+    increasingSubgrodditID = 0;
+    increasingCommentID = 0;
+    hashingEnabled = false;
+    encryptionEnabled = false;
+    strNCopy(activeUserId, "", MAX_ID);
+}
+
 void loadPost(const char *folder) {
     Post_CSV_State state = POST_EXPECT_POST_ID;
     char path[256];
@@ -835,6 +884,9 @@ void initLoad()
     printf("'...\n\n");
     Style_resetStyle();
 
+    freeExistingData();
+    resetGlobalState();
+
     loadSecurity(folderName);
     loadUser(folderName);
     loadSubgroddit(folderName);
@@ -843,8 +895,6 @@ void initLoad()
     loadVoting(folderName);
     loadSocial(folderName);
     loadBadwords(folderName);
-
-    strNCopy(activeUserId, "", MAX_ID);
 
     printSuccess("\nData berhasil dimuat dari folder '");
     Style_setTextColor(CyanBright);

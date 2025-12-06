@@ -17,12 +17,20 @@ TrieListStr TrieListStr_create()
 
 void TrieListStr_free(TrieListStr *trie)
 {
-    LinkedListStr_free(trie->value);
-    free(trie->value);
+    if (trie == NULL) return;
+
+    if (trie->value != NULL) {
+        LinkedListStr_free(trie->value);
+        free(trie->value);
+        trie->value = NULL;
+    }
+
     for (int i = 0; i < TRIE_CHAR; i++) {
-        TrieListStr_free(trie->next[i]);
-        free(trie->next[i]);
-        trie->next[i] = NULL;
+        if (trie->next[i] != NULL) {
+            TrieListStr_free(trie->next[i]);
+            free(trie->next[i]);
+            trie->next[i] = NULL;
+        }
     }
 }
 
