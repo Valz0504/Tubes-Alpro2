@@ -317,7 +317,7 @@ void runDeletePost(Word wPostID) {
         Style_setTextColor(RedBright);
         printf(" tidak ditemukan!\n");
         Style_resetStyle();
-        printWarn("Anda tidak bisa menghapus fakta bahwa dia tidak dengan mu </3!!\n");
+        printWarn("Anda tidak bisa menghapus fakta bahwa dia tidak denganmu </3!!\n");
         free(postIDStr);
         return;
     }

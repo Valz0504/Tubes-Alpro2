@@ -1,0 +1,15 @@
+dataset1;
+PROFILE user1;
+LOGIN;
+user1;
+password616;
+PROFILE user1;
+PROFILE user100;
+LOGOUT;
+REGISTER;
+user100;
+password100;
+LOGIN;
+user1;
+password616;
+PROFILE user100;
