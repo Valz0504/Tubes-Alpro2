@@ -267,7 +267,6 @@ void LinkedListVoting_remove(LinkedListVoting *list, int i)
             free(node);
         }
     }
-    list->length--;
 }
 
 static int parse_user(const char *s, int *out)
