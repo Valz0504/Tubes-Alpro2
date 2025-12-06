@@ -96,7 +96,9 @@ void registerUser(LinkedListUser* listUser) {
                 passwordStr = strDuplicate(calculateHash(tempPassword).hex);
             }
             else {
-                strNCopy(passwordStr, tempPassword, MAX_PASSWORD);
+                char temp[MAX_LENGTH + 1];
+                strNCopy(temp, tempPassword, MAX_PASSWORD);
+                passwordStr = strDuplicate(temp);
             }
         }
     } else {
@@ -104,7 +106,7 @@ void registerUser(LinkedListUser* listUser) {
         printf("Input password tidak valid\n");
         Style_resetStyle();
     }
-    
+
     if (!strIsEmpty(usernameStr) && !strIsEmpty(passwordStr)) {
         char *userId = changeIntUserToString(increasingUserID+1);
         increasingUserID++;
