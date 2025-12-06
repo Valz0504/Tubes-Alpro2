@@ -3,7 +3,7 @@
 
 static void printVoteBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf("      (`-.                 .-') _     ('-.   \n");
     printf("    _(OO  )_              (  OO) )  _(  OO)  \n");

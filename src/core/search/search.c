@@ -8,7 +8,7 @@
 
 static void printSearchBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf("  .-')      ('-.   ('-.     _  .-')             ('-. .-. \n");
     printf(" ( OO ).  _(  OO) ( OO ).-.( \\( -O )           ( OO )  / \n");

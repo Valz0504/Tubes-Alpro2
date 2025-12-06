@@ -6,7 +6,7 @@
 
 static void printCommentBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf("                        _   .-')    _   .-')       ('-.       .-') _  .-') _    \n");
     printf("                       ( '.( OO )_ ( '.( OO )_   _(  OO)     ( OO ) )(  OO) )   \n");

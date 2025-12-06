@@ -9,7 +9,7 @@
 
 static void printPostBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf("   _ (`-.                .-')    .-') _    \n");
     printf("  ( (OO  )              ( OO ). (  OO) )   \n");
