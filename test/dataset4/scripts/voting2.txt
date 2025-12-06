@@ -1,0 +1,11 @@
+LOGIN;
+bob;
+BobPass123!;
+VIEW_POST P001;
+DOWNVOTE_POST P001;
+VIEW_POST P001;
+UPVOTE_COMMENT P001 1;
+(Ini harus gagal) tidak dapat memberikan vote karena itu adalah komentarnya sendiri
+UPVOTE_COMMENT P001 3;
+VIEW_POST P001;
+LOGOUT;

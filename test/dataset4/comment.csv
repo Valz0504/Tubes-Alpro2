@@ -1,0 +1,6 @@
+comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes
+1,P001,USER002,-1,"BFS biasanya untuk shortest path di graph tak berbobot.",1,1
+2,P001,USER001,1,"DFS enak untuk topological sort dan deteksi cycle.",2,0
+3,P001,USER004,1,"BFS pakai queue, DFS bisa stack/rekursi.",0,0
+4,P002,USER003,-1,"Kalau ada bobot negatif, Bellman-Ford lebih aman.",0,1
+5,P002,USER002,4,"Noted! Berarti Dijkstra hanya non-negatif ya.",0,0
