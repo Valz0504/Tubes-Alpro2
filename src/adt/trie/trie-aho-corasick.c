@@ -1,7 +1,7 @@
+#include "adt/trie/trie-aho-corasick.h"
 #include "adt/boolean.h"
 #include "adt/macro.h"
 #include "utils/string/string.h"
-#include "adt/trie/trie-aho-corasick.h"
 #include <stdlib.h>
 
 TrieAhoCorasick TrieAhoCorasick_create()
@@ -51,6 +51,7 @@ void TrieAhoCorasick_insert(TrieAhoCorasick *trie, const char *str)
             *trie->next[c - 32] = TrieAhoCorasick_create();
             trie->next[c - 32]->parent = trie;
             trie->next[c - 32]->huruf = c;
+            trie->next[c - 32]->caseSensitive = trie->caseSensitive;
         }
         trie = trie->next[c - 32];
     }

@@ -8,7 +8,7 @@ Trie Trie_create()
 {
     Trie trie = {
         .value = {[0 ... MAX_LENGTH - 1] = 0},
-        .caseSensitive = true,
+        .caseSensitive = false,
         .next = {[0 ... TRIE_CHAR - 1] = NULL}};
 
     return trie;
@@ -39,6 +39,7 @@ void Trie_insert(Trie *trie, const char *str)
         if (trie->next[c - 32] == NULL) {
             trie->next[c - 32] = malloc(sizeof(Trie));
             *trie->next[c - 32] = Trie_create();
+            trie->next[c - 32]->caseSensitive = trie->caseSensitive;
         }
         trie = trie->next[c - 32];
     }
@@ -55,6 +56,9 @@ void Trie_remove(Trie *trie, const char *str)
             if ('A' <= c && c <= 'Z') {
                 c -= 'A' - 'a';
             }
+        }
+        if (trie->next[c - 32] == NULL) {
+            trie->next[c - 32]->caseSensitive = trie->caseSensitive;
         }
         trie = trie->next[c - 32];
     }
@@ -73,6 +77,9 @@ boolean Trie_isPresent(Trie *trie, const char *str)
             if ('A' <= c && c <= 'Z') {
                 c -= 'A' - 'a';
             }
+        }
+        if (trie->next[c - 32] == NULL) {
+            trie->next[c - 32]->caseSensitive = trie->caseSensitive;
         }
         trie = trie->next[c - 32];
     }
@@ -94,6 +101,9 @@ Trie *Trie_findTrie(Trie *trie, const char *str)
             if ('A' <= c && c <= 'Z') {
                 c -= 'A' - 'a';
             }
+        }
+        if (trie->next[c - 32] == NULL) {
+            trie->next[c - 32]->caseSensitive = trie->caseSensitive;
         }
         trie = trie->next[c - 32];
     }
