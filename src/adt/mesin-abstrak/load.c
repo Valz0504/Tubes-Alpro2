@@ -842,6 +842,8 @@ void initLoad()
     loadSocial(folderName);
     loadBadwords(folderName);
 
+    strNCopy(activeUserId, "", MAX_ID);
+
     printSuccess("\nData berhasil dimuat dari folder '");
     Style_setTextColor(CyanBright);
     printf("%s", folderName);
