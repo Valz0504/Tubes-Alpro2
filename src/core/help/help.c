@@ -11,7 +11,7 @@ static void printBanner()
     Style_setBold(true);
     printf("====================================================\n");
 
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     printf(" ('-. .-.   ('-.             _ (`-.  \n");
     printf("( OO )  / _(  OO)           ( (OO  ) \n");
     printf(",-. ,--.(,------.,--.     _.`     \\ \n");

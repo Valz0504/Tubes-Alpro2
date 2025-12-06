@@ -8,7 +8,7 @@
 
 static void printSocialBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf("  .-')                                      ('-.               \n");
     printf(" ( OO ).                                   ( OO ).-.           \n");

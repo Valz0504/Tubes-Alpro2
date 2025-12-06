@@ -1,6 +1,13 @@
-comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes
-1,P001,USER007,-1,"Wah, tubesnya asik banget!",10,0
-2,P001,USER002,1,"Setuju, bagus untuk eksplorasi nih.",7,1
-3,P001,USER003,2,"Dih, Gaje.",12,0
-5,P001,USER007,3,"kamu yang gaje drnefario awkkakawkawkaw",0,0
-4,P001,USER007,-1,"tubesnya terlalu mudah",0,0
+ENCRYPTED
+QO6((Q2K%$XZc?(>M8S$KV\00HQZEYSVNAA]VJ\)cA2G\]>6*\(E%O*YT-&K\2@^X>4WbH2S!A9#P'AcYXC'Z`):H&9CDR$SaWTc`Gb\Z_FS[QZcRN!C)#c<Q#<_4:9cb#bB0/#TL<8)bG'>
+G>,WTG[\\1$,2>J5+IIR!_GVW$,`<50,"I=a4a\Y5-@Y+.A>(41H6H(DT&F`6c*$BK@$.2N9P3)05>9=6'H'+",(H01,G=
+G?,WTG[\\1$,2>J5+IIR!_GV^$,G>,"N=TS#'N807$8HG8NW0S2!K&P)P0ZcO:>5&cAV0M=66(P[(%[Z?>RUR-AX5Zc9:A00J:P?@",GD,G>
+G@,WTG[\\1$,2>J5+IIR!_GV[$,G?,":$--=AEG9':4A9NRJ1U5",!H01,G=
+GB,WTG[\\1$,2>J5+IIR!_GVW$,G@,"-%SIB8@['(.`%E+.M'JRW&T$=IQHYMT1U6KR$FBLR[7&Ib+^QMSHU)'XLQ[F8#JJ&)R]B>TR\[*A(9",G=,G=
+GA,WTG[\\1$,2>J5+IIR!_GVW$,`<50,"X/+:55EA5>66II56-GFH&ORE&3<!Q]`!GSPA%\6[5R]/",G=,G=
+GC,WTG[\\1$,2>J5+IIR!_GVX$,GA,"?+TNZ&:!`K)16`N(GW6TYCXV_B<8N[HW63)^WU[<)]?!?Y30>F64A?RRbb<4U):968$Q`VDbBb#A4L_NMO@M1_>><ZHQDIG&4C=&!S6?2J5R",G=,G=
+GF,WTG[\\1$,2>J5+IIR!_GVU$,`<50,"7.CZU^&5VG9E`&`B8#XHS`b3SA@B2TRU`/HFW)ac/TV1Y*H39-T/b7?8X\c\BQ\+Y1_c2]8H@P)5:Q(8ZT<!Y?$8XS`$YR5T6DQ@15GX%<5aO7F980943SNY-%?2-5<[b45]2[ZKAZQU%Xc#Z6a=C?",G>,G=
+GD,ZTG[\\1$,2>J5+IIR!_GVX$,`<50,"4T0SYK>[DI\?bX*@GSQJ^RILUK@D=S!&(F=H)C9C9$FAM^?(P$U0%R=BRb8MHP)O$@ID01DEIO&OL@S:KHXB$X-FRRT0OX7V96@FN5YF45*CRUHGP2ZKaJbV/->H:a]/D[aMI]M??KYPb(K7D>c[U8",G=,G=
+GE,ZTG[\\1$,2>J5+IIR!_GVU$,GD,"RS$cO#8!XS_a)#'_9LDDO&4PK'bM?RXD!V(3]MUVR(X/PZcc",G=,G=
+(H01,[TG[\\1$,2>J5+IIR!_GVU$,`<50,"M=DH$\$#^V%T$\'DR-E@&]?:.KNVP1M0G9/Bb-@YWY%=3`VcTCK:+*c`FX10\#FD%C!3I.?FOC`[MLJa1F!D>[<CZJ-C=_Jc#(2J@>",G=,G=
+cH01,[TG[\\1$,2>J5+IIR!_GVX$,(H01,".C*CJA<*!&0PL>.'RUEbTG_GK=NM6.-)WF9'6!EM`F0!PYP^H!D>'&c+\aL+YW3*",G=,G=

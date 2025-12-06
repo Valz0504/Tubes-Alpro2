@@ -119,6 +119,8 @@ void saveSubgroddit(const char *folder);
 
 void saveSocial(const char *folder);
 
+void saveBadwords(const char *folder);
+
 void hashAllPassword();
 
 void initSave();

@@ -9,7 +9,7 @@ Word password;
 
 static void printLoginBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf("                                                .-') _  \n");
     printf("                                               ( OO ) ) \n");
@@ -26,7 +26,7 @@ static void printLoginBanner()
 
 static void printRegisterBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf(" _  .-')     ('-.                       .-')    .-') _     ('-.  _  .-')   \n");
     printf("( \\( -O )  _(  OO)                     ( OO ). (  OO) )  _(  OO)( \\( -O )  \n");

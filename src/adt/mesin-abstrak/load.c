@@ -27,19 +27,25 @@ boolean encryptionEnabled = false;
 
 static void printLoadBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
-    printf("                          ('-.     _ .-') _   \n");
-    printf("                         ( OO ).-.( (  OO) )  \n");
-    printf(" ,--.      .-'),-----.   / . --. / \\     .'_  \n");
-    printf(" |  |.-') ( OO'  .-.  '  | \\\\-.  \\\\  ,`'--..._) \n");
-    printf(" |  | OO )/   |  | |  |.-'-'  |  | |  |  \\  ' \n");
-    printf(" |  |`-' |\\_) |  |\\|  | \\| |_.'  | |  |   ' | \n");
-    printf("(|  '---.'  \\ |  | |  |  |  .-.  | |  |   / : \n");
-    printf(" |      |    `'  '-'  '  |  | |  | |  '--'  / \n");
-    printf(" `------'      `-----'   `--' `--' `-------'  \n");
+    printf("  (`\\ .-') /`   ('-.                                  _   .-')       ('-.   \n");
+    printf("   `.( OO ),' _(  OO)                                ( '.( OO )_   _(  OO)  \n");
+    printf(",--./  .--.  (,------.,--.       .-----.  .-'),-----. ,--.   ,--.)(,------. \n");
+    printf("|      |  |   |  .---'|  |.-')  '  .--./ ( OO'  .-.  '|   `.'   |  |  .---' \n");
+    printf("|  |   |  |,  |  |    |  | OO ) |  |('-. /   |  | |  ||         |  |  |     \n");
+    printf("|  |.'.|  |_)(|  '--. |  |`-' |/_) |OO  )\\_) |  |\\|  ||  |'.'|  | (|  '--.  \n");
+    printf("|         |   |  .--'(|  '---.'||  |`-'|   \\ |  | |  ||  |   |  |  |  .--'  \n");
+    printf("|   ,'.   |   |  `---.|      |(_'  '--'\\    `'  '-'  '|  |   |  |  |  `---. \n");
+    printf("'--'   '--'   `------'`------'   `-----'      `-----' `--'   `--'  `------' \n");
     Style_resetStyle();
-    printf("\n");
+    Style_setTextColor(CyanBright);
+    printf("\nSelamat datang di Groddit!\n");
+    Style_resetStyle();
+    Style_setTextColor(Magenta);
+    printf("Gunakan perintah awal seperti LOAD untuk memuat data, atau langsung LOGIN/REGISTER jika siap.\n");
+    printf("Ketik HELP untuk melihat daftar perintah lainnya. Jangan lupa akhiri setiap input dengan ';'.\n\n");
+    Style_resetStyle();
 }
 
 static void printError(const char *msg)
