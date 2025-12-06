@@ -20,18 +20,21 @@ TrieAhoCorasick TrieAhoCorasick_create()
 
 void TrieAhoCorasick_free(TrieAhoCorasick *trie)
 {
+    if (trie == NULL) return;
+
     trie->link = NULL;
-    trie->parent = NULL;
     trie->caseSensitive = false;
     trie->huruf = ' ';
     trie->kata[0] = '\0';
     for (int i = 0; i < TRIE_CHAR; i++) {
-        if (trie->next[i] != NULL) {
-            TrieAhoCorasick_free(trie->next[i]);
-            free(trie->next[i]);
-            trie->next[i] = NULL;
+        TrieAhoCorasick *child = trie->next[i];
+        if (child != NULL && child->parent == trie) {
+            TrieAhoCorasick_free(child);
+            free(child);
         }
+        trie->next[i] = NULL;
     }
+    trie->parent = NULL;
 }
 
 void TrieAhoCorasick_insert(TrieAhoCorasick *trie, const char *str)

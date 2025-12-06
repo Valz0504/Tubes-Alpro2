@@ -6,7 +6,12 @@ comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes
 4,P001,USER007,-1,"tubesnya terlalu mudah",0,0
 6,P001,USER008,4,"terlalu mudah ah tubesnya, satu hari kelar sih wkwkwkw",0,0
 9,P001,USER009,-1,"bfs buat cari minimum path biasanya, kalau dfs buat nelusurin satu satu sih",1,0
+16,P001,USER008,9,"thanks justin!",0,0
 7,P002,USER008,-1,"aku kurang ngerti cara kerja topological sort, ada yang bisa bantu jelasin?",0,0
 8,P002,USER009,7,"jujur kurang tau emil :(",0,0
+15,P002,USER008,8,"gapapa justin, kita cari tau bareng",0,0
 10,P005,USER009,-1,"makanya, kurang tau juga, harusnya fasilitas ga sih",0,0
 11,P005,USER008,10,"setuju justin, harusnya free woi",0,0
+12,P005,USER009,-1,"miskin aku harus bayar parkir tiap hari",0,0
+13,P005,USER009,12,"ada yang setuju ga?",0,0
+14,P005,USER008,13,"saya setuju justin!",0,0
