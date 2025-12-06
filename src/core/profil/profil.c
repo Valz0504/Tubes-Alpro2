@@ -9,7 +9,7 @@ int countCommentsInTree(TreeComment *tree, const char *userId) {
     Comment comment = TreeComment_getValue(*tree);
     
     // Cek apakah comment ini milik userId
-    if (strCompare(comment.author_id, userId)) {
+    if (strCompare(comment.author_id, userId) == 0) {
         count++;
     }
     
@@ -45,7 +45,7 @@ int countUserPosts(const char *userId) {
     
     for (int i = 0; i < totalPosts; i++) {
         Post post = LinkedListPost_getElement(globalListPost, i);
-        if (strCompare(post.author_id, userId)) {
+        if (strCompare(post.author_id, userId) == 0) {
             postCount++;
         }
     }
@@ -61,7 +61,7 @@ void getRecentPosts(const char *userId, Post recentPosts[], int *count) {
     // Iterasi dari belakang untuk mendapat post terbaru
     for (int i = totalPosts - 1; i >= 0 && *count < 3; i--) {
         Post post = LinkedListPost_getElement(globalListPost, i);
-        if (strCompare(post.author_id, userId)) {
+        if (strCompare(post.author_id, userId) == 0) {
             recentPosts[*count] = post;
             (*count)++;
         }
@@ -132,7 +132,7 @@ void showProfil(User user){
     Style_resetStyle();
     
     // Cek apakah user aktif mengikuti user yang sedang dilihat
-    if (!strIsEmpty(activeUserId) && !strCompare(activeUserId, user.user_id)) {
+    if (!strIsEmpty(activeUserId) && strCompare(activeUserId, user.user_id) != 0) {
         if (GraphSocial_hasEdge(globalGraphSocial, createSocial(activeUserId, user.user_id))) {
             printf("Anda mengikuti pengguna ini\n");
         }
