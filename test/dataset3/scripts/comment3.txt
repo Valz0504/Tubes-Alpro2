@@ -1,6 +1,0 @@
-LOGIN;
-alice;
-AlicePass1!;
-DELETE_COMMENT P001 1;
-VIEW_POST P001;
-LOGOUT;

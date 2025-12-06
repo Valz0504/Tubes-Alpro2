@@ -1,7 +1,0 @@
-comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes
-1,P001,USER002,-1,Menurutku BFS cocok untuk cari jarak terpendek di graph tak berbobot.,1,0
-2,P001,USER001,1,Setuju. DFS lebih enak untuk topological sort / deteksi siklus.,1,0
-3,P001,USER003,2,Tambahan: DFS juga sering dipakai untuk flood fill / backtracking.,0,0
-4,P001,USER004,1,"Kalau implementasi, BFS pakai queue, DFS bisa stack/rekursi.",0,0
-5,P002,USER001,-1,"Dijkstra untuk bobot non-negatif. Kalau ada negatif, pertimbangkan Bellman-Ford.",0,0
-6,P002,USER002,5,"Siap, makasih! Berarti untuk kasus ada -1 edge harus BF ya.",0,0
