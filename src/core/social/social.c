@@ -190,7 +190,7 @@ void following(const char *username)
 
     const char *userId = user->user_id;
     LinkedListStr *followingList = GraphSocial_getFollowings(globalGraphSocial, userId);
-    if (followingList == NULL && LinkedListStr_isEmpty(*followingList)) {
+    if (followingList == NULL || LinkedListStr_isEmpty(*followingList)) {
         Style_setTextColor(CyanBright);
         printf("%s", username);
         Style_setTextColor(YellowBright);
@@ -216,7 +216,8 @@ void following(const char *username)
     Style_resetStyle();
     int i = 1;
     while (node != NULL) {
-        const char *followingName = LinkedListUser_findPointerById(globalListUser, node->value)->username;
+        User *followingUser = LinkedListUser_findPointerById(globalListUser, node->value);
+        const char *followingName = (followingUser != NULL) ? followingUser->username : node->value;
         Style_setTextColor(GreenBright);
         printf("%d. ", i++);
         Style_setTextColor(CyanBright);

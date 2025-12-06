@@ -10,3 +10,6 @@ comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes
 8,P002,USER009,7,"jujur kurang tau emil :(",0,0
 10,P005,USER009,-1,"makanya, kurang tau juga, harusnya fasilitas ga sih",0,0
 11,P005,USER008,10,"setuju justin, harusnya free woi",0,0
+12,P005,USER009,-1,"miskin aku harus bayar parkir tiap hari",0,0
+13,P005,USER009,12,"ada yang setuju ga?",0,0
+14,P005,USER008,13,"saya setuju justin!",0,0
