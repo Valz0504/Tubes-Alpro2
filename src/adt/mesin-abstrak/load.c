@@ -579,8 +579,10 @@ void loadComment(const char *folder) {
                             postPtr->comments.children = malloc(sizeof(LinkedListTreeComment));
                             *postPtr->comments.children = LinkedListTreeComment_create();
                         }
+                        treeComment->parent = &postPtr->comments;
 
                         LinkedListTreeComment_pushBack(postPtr->comments.children, *treeComment);
+                        free(treeComment);
                     }
                     else
                     {

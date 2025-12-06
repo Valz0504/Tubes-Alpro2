@@ -150,7 +150,7 @@ void commentOnPost(const char* author_id, const char* post_id, const char* conte
     }
 }
 
-void deleteComment(const char* post_id, int comment_id, const char* author_id, LinkedListPost* posts){
+void deleteComment(const char* post_id, int comment_id, const char* author_id, LinkedListPost* posts, LinkedListUser* users, LinkedListVoting* votes){
     // Cek apakah postingan ada
     Post* p = LinkedListPost_findPointerById(*posts, post_id);
     if (p == NULL){
@@ -190,6 +190,8 @@ void deleteComment(const char* post_id, int comment_id, const char* author_id, L
         return;
     }
 
+    refundKarmaCommentSubtree(target_comment, users, votes);
+
     // Hapus komentar
     TreeComment_removeChildTree(&Comments(*p), comment_id);
     Style_setTextColor(GreenBright);
@@ -220,7 +222,6 @@ void TreeComment_print(TreeComment *node, int depth, int isLast, LinkedListUser 
     printf("%s\n", node->comment.content);
     Style_resetStyle();
 
-    // Print vote info di bawah komentar, bukan sebagai sibling child
     for (int i = 0; i < depth; i++) {
         printf("%s", (i == depth - 1) ? "    " : "│   ");
     }
@@ -257,4 +258,41 @@ void printPostComments(Post *post, LinkedListUser users) {
         int lastChild = (idx == childCount);
         TreeComment_print(&p->value, 0, lastChild, users);
     }
+}
+
+void refundKarmaCommentSubtree(TreeComment *node, LinkedListUser *users, LinkedListVoting *votes)
+{
+    if (node == NULL) return;
+
+    if (node->children != NULL) {
+        LinkedListTreeCommentNode *cur = node->children->front; 
+        while (cur != NULL) {
+            refundKarmaCommentSubtree(&cur->value, users, votes);
+            cur = cur->next;
+        }
+    }
+
+    int delta = node->comment.upvotes - node->comment.downvotes;
+
+    User *u = LinkedListUser_findPointerById(*users, node->comment.author_id); 
+    if (u != NULL) {
+        u->karma -= delta;
+    }
+
+    Voting_removeAllForCommentId(votes, node->comment.comment_id);
+
+}
+
+void Voting_removeAllForCommentId(LinkedListVoting *votes, int comment_id)
+{
+    if (!votes) return;
+
+    for (int uid = 1; uid <= 999; uid++) {
+        while (1) {
+            int idx = LinkedListVoting_findCommentTarget(*votes, uid, "COMMENT", comment_id);
+            if (idx < 0) break;
+            LinkedListVoting_remove(votes, idx);
+        }
+    }
+
 }
