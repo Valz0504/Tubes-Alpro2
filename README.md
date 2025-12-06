@@ -13,7 +13,7 @@
 
 ## 👥 Authors
 
-| Name                      | Student ID |
+| Name                      | NIM |
 | ------------------------- | :--------: |
 | Tengku Naufal Saqib       |  13524012  |
 | Muhammad Nafis Habibi     |  13524018  |
