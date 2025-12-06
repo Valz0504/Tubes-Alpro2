@@ -1,0 +1,4 @@
+post_id,subgroddit_id,author_id,title,content,created_at,upvotes,downvotes
+P001,S001,USER001,BFS vs DFS,Diskusi BFS vs DFS. Tolong berikan contoh penggunaan.,2025-12-04 01:00:00,2,1
+P002,S001,USER002,Kapan pakai Dijkstra?,Edge non-negatif vs negatif. Bingung pilih algoritma.,2025-12-04 01:01:00,1,1
+P003,S002,USER003,Pointer dasar di C,Bingung bedanya *p dan &x. Minta analogi sederhana.,2025-12-04 01:02:00,0,0

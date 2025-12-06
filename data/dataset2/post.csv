@@ -1,0 +1,15 @@
+post_id,subgroddit_id,author_id,title,content,created_at,upvotes,downvotes
+P001,S001,USER001,Test oleh user 1,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:00,0,0
+P002,S001,USER002,Test oleh user 2,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:01,0,0
+P003,S001,USER003,Test oleh user 3,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:02,0,0
+P004,S001,USER004,Test oleh user 4,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:03,0,0
+P005,S001,USER005,Test oleh user 5,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:04,0,0
+P006,S001,USER006,Test oleh user 6,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:05,0,0
+P007,S001,USER007,Test oleh user 7,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:06,0,0
+P008,S001,USER008,Test oleh user 8,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:07,0,0
+P009,S001,USER009,Test oleh user 9,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:08,0,0
+P010,S001,USER010,Test oleh user 10,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:09,0,0
+P011,S001,USER011,Test oleh user 11,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:10,0,0
+P012,S001,USER012,Test oleh user 12,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:11,0,0
+P013,S001,USER013,Test oleh user 13,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:12,0,0
+P014,S001,USER014,Test oleh user 14,"Selamat, Anda telah melihat post saya!",2025-12-04 01:00:13,0,0

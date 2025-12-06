@@ -1,0 +1,36 @@
+LOGIN;
+alice;
+AlicePass1!;
+VIEW_POST P001;
+UPVOTE_POST P001;
+(Ini harus gagal) tidak dapat memberikan vote kepada dirinya sendiri
+DOWNVOTE_POST P001;
+(Ini harus gagal) tidak dapat memberikan vote kepada dirinya sendiri
+UNDO_VOTE_POST P001;
+(Ini harus gagal) tidak dapat memberikan vote kepada dirinya sendiri
+UPVOTE_POST P002;
+(Ini harus gagal) tidak dapat memberikan vote karena sudah pernah vote
+DOWNVOTE_POST P002;
+VIEW_POST P002;
+UNDO_VOTE_POST P002;
+VIEW_POST P002;
+UPVOTE_COMMENT P002 4;
+VIEW_POST P002;
+DOWNVOTE_POST P002 5;
+VIEW_POST P002;
+UNDO_VOTE_POST P002 5;
+VIEW_POST P002;
+VIEW_POST P003;
+UPVOTE_POST P003;
+VIEW_POST P003;
+UPVOTE_POST P003;
+(Ini harus gagal) tidak dapat memberikan vote karena sudah pernah UNDO_VOTE_POST
+DOWNVOTE_POST P003;
+VIEW_POST P003;
+UPVOTE_POST P999;
+(Ini harus gagal) tidak ada post dengan ID P999;
+UPVOTE_COMMENT P002 100;
+(Ini harus gagal) tidak ada komentar dengan ID 100 di post P002
+UNDO_VOTE_COMMENT P002 1;
+(Ini harus gagal) tidak ada komentar dengan ID 1 di post P002
+LOGOUT;
