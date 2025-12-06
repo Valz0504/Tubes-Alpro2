@@ -6,12 +6,15 @@
 #include "adt/linked-list/linked-list-user.h"
 #include "adt/linked-list/linked-list-comment.h"
 #include "adt/linked-list/linked-list-tree-comment.h"
+#include "adt/linked-list/linked-list-voting.h"
 #include "adt/mesin-abstrak/config.h"
 
 void commentOnPost(const char* author_id, const char* post_id, const char* content, int parent_comment_id, LinkedListPost* posts);
-void deleteComment(const char* post_id, int comment_id, const char* author_id, LinkedListPost* posts);
+void deleteComment(const char* post_id, int comment_id, const char* author_id, LinkedListPost* posts, LinkedListUser* users, LinkedListVoting* votes);
 void TreeComment_print(TreeComment *node, int depth, int isLast, LinkedListUser users); 
 void printPostComments(Post *post, LinkedListUser users);
+void refundKarmaCommentSubtree(TreeComment *node, LinkedListUser *users, LinkedListVoting *votes);
+void Voting_removeAllForCommentId(LinkedListVoting *votes, int comment_id);
 
 
 #endif

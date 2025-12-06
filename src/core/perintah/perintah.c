@@ -361,7 +361,7 @@ void inputCommand() {
                 }
 
                 // masuk ke prosedur delete comment
-                deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost);
+                deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost, &globalListUser, &globalListVoting);
                 break;
             }
         case COMMAND_UPVOTE_POST:
