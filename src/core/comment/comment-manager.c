@@ -207,7 +207,7 @@ void TreeComment_print(TreeComment *node, int depth, int isLast, LinkedListUser 
     for (int i = 0; i < depth; i++) {
         printf("%s", (i == depth - 1)
                      ? (isLast ? "└── " : "├── ")
-                     : "│  ");
+                     : "│   ");
     }
 
     User *author = LinkedListUser_findPointerById(users, node->comment.author_id);
