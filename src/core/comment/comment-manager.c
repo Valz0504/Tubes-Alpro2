@@ -296,3 +296,42 @@ void Voting_removeAllForCommentId(LinkedListVoting *votes, int comment_id)
     }
 
 }
+
+void Voting_removeAllForPost(LinkedListVoting *votes, const char *post_id)
+{
+    if (!votes) return;
+
+    for (int uid = 1; uid <= 999; uid++) {
+        while (1) {
+            int idx = LinkedListVoting_findPostTarget(*votes, uid, "POST", post_id);
+            if (idx < 0) break;
+            LinkedListVoting_remove(votes, idx);
+        }
+    }
+}
+
+void refundKarmaForPost(Post *p, LinkedListUser *users)
+{
+    int delta = p->upvotes - p->downvotes;
+    User *u = LinkedListUser_findPointerById(*users, p->author_id);
+    if (u) u->karma -= delta;
+}
+
+void refundKarmaAndRemoveVotesCommentSubtree(TreeComment *node, LinkedListUser *users, LinkedListVoting *votes)
+{
+    if (!node) return;
+
+    if (node->children != NULL) {
+        LinkedListTreeCommentNode *cur = node->children->front;
+        while (cur != NULL) {
+            refundKarmaAndRemoveVotesCommentSubtree(&cur->value, users, votes);
+            cur = cur->next;
+        }
+    }
+
+    int delta = node->comment.upvotes - node->comment.downvotes;
+    User *u = LinkedListUser_findPointerById(*users, node->comment.author_id);
+    if (u) u->karma -= delta;
+
+    Voting_removeAllForCommentId(votes, node->comment.comment_id); 
+}
