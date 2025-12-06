@@ -9,7 +9,7 @@ Word password;
 
 static void printLoginBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf("                                                .-') _  \n");
     printf("                                               ( OO ) ) \n");
@@ -26,7 +26,7 @@ static void printLoginBanner()
 
 static void printRegisterBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf(" _  .-')     ('-.                       .-')    .-') _     ('-.  _  .-')   \n");
     printf("( \\( -O )  _(  OO)                     ( OO ). (  OO) )  _(  OO)( \\( -O )  \n");
@@ -50,7 +50,7 @@ void registerUser(LinkedListUser* listUser) {
     }
     User user;
     char usernameStr[MAX_LENGTH + 1];
-    char passwordStr[MAX_PASSWORD + 1];
+    char *passwordStr = "";
     
     printRegisterBanner();
 
@@ -83,31 +83,26 @@ void registerUser(LinkedListUser* listUser) {
     Style_resetStyle();
     RESETWORD();
     
-    while (1) {
-        STARTWORD(NULL);
-        if (currentChar == MARK) {
-            if (currentWord.Length < 8 || currentWord.Length > 20) {
-                Style_setTextColor(RedBright);
-                printf("Panjang password harus diantara 8-20 karakter\n");
-                Style_resetStyle();
-                RESETWORD();
-            } else {
-                char *tempPassword = wordToString(currentWord);
-                removeTrailingBlanks(tempPassword);
-                if (hashingEnabled) {
-                    strNCopy(passwordStr, calculateHash(tempPassword).hex, MAX_PASSWORD);
-                }
-                else {
-                    strNCopy(passwordStr, tempPassword, MAX_PASSWORD);
-                }
-                break;
-            }
-        } else {
+    STARTWORD(NULL);
+    if (currentChar == MARK) {
+        if (currentWord.Length < 8 || currentWord.Length > 20) {
             Style_setTextColor(RedBright);
-            printf("Input password tidak valid\n");
+            printf("Panjang password harus diantara 8-20 karakter\n");
             Style_resetStyle();
-            RESETWORD();
+        } else {
+            char *tempPassword = wordToString(currentWord);
+            removeTrailingBlanks(tempPassword);
+            if (hashingEnabled) {
+                passwordStr = strDuplicate(calculateHash(tempPassword).hex);
+            }
+            else {
+                strNCopy(passwordStr, tempPassword, MAX_PASSWORD);
+            }
         }
+    } else {
+        Style_setTextColor(RedBright);
+        printf("Input password tidak valid\n");
+        Style_resetStyle();
     }
     
     if (!strIsEmpty(usernameStr) && !strIsEmpty(passwordStr)) {
@@ -175,9 +170,10 @@ void loginUser(LinkedListUser listUser) {
     
     if (currentChar == MARK) {
         char *tempPassword = wordToString(currentWord);
+        removeTrailingBlanks(tempPassword);
         boolean passwordCorrect;
         if (hashingEnabled) {
-            passwordCorrect = strCompare(calculateHash(tempPassword).hex, user->password) == 0;
+            passwordCorrect = (strCompare(calculateHash(tempPassword).hex, user->password) == 0);
         }
         else {
             passwordCorrect = strCompare(tempPassword, user->password) == 0;
@@ -205,10 +201,14 @@ void loginUser(LinkedListUser listUser) {
 
 void logoutUser() {
     if (strIsEmpty(activeUserId)) {
+        Style_setTextColor(YellowBright);
         printf("Tidak ada user yang sedang login\n");
+        Style_resetStyle();
     } else {
         strNCopy(activeUserId, "", MAX_ID);
+        Style_setTextColor(GreenBright);
         printf("Logout berhasil\n");
+        Style_resetStyle();
     }
 }
 

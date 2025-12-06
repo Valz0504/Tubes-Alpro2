@@ -11,7 +11,7 @@
 
 static void printSaveBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf("  .-')     ('-.          (`-.      ('-.   \n");
     printf(" ( OO ).  ( OO ).-.    _(OO  )_  _(  OO)  \n");
@@ -45,6 +45,30 @@ static void printSuccess(const char *msg)
     Style_setTextColor(GreenBright);
     printf("%s", msg);
     Style_resetStyle();
+}
+
+void writeBadwordsDFS(TrieAhoCorasick *node, FILE *file)
+{
+    if (node == NULL) return;
+
+    if (!strIsEmpty(node->kata)) {
+        if (encryptionEnabled) {
+            Word encrypted;
+            strNCopy(encrypted.TabWord, node->kata, MAX_LENGTH);
+            encrypted.Length = strLength(node->kata);
+            fprintf(file, "%s\n", wordToString(encryptWord(encrypted)));
+        }
+        else {
+            fprintf(file, "%s\n", node->kata);
+        }
+    }
+
+    for (int i = 0; i < TRIE_CHAR; i++) {
+        TrieAhoCorasick *child = node->next[i];
+        if (child != NULL && child->parent == node) {
+            writeBadwordsDFS(child, file);
+        }
+    }
 }
 
 void saveCommentRecursive(FILE *file, TreeComment *tree) {
@@ -505,6 +529,26 @@ void saveSecurity(const char* folder) {
     fclose(file);
 }
 
+void saveBadwords(const char *folder) {
+    char path[256];
+    buildDataPath(path, folder, "abusive.csv");
+
+    FILE *file = fopen(path, "w");
+    if (file == NULL) {
+        printf("Gagal membuka file %s untuk ditulis.\n", path);
+        return;
+    }
+
+    if (encryptionEnabled) {
+        fprintf(file, "ENCRYPTED\nABUSIVE\n");
+    } else {
+        fprintf(file, "ABUSIVE\n");
+    }
+
+    writeBadwordsDFS(&badwordDictionary, file);
+    fclose(file);
+}
+
 void hashAllPassword() {
     for (LinkedListUserNode* node = globalListUser.front; node != NULL; node = node->next) {
         strNCopy(node->value.password, calculateHash(node->value.password).hex, MAX_LENGTH);
@@ -631,6 +675,7 @@ void initSave()
     saveComment(folderName);
     saveVoting(folderName);
     saveSocial(folderName);
+    saveBadwords(folderName);
 
     printSuccess("Data berhasil disimpan ke folder '");
     Style_setTextColor(CyanBright);

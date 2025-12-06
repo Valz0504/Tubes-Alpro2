@@ -27,19 +27,25 @@ boolean encryptionEnabled = false;
 
 static void printLoadBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
-    printf("                          ('-.     _ .-') _   \n");
-    printf("                         ( OO ).-.( (  OO) )  \n");
-    printf(" ,--.      .-'),-----.   / . --. / \\     .'_  \n");
-    printf(" |  |.-') ( OO'  .-.  '  | \\\\-.  \\\\  ,`'--..._) \n");
-    printf(" |  | OO )/   |  | |  |.-'-'  |  | |  |  \\  ' \n");
-    printf(" |  |`-' |\\_) |  |\\|  | \\| |_.'  | |  |   ' | \n");
-    printf("(|  '---.'  \\ |  | |  |  |  .-.  | |  |   / : \n");
-    printf(" |      |    `'  '-'  '  |  | |  | |  '--'  / \n");
-    printf(" `------'      `-----'   `--' `--' `-------'  \n");
+    printf("  (`\\ .-') /`   ('-.                                  _   .-')       ('-.   \n");
+    printf("   `.( OO ),' _(  OO)                                ( '.( OO )_   _(  OO)  \n");
+    printf(",--./  .--.  (,------.,--.       .-----.  .-'),-----. ,--.   ,--.)(,------. \n");
+    printf("|      |  |   |  .---'|  |.-')  '  .--./ ( OO'  .-.  '|   `.'   |  |  .---' \n");
+    printf("|  |   |  |,  |  |    |  | OO ) |  |('-. /   |  | |  ||         |  |  |     \n");
+    printf("|  |.'.|  |_)(|  '--. |  |`-' |/_) |OO  )\\_) |  |\\|  ||  |'.'|  | (|  '--.  \n");
+    printf("|         |   |  .--'(|  '---.'||  |`-'|   \\ |  | |  ||  |   |  |  |  .--'  \n");
+    printf("|   ,'.   |   |  `---.|      |(_'  '--'\\    `'  '-'  '|  |   |  |  |  `---. \n");
+    printf("'--'   '--'   `------'`------'   `-----'      `-----' `--'   `--'  `------' \n");
     Style_resetStyle();
-    printf("\n");
+    Style_setTextColor(CyanBright);
+    printf("\nSelamat datang di Groddit!\n");
+    Style_resetStyle();
+    Style_setTextColor(Magenta);
+    printf("Gunakan perintah awal seperti LOAD untuk memuat data, atau langsung LOGIN/REGISTER jika siap.\n");
+    printf("Ketik HELP untuk melihat daftar perintah lainnya. Jangan lupa akhiri setiap input dengan ';'.\n\n");
+    Style_resetStyle();
 }
 
 static void printError(const char *msg)
@@ -780,37 +786,43 @@ void loadBadwords(const char *folder) {
 void initLoad()
 {   
     printLoadBanner();
-    Style_setTextColor(YellowBright);
-    printf("Masukkan nama folder yang hendak dimuat: ");
-    Style_resetStyle();
-
-    STARTWORD(NULL);
-
-    if (currentChar != MARK) {
-        printError("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
-        return;
-    }
-
+    
+    boolean ok = false;
+    
     char folderName[MAX_LENGTH + 1];
-    int idx = 0, i = 0;
-    while (i < currentWord.Length) {
-        if (currentWord.TabWord[i] == NEWLINE) {
-            i++; continue;
-        }
-
-        folderName[idx++] = currentWord.TabWord[i++];
-    }
-    folderName[idx] = '\0';
-
-    if (!isFolderExists(folderName)) {
-        printError("Folder '");
-        Style_setTextColor(CyanBright);
-        printf("%s", folderName);
-        Style_setTextColor(RedBright);
-        printf("' tidak ditemukan di direktori data/\n");
+    while (!ok) {
+        Style_setTextColor(YellowBright);
+        printf("Masukkan nama folder yang hendak dimuat: ");
         Style_resetStyle();
-        printWarn("Pastikan folder tersebut ada dan berisi file CSV yang diperlukan.\n\n");
-        return;
+        STARTWORD(NULL);
+    
+        if (currentChar != MARK) {
+            printError("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
+            return;
+        }
+    
+        int idx = 0, i = 0;
+        while (i < currentWord.Length) {
+            if (currentWord.TabWord[i] == NEWLINE) {
+                i++; continue;
+            }
+    
+            folderName[idx++] = currentWord.TabWord[i++];
+        }
+        folderName[idx] = '\0';
+    
+        if (!isFolderExists(folderName)) {
+            printError("Folder '");
+            Style_setTextColor(CyanBright);
+            printf("%s", folderName);
+            Style_setTextColor(RedBright);
+            printf("' tidak ditemukan di direktori data/\n");
+            Style_resetStyle();
+            printWarn("Pastikan folder tersebut ada dan berisi file CSV yang diperlukan.\n\n");
+            continue;
+        }
+        ok = true;
+        RESETWORD();
     }
 
     Style_setTextColor(YellowBright);

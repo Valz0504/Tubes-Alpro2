@@ -16,13 +16,6 @@ static void printError(const char *msg)
     Style_resetStyle();
 }
 
-static void printInfo(const char *msg)
-{
-    Style_setTextColor(CyanBright);
-    printf("%s", msg);
-    Style_resetStyle();
-}
-
 static void printUsageHint(const char *usage)
 {
     Style_setTextColor(YellowBright);
@@ -58,6 +51,7 @@ Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "DELETE_POST")) return COMMAND_DELETE_POST;
     if (isWordEqual(perintah, "CREATE_SUBGRODDIT")) return COMMAND_CREATE_SUBGRODDIT;
     if (isWordEqual(perintah, "VIEW_SUBGRODDIT")) return COMMAND_VIEW_SUBGRODDIT;
+    if (isWordEqual(perintah, "VIEW_ALL_SUBGRODDIT")) return COMMAND_VIEW_ALL_SUBGRODDIT;
     if (isWordEqual(perintah, "COMMENT")) return COMMAND_COMMENT;
     if (isWordEqual(perintah, "DELETE_COMMENT")) return COMMAND_DELETE_COMMENT;
     if (isWordEqual(perintah, "UPVOTE_POST")) return COMMAND_UPVOTE_POST;
@@ -229,6 +223,15 @@ void inputCommand() {
                 runCreateSubgrodit(subgrodditName);
                 break;
             }
+        case COMMAND_VIEW_ALL_SUBGRODDIT:
+            {
+                if (currentChar == MARK) {
+                    runViewAllSubgroddit();
+                } else {    
+                    printInvalidFormat("VIEW_ALL_SUBGRODDIT");
+                }
+                break;
+            }
         case COMMAND_VIEW_SUBGRODDIT:
             {
                 if (currentChar == MARK) {
@@ -305,6 +308,13 @@ void inputCommand() {
                 
                 int commentID = parseInteger();
 
+                if (strIsEmpty(activeUserId)) {
+                    Style_setTextColor(RedBright);
+                    printf("Anda belum login. Silakan login terlebih dahulu.\n");
+                    Style_resetStyle();
+                    break;
+                }
+
                 commentOnPost(activeUserId, wordToString(postID),
                             "", commentID, &globalListPost);
                 break;
@@ -342,6 +352,14 @@ void inputCommand() {
                 }
 
                 int commentID = parseInteger();
+
+                if (strIsEmpty(activeUserId)) {
+                    Style_setTextColor(RedBright);
+                    printf("Anda belum login. Silakan login terlebih dahulu.\n");
+                    Style_resetStyle();
+                    break;
+                }
+
                 // masuk ke prosedur delete comment
                 deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost);
                 break;
@@ -364,6 +382,13 @@ void inputCommand() {
                     break;
                 }
 
+                if (strIsEmpty(activeUserId)) {
+                    Style_setTextColor(RedBright);
+                    printf("Anda belum login. Silakan login terlebih dahulu.\n");
+                    Style_resetStyle();
+                    break;
+                }
+                
                 // masuk ke prosedur upvote post
                 upvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);                
                 break;
@@ -386,6 +411,13 @@ void inputCommand() {
                     break;
                 }
 
+                if (strIsEmpty(activeUserId)) {
+                    Style_setTextColor(RedBright);
+                    printf("Anda belum login. Silakan login terlebih dahulu.\n");
+                    Style_resetStyle();
+                    break;
+                }
+
                 // masuk ke prosedur downvote post
                 downvotePost(&globalListVoting, changeStringUserToInteger(activeUserId), wordToString(currentWord), &globalListUser, &globalListPost);
                 break;
@@ -405,6 +437,13 @@ void inputCommand() {
 
                 if (!isPostID()) {
                     printError("Masukan post id tidak valid!\n\n");
+                    break;
+                }
+
+                if (strIsEmpty(activeUserId)) {
+                    Style_setTextColor(RedBright);
+                    printf("Anda belum login. Silakan login terlebih dahulu.\n");
+                    Style_resetStyle();
                     break;
                 }
 
@@ -445,6 +484,13 @@ void inputCommand() {
 
                 int commentID = parseInteger();
 
+                if (strIsEmpty(activeUserId)) {
+                    Style_setTextColor(RedBright);
+                    printf("Anda belum login. Silakan login terlebih dahulu.\n");
+                    Style_resetStyle();
+                    break;
+                }
+
                 // masuk ke prosedur upvote comment
                 upvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
                 break;
@@ -482,6 +528,13 @@ void inputCommand() {
 
                 int commentID = parseInteger();
 
+                if (strIsEmpty(activeUserId)) {
+                    Style_setTextColor(RedBright);
+                    printf("Anda belum login. Silakan login terlebih dahulu.\n");
+                    Style_resetStyle();
+                    break;
+                }
+
                 // masuk ke prosedur downvote comment
                 downvoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);
                 break;
@@ -518,6 +571,13 @@ void inputCommand() {
                 }
 
                 int commentID = parseInteger();
+
+                if (strIsEmpty(activeUserId)) {
+                    Style_setTextColor(RedBright);
+                    printf("Anda belum login. Silakan login terlebih dahulu.\n");
+                    Style_resetStyle();
+                    break;
+                }
 
                 // masuk ke prosedur undovote comment
                 undovoteComment(&globalListVoting, changeStringUserToInteger(activeUserId), commentID, wordToString(postID), &globalListUser, &globalListPost);

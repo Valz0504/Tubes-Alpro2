@@ -5,7 +5,7 @@
 
 static void printFeedBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf("              ('-.     ('-.  _ .-') _   \n");
     printf("            _(  OO)  _(  OO)( (  OO) )  \n");

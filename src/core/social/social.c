@@ -8,7 +8,7 @@
 
 static void printSocialBanner()
 {
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     Style_setBold(true);
     printf("  .-')                                      ('-.               \n");
     printf(" ( OO ).                                   ( OO ).-.           \n");
@@ -46,12 +46,14 @@ static void printSuccess(const char *msg)
 
 void follow(const char *username)
 {
-    printSocialBanner();
     if (strIsEmpty(activeUserId)) {
-        printError("Anda belum login. Silakan login terlebih dahulu.\n\n");
+        Style_setTextColor(RedBright);
+        printf("Anda belum login. Silakan login terlebih dahulu.\n");
+        Style_resetStyle();
         return;
     }
-
+    
+    printSocialBanner();
     User *followedUser = LinkedListUser_findPointerByUsername(globalListUser, username);
     if (followedUser == NULL) {
         printError("Tidak ada pengguna dengan username ");
@@ -86,12 +88,14 @@ void follow(const char *username)
 
 void unfollow(const char *username)
 {
-    printSocialBanner();
     if (strIsEmpty(activeUserId)) {
-        printError("Anda belum login. Silakan login terlebih dahulu.\n\n");
+        Style_setTextColor(RedBright);
+        printf("Anda belum login. Silakan login terlebih dahulu.\n");
+        Style_resetStyle();
         return;
     }
-
+    
+    printSocialBanner();
     User *followedUser = LinkedListUser_findPointerByUsername(globalListUser, username);
     if (followedUser == NULL) {
         printError("Tidak ada pengguna dengan username ");
@@ -225,12 +229,14 @@ void following(const char *username)
 
 void friendRecommendation()
 {
-    printSocialBanner();
     if (strIsEmpty(activeUserId)) {
-        printError("Anda belum login. Silakan login terlebih dahulu.\n\n");
+        Style_setTextColor(RedBright);
+        printf("Anda belum login. Silakan login terlebih dahulu.\n");
+        Style_resetStyle();
         return;
     }
-
+    
+    printSocialBanner();
     LinkedListStr recomendedFriends = LinkedListStr_create();
     LinkedListInt mutualConnections = LinkedListInt_create();
 

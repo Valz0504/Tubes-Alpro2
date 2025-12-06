@@ -11,7 +11,7 @@ static void printBanner()
     Style_setBold(true);
     printf("====================================================\n");
 
-    Style_setTextColorRGB(255, 199, 95);
+    Style_setTextColor(Blue);
     printf(" ('-. .-.   ('-.             _ (`-.  \n");
     printf("( OO )  / _(  OO)           ( (OO  ) \n");
     printf(",-. ,--.(,------.,--.     _.`     \\ \n");
@@ -85,6 +85,7 @@ void help()
     printSection("Post", post, sizeof post / sizeof post[0]);
 
     HelpEntry subgroddit[] = {
+        {"VIEW_ALL_SUBGRODDIT", "Lihat semua subgroddit yang ada di Groddit."},
         {"CREATE_SUBGRODDIT <r/nama_subgroddit>", "Buat subgroddit baru (wajib diawali 'r/')."},
         {"VIEW_SUBGRODDIT <r/nama_subgroddit> <HOT|NEW> <INCR|DECR>", "Jelajahi subgroddit dengan mode dan urutan tertentu."}
     };
