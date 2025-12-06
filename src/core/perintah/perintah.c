@@ -16,13 +16,6 @@ static void printError(const char *msg)
     Style_resetStyle();
 }
 
-static void printInfo(const char *msg)
-{
-    Style_setTextColor(CyanBright);
-    printf("%s", msg);
-    Style_resetStyle();
-}
-
 static void printUsageHint(const char *usage)
 {
     Style_setTextColor(YellowBright);
@@ -58,6 +51,7 @@ Command_State findState(Word perintah) {
     if (isWordEqual(perintah, "DELETE_POST")) return COMMAND_DELETE_POST;
     if (isWordEqual(perintah, "CREATE_SUBGRODDIT")) return COMMAND_CREATE_SUBGRODDIT;
     if (isWordEqual(perintah, "VIEW_SUBGRODDIT")) return COMMAND_VIEW_SUBGRODDIT;
+    if (isWordEqual(perintah, "VIEW_ALL_SUBGRODDIT")) return COMMAND_VIEW_ALL_SUBGRODDIT;
     if (isWordEqual(perintah, "COMMENT")) return COMMAND_COMMENT;
     if (isWordEqual(perintah, "DELETE_COMMENT")) return COMMAND_DELETE_COMMENT;
     if (isWordEqual(perintah, "UPVOTE_POST")) return COMMAND_UPVOTE_POST;
@@ -227,6 +221,15 @@ void inputCommand() {
 
                 // masuk ke prosedur create subgroddit
                 runCreateSubgrodit(subgrodditName);
+                break;
+            }
+        case COMMAND_VIEW_ALL_SUBGRODDIT:
+            {
+                if (currentChar == MARK) {
+                    runViewAllSubgroddit();
+                } else {    
+                    printInvalidFormat("VIEW_ALL_SUBGRODDIT");
+                }
                 break;
             }
         case COMMAND_VIEW_SUBGRODDIT:
@@ -409,7 +412,9 @@ void inputCommand() {
                 }
 
                 if (strIsEmpty(activeUserId)) {
+                    Style_setTextColor(RedBright);
                     printf("Anda belum login. Silakan login terlebih dahulu.\n");
+                    Style_resetStyle();
                     break;
                 }
 

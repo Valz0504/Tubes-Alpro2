@@ -125,7 +125,7 @@ void runCreateSubgrodit(Word wName) {
 
     increasingSubgrodditID++; 
     char idString[MAX_ID];
-    sprintf(idString, "S%d", increasingSubgrodditID); 
+    sprintf(idString, "S%03d", increasingSubgrodditID); 
 
     Subgrodit newSg = createSubgrodit(idString, nameString);
     LinkedListSubgrodit_pushBack(&globalListSubgroddit, newSg);
@@ -221,7 +221,7 @@ void runViewSubgrodit(Word wName, Word wMode, Word wOrder) {
         int count = LinkedListPost_length(tempList);
         for (int j = 0; j < count; j++) {
             Post p = LinkedListPost_getElement(tempList, j);
-            
+            User *u = LinkedListUser_findPointerById(globalListUser, p.author_id);
             Style_setTextColor(GreenBright);
             printf("%d. ", j+1);
             Style_setTextColor(CyanBright);
@@ -229,7 +229,7 @@ void runViewSubgrodit(Word wName, Word wMode, Word wOrder) {
             Style_setTextColor(YellowBright);
             printf("(%d/%d) ", p.upvotes, p.downvotes);
             Style_setTextColor(MagentaBright);
-            printf("- oleh %s\n", p.author_id);
+            printf("- oleh %s\n", u->username);
             Style_resetStyle();
         }
         printf("\n");
@@ -238,4 +238,31 @@ void runViewSubgrodit(Word wName, Word wMode, Word wOrder) {
 
     LinkedListPost_free(&tempList);
     free(subName); free(mode); free(order);
+}
+
+void runViewAllSubgroddit() {
+    printSubgrodditBanner();
+
+    int banyakSubgroddit = LinkedListSubgrodit_length(globalListSubgroddit);
+    if (banyakSubgroddit == 0) {
+        printWarn("Belum ada subgroddit yang tersedia.\n");
+        printInfo("Gunakan perintah CREATE_SUBGRODDIT untuk menambahkannya.\n");
+        return;
+    }
+
+    Style_setTextColor(YellowBright);
+    printf("Daftar Subgroddit:\n");
+    Style_resetStyle();
+
+    for (int i = 0; i < banyakSubgroddit; i++) {
+        Subgrodit sg = LinkedListSubgrodit_getElement(globalListSubgroddit, i);
+        
+        Style_setTextColor(GreenBright);
+        printf("%d. ", i + 1);
+        Style_setTextColor(CyanBright);
+        printf("%s\n", sg.nama);
+        Style_resetStyle();
+    }
+
+    printf("\n");
 }

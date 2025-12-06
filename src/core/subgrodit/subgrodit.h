@@ -22,4 +22,6 @@ int findSubgrodditIndex(Word wName);
 
 void runViewSubgrodit(Word wName, Word wMode, Word wOrder);
 
+void runViewAllSubgroddit();
+
 #endif

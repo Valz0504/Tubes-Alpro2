@@ -1,0 +1,12 @@
+comment_id,post_id,author_id,parent_comment_id,content,upvotes,downvotes
+1,P001,USER007,-1,"Wah, tubesnya asik banget!",10,0
+2,P001,USER002,1,"Setuju, bagus untuk eksplorasi nih.",7,1
+3,P001,USER003,2,"Dih, Gaje.",12,0
+5,P001,USER007,3,"kamu yang gaje drnefario awkkakawkawkaw",0,0
+4,P001,USER007,-1,"tubesnya terlalu mudah",0,0
+6,P001,USER008,4,"terlalu mudah ah tubesnya, satu hari kelar sih wkwkwkw",0,0
+9,P001,USER009,-1,"bfs buat cari minimum path biasanya, kalau dfs buat nelusurin satu satu sih",0,0
+7,P002,USER008,-1,"aku kurang ngerti cara kerja topological sort, ada yang bisa bantu jelasin?",0,0
+8,P002,USER009,7,"jujur kurang tau emil :(",0,0
+10,P005,USER009,-1,"makanya, kurang tau juga, harusnya fasilitas ga sih",0,0
+11,P005,USER008,10,"setuju justin, harusnya free woi",0,0

@@ -780,37 +780,43 @@ void loadBadwords(const char *folder) {
 void initLoad()
 {   
     printLoadBanner();
-    Style_setTextColor(YellowBright);
-    printf("Masukkan nama folder yang hendak dimuat: ");
-    Style_resetStyle();
-
-    STARTWORD(NULL);
-
-    if (currentChar != MARK) {
-        printError("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
-        return;
-    }
-
+    
+    boolean ok = false;
+    
     char folderName[MAX_LENGTH + 1];
-    int idx = 0, i = 0;
-    while (i < currentWord.Length) {
-        if (currentWord.TabWord[i] == NEWLINE) {
-            i++; continue;
-        }
-
-        folderName[idx++] = currentWord.TabWord[i++];
-    }
-    folderName[idx] = '\0';
-
-    if (!isFolderExists(folderName)) {
-        printError("Folder '");
-        Style_setTextColor(CyanBright);
-        printf("%s", folderName);
-        Style_setTextColor(RedBright);
-        printf("' tidak ditemukan di direktori data/\n");
+    while (!ok) {
+        Style_setTextColor(YellowBright);
+        printf("Masukkan nama folder yang hendak dimuat: ");
         Style_resetStyle();
-        printWarn("Pastikan folder tersebut ada dan berisi file CSV yang diperlukan.\n\n");
-        return;
+        STARTWORD(NULL);
+    
+        if (currentChar != MARK) {
+            printError("Masukan hanya boleh satu kata, ulang kembali inputnya!\n\n");
+            return;
+        }
+    
+        int idx = 0, i = 0;
+        while (i < currentWord.Length) {
+            if (currentWord.TabWord[i] == NEWLINE) {
+                i++; continue;
+            }
+    
+            folderName[idx++] = currentWord.TabWord[i++];
+        }
+        folderName[idx] = '\0';
+    
+        if (!isFolderExists(folderName)) {
+            printError("Folder '");
+            Style_setTextColor(CyanBright);
+            printf("%s", folderName);
+            Style_setTextColor(RedBright);
+            printf("' tidak ditemukan di direktori data/\n");
+            Style_resetStyle();
+            printWarn("Pastikan folder tersebut ada dan berisi file CSV yang diperlukan.\n\n");
+            continue;
+        }
+        ok = true;
+        RESETWORD();
     }
 
     Style_setTextColor(YellowBright);
