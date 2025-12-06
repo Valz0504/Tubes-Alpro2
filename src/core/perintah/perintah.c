@@ -210,7 +210,7 @@ void inputCommand() {
                 }
 
                 Word subgrodditName = currentWord;
-                if (subgrodditName.Length < 2) {
+                if (subgrodditName.Length <= 2) {
                     printError("Nama subgroddit tidak valid!\n\n");
                     break;
                 } 
@@ -361,7 +361,7 @@ void inputCommand() {
                 }
 
                 // masuk ke prosedur delete comment
-                deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost);
+                deleteComment(wordToString(postID), commentID, activeUserId, &globalListPost, &globalListUser, &globalListVoting);
                 break;
             }
         case COMMAND_UPVOTE_POST:

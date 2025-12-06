@@ -1,0 +1,17 @@
+dataset1;
+LOGIN;
+user1;
+password616;
+LOGOUT;
+SAVE;
+dataset1;
+Y;
+N;
+LOAD;
+dataset1;
+LOGIN;
+user1;
+password616;
+SAVE;
+dataset1;
+N;
