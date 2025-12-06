@@ -221,6 +221,7 @@ void LinkedListUser_insert(LinkedListUser *list, int i, User value)
         }
 
         if (node != NULL) {
+            list->length++;
             if (node->next != NULL) {
                 newNode->next = node->next;
                 node->next->prev = newNode;
@@ -259,6 +260,7 @@ void LinkedListUser_remove(LinkedListUser *list, int i)
         }
 
         if (node != NULL) {
+            list->length--;
             node->prev->next = node->next;
             node->next->prev = node->prev;
             free(node);

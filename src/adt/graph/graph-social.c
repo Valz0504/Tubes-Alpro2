@@ -49,7 +49,7 @@ void GraphSocial_removeEdge(GraphSocial *graph, Social edge)
     }
     LinkedListStr *followingList = TrieListStr_findValue(&graph->followingList, edge.follower_id);
     if (followingList != NULL) {
-        LinkedListStr_remove(followingList, LinkedListStr_findIndex(*followingList, edge.follower_id));
+        LinkedListStr_remove(followingList, LinkedListStr_findIndex(*followingList, edge.following_id));
     }
 }
 

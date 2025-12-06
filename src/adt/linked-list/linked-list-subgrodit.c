@@ -220,6 +220,7 @@ void LinkedListSubgrodit_insert(LinkedListSubgroddit *list, int i, Subgrodit val
         }
 
         if (node != NULL) {
+            list->length++;
             if (node->next != NULL) {
                 newNode->next = node->next;
                 node->next->prev = newNode;
@@ -258,6 +259,7 @@ void LinkedListSubgrodit_remove(LinkedListSubgroddit *list, int i)
         }
 
         if (node != NULL) {
+            list->length--;
             node->prev->next = node->next;
             node->next->prev = node->prev;
             free(node);

@@ -160,7 +160,7 @@ void LinkedListTreeComment_pushBack(LinkedListTreeComment *list, TreeComment val
     newNode->value = value;
     newNode->prev = list->back;
     newNode->next = NULL;
-    
+
     if (list->back == NULL) {
         // List masih kosong
         list->front = newNode;
@@ -221,6 +221,7 @@ void LinkedListTreeComment_insert(LinkedListTreeComment *list, int i, TreeCommen
         }
 
         if (node != NULL) {
+            list->length++;
             if (node->next != NULL) {
                 newNode->next = node->next;
                 node->next->prev = newNode;
@@ -259,6 +260,7 @@ void LinkedListTreeComment_remove(LinkedListTreeComment *list, int i)
         }
 
         if (node != NULL) {
+            list->length--;
             node->prev->next = node->next;
             node->next->prev = node->prev;
             free(node);

@@ -220,6 +220,7 @@ void LinkedListSocial_insert(LinkedListSocial *list, int i, Social value)
         }
 
         if (node != NULL) {
+            list->length++;
             if (node->next != NULL) {
                 newNode->next = node->next;
                 node->next->prev = newNode;
@@ -258,6 +259,7 @@ void LinkedListSocial_remove(LinkedListSocial *list, int i)
         }
 
         if (node != NULL) {
+            list->length--;
             node->prev->next = node->next;
             node->next->prev = node->prev;
             free(node);

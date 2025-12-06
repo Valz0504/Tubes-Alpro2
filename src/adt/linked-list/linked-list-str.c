@@ -199,6 +199,7 @@ void LinkedListStr_insert(LinkedListStr *list, int i, const char *value)
         }
 
         if (node != NULL) {
+            list->length++;
             if (node->next != NULL) {
                 newNode->next = node->next;
                 node->next->prev = newNode;
@@ -237,6 +238,7 @@ void LinkedListStr_remove(LinkedListStr *list, int i)
         }
 
         if (node != NULL) {
+            list->length--;
             node->prev->next = node->next;
             node->next->prev = node->prev;
             free(node);

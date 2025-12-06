@@ -123,7 +123,7 @@ void LinkedListComment_pushFront(LinkedListComment *list, Comment value)
     newNode->value = value;
     newNode->next = list->front;
     newNode->prev = NULL;
-    
+
     if (list->front == NULL) {
         // List masih kosong
         list->back = newNode;
@@ -220,6 +220,7 @@ void LinkedListComment_insert(LinkedListComment *list, int i, Comment value)
         }
 
         if (node != NULL) {
+            list->length++;
             if (node->next != NULL) {
                 newNode->next = node->next;
                 node->next->prev = newNode;
@@ -258,6 +259,7 @@ void LinkedListComment_remove(LinkedListComment *list, int i)
         }
 
         if (node != NULL) {
+            list->length--;
             node->prev->next = node->next;
             node->next->prev = node->prev;
             free(node);

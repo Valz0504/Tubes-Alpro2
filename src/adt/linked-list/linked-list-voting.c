@@ -222,6 +222,7 @@ void LinkedListVoting_insert(LinkedListVoting *list, int i, Voting value)
         }
 
         if (node != NULL) {
+            list->length++;
             if (node->next != NULL) {
                 newNode->next = node->next;
                 node->next->prev = newNode;
@@ -260,6 +261,7 @@ void LinkedListVoting_remove(LinkedListVoting *list, int i)
         }
 
         if (node != NULL) {
+            list->length--;
             node->prev->next = node->next;
             node->next->prev = node->prev;
             free(node);
@@ -284,13 +286,13 @@ static int parse_user(const char *s, int *out)
 int LinkedListVoting_findPostTarget(LinkedListVoting list, int user_id, const char *targetType, const char *target_id)
 {
     char uid[20];
-    changeIntegerUserToString(user_id, uid);   // "USER002"
+    changeIntegerUserToString(user_id, uid); // "USER002"
 
     LinkedListVotingNode *curr = list.front;
     for (int i = 0; i < list.length; i++) {
         if (strCompare(curr->value.target_type, targetType) == 0) {
             int uid;
-            if (parse_user(curr->value.user_id, &uid)&& uid == user_id && strCompare(curr->value.target_id.post_id, target_id) == 0) {
+            if (parse_user(curr->value.user_id, &uid) && uid == user_id && strCompare(curr->value.target_id.post_id, target_id) == 0) {
                 return i;
             }
         }
@@ -307,7 +309,7 @@ int LinkedListVoting_findCommentTarget(LinkedListVoting list, int user_id, const
     for (int i = 0; i < list.length; i++) {
         if (strCompare(curr->value.target_type, "COMMENT") == 0) {
             int uid;
-            if (parse_user(curr->value.user_id, &uid)&& uid == user_id && curr->value.target_id.comment_id == target_id) {
+            if (parse_user(curr->value.user_id, &uid) && uid == user_id && curr->value.target_id.comment_id == target_id) {
                 return i;
             }
         }
@@ -328,4 +330,3 @@ void LinkedListVoting_update(LinkedListVoting *list, int i, const char *new_vote
 
     strNCopy(curr->value.vote_type, new_vote_type, MAX_LENGTH);
 }
-

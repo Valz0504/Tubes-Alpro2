@@ -279,6 +279,7 @@ void LinkedListPost_remove(LinkedListPost *list, int i)
         }
 
         if (node != NULL) {
+            list->length--;
             node->prev->next = node->next;
             node->next->prev = node->prev;
             free(node);
