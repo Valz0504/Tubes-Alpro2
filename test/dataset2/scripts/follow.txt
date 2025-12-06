@@ -10,7 +10,7 @@ FOLLOW user6;
 FOLLOW user10;
 FOLLOW user11;
 FOLLOW user1;
-FOLLOW user2;
+FOLLOW user3;
 FOLLOWERS user5;
 FOLLOWERS user6;
 FOLLOWING user6;
